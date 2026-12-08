@@ -1,17 +1,1 @@
-{
-  "name": "REFLEX – Arbitres",
-  "short_name": "REFLEX – Arbitres",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "description": "Ton assistant pour progresser dans l'arbitrage.",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"REFLEX — Handball Intelligence","short_name":"REFLEX","start_url":"./","display":"standalone","background_color":"#111820","theme_color":"#111820","description":"Le hub du handball : compétitions, médias, actualités et arbitrage.","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
