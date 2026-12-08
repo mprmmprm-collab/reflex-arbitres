@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="REFLEX – Arbitres : ton assistant pour progresser dans l'arbitrage.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>REFLEX – Arbitres</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="mark">R</div><div><strong>REFLEX</strong><small>ARBITRES</small></div></div>
+    <span class="version">BÊTA · V1</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TON ASSISTANT D’ARBITRAGE</p>
+      <h1>Prends les bonnes<br><span>décisions.</span></h1>
+      <p class="sub">Entraîne ton regard. Renforce tes réflexes. Progresse sur le terrain.</p>
+      <div class="hero-actions">
+        <button class="primary" id="startQuiz">Lancer un quiz <span>→</span></button>
+        <button class="secondary" id="goSports">Explorer les sports</button>
+      </div>
+    </section>
+
+    <section class="section" id="sports">
+      <div class="section-head"><div><p class="eyebrow">TON UNIVERS</p><h2>Choisis ton sport</h2></div><span class="count">05 SPORTS</span></div>
+      <div class="sports-grid">
+        <button class="sport selected" data-sport="Handball"><span class="sport-icon">🤾</span><b>Handball</b><small>Règles & situations</small></button>
+        <button class="sport" data-sport="Football"><span class="sport-icon">⚽</span><b>Football</b><small>Règles & situations</small></button>
+        <button class="sport" data-sport="Basketball"><span class="sport-icon">🏀</span><b>Basketball</b><small>Règles & situations</small></button>
+        <button class="sport" data-sport="Rugby"><span class="sport-icon">🏉</span><b>Rugby</b><small>Règles & situations</small></button>
+        <button class="sport" data-sport="Volleyball"><span class="sport-icon">🏐</span><b>Volleyball</b><small>Règles & situations</small></button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="eyebrow">CENTRE D’ENTRAÎNEMENT</p><h2>Progresse à ton rythme</h2></div></div>
+      <div class="feature-list">
+        <article class="feature"><div class="feature-icon purple">◈</div><div><b>Quiz d’arbitrage</b><p>Teste tes connaissances avec des mises en situation.</p></div><span>↗</span></article>
+        <article class="feature"><div class="feature-icon blue">▤</div><div><b>Fiches de règles</b><p>Retrouve les notions essentielles par discipline.</p></div><span>↗</span></article>
+        <article class="feature"><div class="feature-icon orange">◎</div><div><b>Suivi de progression</b><p>Consulte tes résultats et tes entraînements.</p></div><span>↗</span></article>
+      </div>
+    </section>
+
+    <section class="section panel" id="quizPanel" hidden>
+      <div class="section-head"><div><p class="eyebrow">MISE EN SITUATION</p><h2 id="quizTitle">Quiz · Handball</h2></div><span class="count" id="questionCount">1 / 3</span></div>
+      <p class="question" id="questionText"></p>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <button class="primary full" id="nextQuestion" hidden>Question suivante →</button>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="section-head"><div><p class="eyebrow">REPÈRES RAPIDES</p><h2 id="rulesTitle">À retenir · Handball</h2></div></div>
+      <div class="rule-card">
+        <b>Un doute sur une décision ?</b>
+        <p>Appuie-toi sur les règles officielles de ta fédération et les consignes de ta compétition. Les règles peuvent varier selon la catégorie et le règlement applicable.</p>
+        <small>Conseil REFLEX · Vérifie toujours la version du règlement utilisée.</small>
+      </div>
+    </section>
+  </main>
+  <nav class="bottom-nav"><a class="active" href="#top">⌂<small>Accueil</small></a><a href="#sports">◎<small>Sports</small></a><a href="#quizPanel" id="navQuiz">◇<small>Quiz</small></a><a href="#rules">▤<small>Fiches</small></a></nav>
+  <footer>REFLEX – Arbitres <span>•</span> Construis tes réflexes.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
