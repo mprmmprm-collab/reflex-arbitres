@@ -25,3 +25,11 @@ Cette version ne prétend pas disposer de flux de scores ou de statistiques en d
 5. Intégration de vidéos uniquement via liens ou lecteurs autorisés par les ayants droit.
 
 GitHub Pages héberge le front-end statique. Il ne suffit pas à lui seul pour fournir des comptes sécurisés, des données privées ou une base de données partagée.
+
+
+## Photographies
+Les visuels génériques ont été remplacés par des photographies représentant réellement des matchs de handball :
+- Kryštof Zajíček, « Handball players in action during a game » — https://unsplash.com/photos/handball-players-in-action-during-a-game-YN2xypsV_cM
+- Kryštof Zajíček, « Handball players compete during a game » — https://unsplash.com/photos/handball-players-compete-during-a-game-sJWEei2gJog
+
+Ces photographies sont proposées sous licence Unsplash. Elles illustrent le handball en général et ne représentent pas nécessairement les compétitions ou clubs nommés sur les cartes.
