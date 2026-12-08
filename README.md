@@ -1,35 +1,33 @@
 # REFLEX — Handball Intelligence
+Version : V3 — refonte de l'interface et des rubriques.
 
-Version : V2.1 — refonte de l'expérience
-
-## Positionnement
-REFLEX devient un hub éditorial et fonctionnel consacré au handball : compétitions françaises, européennes et internationales, médias officiels, actualités et arbitrage.
+## Direction produit
+REFLEX est un hub indépendant consacré au handball : compétitions françaises, européennes et internationales, médias officiels, territoires et arbitrage. L'interface a été reconstruite pour donner une place centrale au handball réel, avec une hiérarchie éditoriale forte et une navigation responsive.
 
 ## Fonctionnalités présentes
-- Interface responsive avec navigation entre Accueil, Compétitions, Médias et Arbitrage.
-- Page d'accueil éditoriale avec visuels, accès aux sources et rubriques.
-- Filtres de compétitions par zone géographique.
-- Recherche locale dans les éléments affichés.
-- Module de réflexion arbitrale avec correction.
-- Liens directs vers FFHandball, LNH, EHF, IHF et HandballTV.
-- Mode invité et fonctionnement PWA de base.
+- Accueil éditorial avec photographie de match, accès rapides et rubriques.
+- Pages Compétitions, Médias et Arbitrage.
+- Filtres France / Europe / International.
+- Recherche locale parmi les rubriques référencées.
+- Quiz pédagogique d'analyse arbitrale.
+- Navigation mobile, mode invité et PWA.
+- Liens directs vers les sources officielles.
 
-## Intégrité des données
-Cette version ne prétend pas disposer de flux de scores ou de statistiques en direct. Les visuels éditoriaux sont des illustrations distantes. Les cartes de compétition ouvrent les plateformes officielles. Aucun résultat, classement ou chiffre sportif fictif n'est présenté comme réel.
+## Photographies et licences
+Les images sont de vraies photographies de handball vérifiées sur Wikimedia Commons :
+- **Handball match.jpg** — auteur : liga-dnepr ; match du championnat ukrainien ; licence CC BY-SA 4.0. Source : https://commons.wikimedia.org/wiki/File:Handball_match.jpg
+- **Handball golakeeper.ahcp.00.jpg** — auteur : Marciljoni ; gardien de handball en action ; licence CC0 1.0. Source : https://commons.wikimedia.org/wiki/File:Handball_golakeeper.ahcp.00.jpg
+- **Arbitre handball - Jeu passif 20170531.jpg** — auteur : Wenflou ; signalement du jeu passif ; licence CC0 1.0. Source : https://commons.wikimedia.org/wiki/File:Arbitre_handball_-_Jeu_passif_20170531.jpg
 
-## Limites à lever pour une plateforme complète
-1. Connecteurs de données documentés ou autorisés pour FFHandball, ligues régionales, LNH et EHF.
-2. Contrôle de fraîcheur et provenance de chaque donnée.
-3. Pages dynamiques de clubs, joueurs, équipes, matchs et compétitions.
-4. Authentification sécurisée et synchronisation multi-appareils via un backend.
-5. Intégration de vidéos uniquement via liens ou lecteurs autorisés par les ayants droit.
+Les visuels illustrent le handball en général. Ils ne prétendent pas représenter les équipes, joueurs ou compétitions cités dans les liens.
 
-GitHub Pages héberge le front-end statique. Il ne suffit pas à lui seul pour fournir des comptes sécurisés, des données privées ou une base de données partagée.
+## Sources de référence
+- HandballTV : https://www.handballtv.fr/home-static
+- FFHandball — règlements : https://www.ffhandball.fr/vie-federale/documentation/reglements/
+- LNH — calendriers : https://www.lnh.fr/matchs/calendrier
+- LNH — statistiques : https://www.lnh.fr/daikin-starligue/stats/joueurs
+- EHF : https://www.eurohandball.com/
+- IHF : https://www.ihf.info/
 
-
-## Photographies
-Les visuels génériques ont été remplacés par des photographies représentant réellement des matchs de handball :
-- Kryštof Zajíček, « Handball players in action during a game » — https://unsplash.com/photos/handball-players-in-action-during-a-game-YN2xypsV_cM
-- Kryštof Zajíček, « Handball players compete during a game » — https://unsplash.com/photos/handball-players-compete-during-a-game-sJWEei2gJog
-
-Ces photographies sont proposées sous licence Unsplash. Elles illustrent le handball en général et ne représentent pas nécessairement les compétitions ou clubs nommés sur les cartes.
+## Limites techniques et intégrations à réaliser
+Cette version ne prétend pas disposer de flux de scores en direct, de base de données de joueurs, ni de comptes synchronisés. Les données sont consultables auprès des organismes officiels. Une intégration automatique nécessitera des flux documentés, des autorisations de réutilisation ou des partenariats. GitHub Pages héberge uniquement le front-end statique ; les comptes et données partagées nécessitent un backend sécurisé. Les vidéos protégées sont accessibles uniquement via les lecteurs et liens autorisés des ayants droit.
