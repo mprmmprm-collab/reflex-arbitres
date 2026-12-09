@@ -7,6 +7,24 @@ window.addEventListener('popstate',()=>showPage(location.hash.slice(1),{push:fal
 $('#menuToggle').addEventListener('click',()=>{const open=$('#mainNav').classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))});
 const searchPanel=$('#searchPanel'),searchInput=$('#globalSearch'),searchResults=$('#searchResults');
 function normalize(s){return(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr')}
+
+const competitionProfiles=[
+{key:'starligue',name:'Daikin StarLigue',category:'Masculin · professionnel',organizer:'Ligue Nationale de Handball (LNH)',scope:'Championnat national de première division masculine.',content:'Clubs engagés · calendrier · résultats · classement · statistiques · actualités',source:'https://www.lnh.fr/competitions/starligue',keywords:'france masculin professionnel lnh première division elite'},
+{key:'proligue',name:'ProLigue',category:'Masculin · professionnel',organizer:'Ligue Nationale de Handball (LNH)',scope:'Championnat national de deuxième division masculine.',content:'Clubs engagés · calendrier · résultats · classement · statistiques · actualités',source:'https://www.lnh.fr/',keywords:'france masculin professionnel lnh deuxième division'},
+{key:'lbe',name:'Ligue Butagaz Énergie',category:'Féminin · élite nationale',organizer:'Ligue Féminine de Handball / FFHandball',scope:'Championnat féminin de référence en France.',content:'Clubs · calendrier · résultats · classement · actualités',source:'https://www.ffhandball.fr/',keywords:'france féminin ligue féminine elite'},
+{key:'territoires',name:'Championnats territoriaux',category:'Masculin, féminin et jeunes selon les épreuves',organizer:'Ligues régionales et comités départementaux, dans le cadre fédéral',scope:'Compétitions régionales et départementales, avec des formats et règlements qui dépendent du territoire et de la catégorie.',content:'Calendriers territoriaux · poules · classements · règlements locaux · désignations selon accès public',source:'https://www.ffhandball.fr/',keywords:'france région département comité jeunes adultes territorial'},
+{key:'ehfclm',name:'EHF Champions League masculine',category:'Masculin · clubs européens',organizer:'European Handball Federation (EHF)',scope:'Compétition européenne majeure de clubs masculins.',content:'Groupes · calendrier · résultats · classement · statistiques · actualités',source:'https://www.eurohandball.com/en/competitions/men/ehf-champions-league/',keywords:'europe masculin clubs champions league ehf'},
+{key:'ehfclw',name:'EHF Champions League féminine',category:'Féminin · clubs européens',organizer:'European Handball Federation (EHF)',scope:'Compétition européenne majeure de clubs féminins.',content:'Groupes · calendrier · résultats · classement · statistiques · actualités',source:'https://www.eurohandball.com/en/competitions/women/ehf-champions-league/',keywords:'europe féminin clubs champions league ehf women'},
+{key:'ehfother',name:'EHF European League & European Cup',category:'Masculin et féminin · clubs européens',organizer:'European Handball Federation (EHF)',scope:'Autres compétitions européennes de clubs, avec des formats propres à chaque épreuve.',content:'Tirages · tours · calendrier · résultats · actualités',source:'https://www.eurohandball.com/',keywords:'europe ehf european league cup hommes femmes'},
+{key:'ihf',name:'Compétitions IHF',category:'Sélections nationales · masculin et féminin',organizer:'International Handball Federation (IHF)',scope:'Compétitions internationales de sélections nationales et événements mondiaux.',content:'Tournois · qualifications · calendriers · résultats · classements · actualités',source:'https://www.ihf.info/competitions',keywords:'international monde ihf nations nationales mondial qualifications'}
+];
+function renderCompetitionProfiles(){
+ const q=normalize($('#competitionIntelSearch').value);const root=$('#competitionIntelGrid');root.innerHTML='';
+ const rows=competitionProfiles.filter(x=>normalize([x.name,x.category,x.organizer,x.scope,x.content,x.keywords].join(' ')).includes(q));
+ rows.forEach(x=>{const card=document.createElement('article');card.className='intel-card';const top=document.createElement('div');top.className='intel-card-top';top.innerHTML='<span class="intel-status">SOURCE OFFICIELLE</span><span class="intel-key"></span>';top.querySelector('.intel-key').textContent=x.key.toUpperCase();const title=document.createElement('h3');title.textContent=x.name;const meta=document.createElement('p');meta.className='intel-category';meta.textContent=x.category;const org=document.createElement('p');org.className='intel-detail';org.innerHTML='<b>Organisateur</b>';org.append(' '+x.organizer);const scope=document.createElement('p');scope.className='intel-detail';scope.innerHTML='<b>Périmètre</b>';scope.append(' '+x.scope);const data=document.createElement('p');data.className='intel-detail';data.innerHTML='<b>Données à consulter</b>';data.append(' '+x.content);const link=document.createElement('a');link.className='intel-open';link.href=x.source;link.target='_blank';link.rel='noopener';link.textContent='Ouvrir la source officielle ↗';card.append(top,title,meta,org,scope,data,link);root.append(card)});
+ if(!rows.length){const p=document.createElement('p');p.className='search-help';p.textContent='Aucun dossier ne correspond à cette recherche.';root.append(p)}
+}
+
 const searchItems=[
 {title:'Daikin StarLigue',desc:'Championnat masculin français · calendrier, résultats, statistiques',url:'https://www.lnh.fr/competitions/starligue',page:'competitions'},
 {title:'ProLigue',desc:'Deuxième division masculine française',url:'https://www.lnh.fr/',page:'competitions'},
@@ -41,6 +59,44 @@ $('#resetFilters').addEventListener('click',()=>{$('#regionFilters [data-region=
 const profileDialog=$('#profileDialog');$('#profileBtn').addEventListener('click',()=>{renderProfile();profileDialog.showModal();document.body.classList.add('dialog-open')});profileDialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
 $('#profileForm').addEventListener('submit',e=>{if(e.submitter?.id==='saveProfile'||!e.submitter){e.preventDefault();prefs.name=$('#profileName').value.trim().slice(0,24);savePrefs();renderProfile();profileDialog.close();toast('Préférences enregistrées sur cet appareil.')}});
 $('#resetLocal').addEventListener('click',()=>{prefs={name:'',favorites:[]};savePrefs();renderProfile();applyCompetitionFilters();profileDialog.close();toast('Préférences locales effacées.')});
+
+const ruleIndex=[
+['1','Aire de jeu','Dimensions, lignes, buts et zones de l’aire de jeu.','terrain lignes buts zone surface'],
+['2','Temps de jeu, signal de fin et temps mort','Durée, signal final, arrêts du temps et temps morts.','temps durée chronomètre time-out arrêt'],
+['3','Ballon','Caractéristiques et exigences relatives au ballon.','ballon taille circonférence'],
+['4','Équipe, remplacements, équipement et blessures','Composition, changements, équipement et prise en charge des joueurs blessés dans le cadre réglementaire.','équipe remplacement changement équipement blessure'],
+['5','Gardien de but','Droits, restrictions et actions propres au gardien.','gardien goalkeeper'],
+['6','Surface de but','Accès à la zone, empiètement et conséquences réglementaires.','zone surface empiètement 6 mètres'],
+['7','Jouer le ballon et jeu passif','Maniement du ballon, dribble, pas, pied et avertissement de jeu passif.','marcher dribble pied passif ballon'],
+['8','Fautes et comportement antisportif','Contact, comportement antisportif et critères de sanction.','faute contact antisportif violence'],
+['9','But et résultat','Conditions de validation d’un but et décompte du score.','but marquer score validation'],
+['10','Engagement','Conditions d’exécution de l’engagement.','engagement début reprise'],
+['11','Remise en jeu','Conditions d’exécution de la remise en jeu.','remise touche ligne'],
+['12','Renvoi du gardien','Conditions d’exécution du renvoi du gardien.','renvoi gardien'],
+['13','Jet franc','Attribution et exécution du jet franc.','jet franc faute reprise'],
+['14','Jet de 7 mètres','Situations relevant du jet de 7 mètres et modalités d’exécution.','7 mètres sept metre penalty'],
+['15','Exécution des jets','Dispositions communes à l’exécution des jets.','exécution jet sifflet position'],
+['16','Sanctions','Avertissement, exclusion, disqualification et articulation des sanctions.','sanction jaune avertissement deux minutes exclusion rouge disqualification'],
+['17','Arbitres','Autorité, coopération et décisions des arbitres.','arbitre binôme coopération décision'],
+['18','Secrétaire et chronométreur','Responsabilités des officiels de table et coordination avec les arbitres.','table secrétaire chronométreur temps score']
+];
+function renderRuleLibrary(){
+ const q=normalize($('#ruleSearch').value);const root=$('#ruleLibrary');root.innerHTML='';
+ const rows=ruleIndex.filter(x=>normalize(x.join(' ')).includes(q));
+ rows.forEach(x=>{const card=document.createElement('article');card.className='rule-card';const num=document.createElement('span');num.className='rule-number';num.textContent='RÈGLE '+x[0];const title=document.createElement('h3');title.textContent=x[1];const desc=document.createElement('p');desc.textContent=x[2];const link=document.createElement('a');link.href='https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf';link.target='_blank';link.rel='noopener';link.textContent='Consulter le texte IHF ↗';card.append(num,title,desc,link);root.append(card)});
+ if(!rows.length){const p=document.createElement('p');p.className='search-help';p.textContent='Aucune règle ne correspond à cette recherche.';root.append(p)}
+}
+function initIncidentForm(){
+ const ids=['incidentCompetition','incidentTime','incidentTheme','incidentRule','incidentFacts','incidentDecision','incidentLearning'];
+ const key='reflex.incident.v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+ ids.forEach(id=>{const el=$('#'+id);if(saved[id]!==undefined)el.value=saved[id];el.addEventListener('input',save);el.addEventListener('change',save)});
+ function save(){const data={};ids.forEach(id=>data[id]=$('#'+id).value);try{localStorage.setItem(key,JSON.stringify(data));$('#incidentStatus').textContent='Fiche enregistrée sur cet appareil'}catch(e){$('#incidentStatus').textContent='Stockage local indisponible'}}
+ function buildText(){return ['REFLEX — FICHE DE SITUATION','Contexte : '+$('#incidentCompetition').value,'Période / temps : '+$('#incidentTime').value,'Thème : '+$('#incidentTheme').value,'Référence à vérifier : '+$('#incidentRule').value,'','FAITS OBSERVÉS',$('#incidentFacts').value,'','DÉCISION ET COMMUNICATION',$('#incidentDecision').value,'','ANALYSE / AXE DE PROGRÈS',$('#incidentLearning').value].join('\n')}
+ $('#copyIncident').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(buildText());$('#incidentStatus').textContent='Fiche copiée'}catch(e){$('#incidentStatus').textContent='Copie indisponible : sélectionne les champs manuellement'}});
+ $('#clearIncident').addEventListener('click',()=>{ids.forEach(id=>$('#'+id).value='');save()});
+ if(ids.some(id=>$('#'+id).value))$('#incidentStatus').textContent='Fiche restaurée depuis cet appareil';
+}
+
 const questions=[
 {q:'Sur une action litigieuse, quel est le premier réflexe ?',a:['Réagir au bruit du public.','Observer précisément les faits et leurs conséquences.','Regarder uniquement le joueur qui tombe.'],c:1,e:'La décision doit partir de faits observés. Distingue ce que tu as vu de ce que tu supposes.'},
 {q:'Avant une rencontre, quel document prime pour une adaptation propre à la compétition ?',a:['Le règlement applicable et les consignes officielles de l’organisateur.','Une ancienne fiche trouvée en ligne.','Les habitudes d’un autre championnat.'],c:0,e:'Vérifie toujours la version, la catégorie, la date d’application et le champ du règlement.'},
@@ -106,5 +162,5 @@ $('#closeDetail').addEventListener('click',()=>detailDialog.close());
 $('#detailBack').addEventListener('click',()=>detailDialog.close());
 detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close()});
 
-renderProfile();applyCompetitionFilters();renderQuiz();initMatchWorkbench();
+renderProfile();applyCompetitionFilters();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);renderQuiz();initMatchWorkbench();initIncidentForm();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
