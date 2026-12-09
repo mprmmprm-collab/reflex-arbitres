@@ -89,3 +89,42 @@
 .method-grid p{font-size:10px;line-height:1.7;color:#aab7b8;margin:0}
 @media(max-width:900px){.media-guide-grid{grid-template-columns:repeat(2,1fr)}.method-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.media-guide-grid,.workbench-grid{grid-template-columns:1fr}.media-guide-grid>a{min-height:160px}.workbench-panel{padding:18px}.method-grid{grid-template-columns:1fr 1fr}.method-grid article{min-height:0;padding:16px}.method-grid h3{font-size:22px}}
+
+/* REFLEX 13 — dossiers compétition, index réglementaire et fiche de situation. */
+.intel-section,.incident-section{padding-top:34px}
+.intel-search-label{display:block;color:var(--lime);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin:18px 0 8px}
+.intel-search{display:block;width:100%;max-width:620px;min-height:48px;padding:12px 15px;background:#0c171e;border:1px solid #ffffff2b;color:#f4f6f1;font:500 12px var(--font);outline:none}
+.intel-search:focus{border-color:var(--lime)}
+.intel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.intel-card{padding:21px;background:#14212a;border:1px solid #ffffff18;min-width:0}
+.intel-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.intel-status{font-size:8px;letter-spacing:1.2px;font-weight:900;color:var(--lime)}
+.intel-key{font-size:8px;color:#87979c;letter-spacing:1px}
+.intel-card h3{font:900 27px/.98 var(--display);text-transform:uppercase;margin:0 0 7px}
+.intel-category{font-size:10px;color:var(--lime);margin:0 0 14px}
+.intel-detail{font-size:10px;line-height:1.6;color:#b9c3c4;margin:8px 0}
+.intel-detail b{color:#f5f6f1}
+.intel-open{display:inline-flex;margin-top:10px;padding:10px 12px;background:#d9ff55;color:#101820;font-size:9px;font-weight:900;text-decoration:none}
+.rule-source-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 26px}
+.rule-source{display:flex;flex-direction:column;gap:8px;padding:17px;background:#172630;border:1px solid #ffffff1b;text-decoration:none;min-height:145px}
+.rule-source.primary{border-color:var(--lime)}
+.rule-source b{font-size:8px;letter-spacing:1.2px;color:var(--lime)}
+.rule-source strong{font:900 23px/.98 var(--display);text-transform:uppercase;color:#f4f6f1}
+.rule-source span{font-size:9px;line-height:1.6;color:#aab7b8}
+.rule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.rule-card{padding:17px;background:#101c24;border:1px solid #ffffff18;min-width:0}
+.rule-number{font-size:8px;letter-spacing:1.3px;font-weight:900;color:var(--lime)}
+.rule-card h3{font:900 22px/1 var(--display);text-transform:uppercase;margin:9px 0}
+.rule-card p{font-size:10px;line-height:1.65;color:#aab7b8;min-height:50px}
+.rule-card a{font-size:9px;font-weight:900;color:var(--lime);text-decoration:none}
+.incident-form{padding:22px;background:#14212a;border:1px solid #ffffff18;display:grid;gap:14px}
+.incident-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.incident-form label{display:flex;flex-direction:column;gap:7px;color:var(--lime);font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+.incident-form input,.incident-form select,.incident-form textarea{width:100%;min-height:43px;padding:10px 12px;background:#0b151d;border:1px solid #ffffff25;color:#f4f6f1;font:500 11px/1.5 var(--font);text-transform:none;letter-spacing:0;outline:none}
+.incident-form textarea{resize:vertical;min-height:90px}
+.incident-form input:focus,.incident-form select:focus,.incident-form textarea:focus{border-color:var(--lime)}
+.incident-wide{grid-column:1/-1}
+.incident-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#incidentStatus{font-size:9px;color:#aab7b8}
+@media(max-width:850px){.rule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rule-source-row{grid-template-columns:1fr 1fr}.rule-source:last-child{grid-column:1/-1}}
+@media(max-width:620px){.intel-grid,.rule-grid,.incident-fields,.rule-source-row{grid-template-columns:1fr}.rule-source:last-child{grid-column:auto}.intel-card{padding:17px}.rule-card p{min-height:0}.incident-form{padding:15px}.incident-actions .btn{width:100%}}
