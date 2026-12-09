@@ -52,3 +52,8 @@
 .competition-card[data-title="ProLigue"] .competition-open{background:#fff!important;}
 .competition-card[data-title="ProLigue"] .competition-open img.competition-logo-image{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important;padding:20px!important;background:#fff!important;opacity:1!important;visibility:visible!important;}
 .competition-card[data-title="ProLigue"] .competition-open:after{background:linear-gradient(0deg,#081118ee 0%,transparent 42%)!important;pointer-events:none;}
+
+/* ProLigue : logo fourni directement dans le dépôt, sans hébergeur externe. */
+.competition-card[data-title="ProLigue"] .competition-open{background:#fff!important;}
+.competition-card[data-title="ProLigue"] .competition-open img.competition-logo-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:center!important;padding:12px!important;background:#fff!important;opacity:1!important;visibility:visible!important;}
+.competition-card[data-title="ProLigue"] .competition-open:after{background:linear-gradient(0deg,#081118ee 0%,transparent 42%)!important;pointer-events:none;}
