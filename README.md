@@ -1,30 +1,36 @@
 # REFLEX — Handball Intelligence
-Version : V4 — ergonomie, recherche et personnalisation locale.
+Version : V5 — catalogue enrichi, espace médias approfondi et atelier arbitral.
 
-## Expérience
-- Navigation à quatre espaces, avec prise en charge du bouton retour du navigateur.
-- Recherche globale par compétition, ressource ou thème.
-- Filtres de compétitions combinables : zone, catégorie et favoris.
-- Favoris et pseudonyme enregistrés localement sur l'appareil.
-- Dialogue accessible, navigation clavier, état des boutons annoncé et respect de la préférence de réduction des animations.
-- Interface responsive et PWA avec renouvellement du cache.
+## Périmètre fonctionnel
+- Quatre espaces : accueil, compétitions, médias et arbitrage.
+- Catalogue de 12 entrées couvrant championnats français, compétitions territoriales, coupes, compétitions EHF et événements IHF.
+- Filtres combinables par zone et catégorie ; favoris conservés localement.
+- Recherche globale sur les compétitions et les principales ressources répertoriées.
+- Fiches de présentation qui conduisent vers les pages officielles des organisateurs.
+- Espace médias organisé par formats et sources : HandballTV, LNH, EHF et IHF.
+- Atelier arbitral : check-list de préparation de rencontre, débriefing personnel enregistré localement, méthode d'analyse en cinq étapes et quiz pédagogique de dix questions.
+- Navigation responsive, navigation clavier, dialogues accessibles, bouton retour et application web progressive (PWA).
 
-## Ce qui est réellement connecté
-Les liens ouvrent les pages publiques des organisateurs. Cette version ne prétend pas afficher des scores live ni des classements synchronisés. Les intégrations automatiques nécessitent des flux documentés et des droits de réutilisation. Les préférences sont locales : aucun compte serveur n'est créé.
+## Données, comptes et limites
+- REFLEX est un hub indépendant de liens et de ressources. Il ne reproduit pas les bases de données des fédérations ou ligues.
+- Les scores, calendriers, classements et statistiques ne sont pas synchronisés automatiquement dans cette version.
+- Les informations propres à une compétition doivent être vérifiées sur le site officiel et dans les règlements applicables à la saison, à la catégorie et au territoire.
+- Le pseudonyme, les favoris, la check-list et les notes de débriefing sont stockés uniquement dans le navigateur de l'appareil. Il n'existe pas encore de compte serveur ni de synchronisation multi-appareils.
+- Le quiz est un entraînement à la méthode d'analyse ; il ne remplace ni les règles officielles, ni les consignes de la commission d'arbitrage, ni la formation.
 
 ## Sources de référence
-- LNH : https://www.lnh.fr/ (calendriers, résultats, classements, actualités, clubs, joueurs et statistiques)
-- FFHandball : https://www.ffhandball.fr/ (compétitions fédérales et territoires)
+- FFHandball : https://www.ffhandball.fr/
 - Règlements FFHandball : https://www.ffhandball.fr/vie-federale/documentation/reglements/
+- LNH : https://www.lnh.fr/
 - HandballTV : https://www.handballtv.fr/home-static
 - EHF : https://www.eurohandball.com/
+- EHF Champions League masculine : https://www.eurohandball.com/en/competitions/men/ehf-champions-league/
+- EHF Champions League féminine : https://www.eurohandball.com/en/competitions/women/ehf-champions-league/
 - IHF : https://www.ihf.info/
+- Compétitions IHF : https://www.ihf.info/competitions
 
-## Photographies
-- Handball match.jpg — https://commons.wikimedia.org/wiki/File:Handball_match.jpg
-- Handball golakeeper.ahcp.00.jpg — https://commons.wikimedia.org/wiki/File:Handball_golakeeper.ahcp.00.jpg
-- Arbitre handball - Jeu passif 20170531.jpg — https://commons.wikimedia.org/wiki/File:Arbitre_handball_-_Jeu_passif_20170531.jpg
-Les crédits et licences détaillés sont conservés dans les pages sources Wikimedia. Les photos illustrent le handball en général et ne prétendent pas représenter les équipes citées.
+## Images et crédits
+Les visuels de compétition et les photographies sont utilisés à titre illustratif. Consulter les pages originales pour les auteurs, licences et éventuelles conditions de réutilisation. Le logo ProLigue fourni par l'utilisateur est conservé dans assets/proligue-logo.svg.
 
-## Hébergement et limites
-GitHub Pages héberge le front-end statique. Les comptes synchronisés, les notifications, les données en direct et les préférences multi-appareils nécessitent un backend et des intégrations autorisées. Les vidéos restent chez leurs ayants droit.
+## Hébergement
+GitHub Pages héberge le front-end statique. Toute synchronisation, compte utilisateur réel, notification ou intégration de données en direct nécessitera un backend et des intégrations autorisées.
