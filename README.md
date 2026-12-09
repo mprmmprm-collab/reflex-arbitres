@@ -1,9 +1,9 @@
 # REFLEX — Handball Intelligence
-Version : V5 — catalogue enrichi, espace médias approfondi et atelier arbitral.
+Version : V5 — catalogue initial conservé, espace médias approfondi et atelier arbitral.
 
 ## Périmètre fonctionnel
 - Quatre espaces : accueil, compétitions, médias et arbitrage.
-- Catalogue de 12 entrées couvrant championnats français, compétitions territoriales, coupes, compétitions EHF et événements IHF.
+- Catalogue initial de 8 entrées couvrant championnats français, compétitions territoriales, coupes, compétitions EHF et événements IHF.
 - Filtres combinables par zone et catégorie ; favoris conservés localement.
 - Recherche globale sur les compétitions et les principales ressources répertoriées.
 - Fiches de présentation qui conduisent vers les pages officielles des organisateurs.
