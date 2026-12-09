@@ -42,12 +42,34 @@ const profileDialog=$('#profileDialog');$('#profileBtn').addEventListener('click
 $('#profileForm').addEventListener('submit',e=>{if(e.submitter?.id==='saveProfile'||!e.submitter){e.preventDefault();prefs.name=$('#profileName').value.trim().slice(0,24);savePrefs();renderProfile();profileDialog.close();toast('Préférences enregistrées sur cet appareil.')}});
 $('#resetLocal').addEventListener('click',()=>{prefs={name:'',favorites:[]};savePrefs();renderProfile();applyCompetitionFilters();profileDialog.close();toast('Préférences locales effacées.')});
 const questions=[
-{q:'Un joueur entre dans la zone et en tire un avantage. Quelle démarche adopter ?',a:['Appliquer automatiquement une sanction sans analyser la situation.','Qualifier les faits et appliquer la règle correspondant à la situation.','Attendre la réaction du banc.'],c:1,e:'Observe les faits, qualifie la situation, puis applique la règle et les consignes en vigueur.'},
-{q:'Quelle source consulter pour une adaptation propre à une compétition française ?',a:['Le règlement officiel de la compétition et les consignes de l’organisateur.','Un ancien message sur un réseau social.','Une vidéo sortie de son contexte.'],c:0,e:'Les textes officiels applicables à la catégorie et à la compétition font référence.'},
-{q:'Après un match, tu hésites sur une décision. Quelle démarche est la plus formatrice ?',a:['Ne plus revenir sur la situation.','Vérifier le texte et en discuter avec un formateur ou ta commission.','Garder uniquement l’avis du public.'],c:1,e:'La progression repose sur l’analyse, les textes et l’échange avec l’encadrement arbitral.'}
-];let qi=0,answered=false;
-function renderQuiz(){const q=questions[qi];$('#quizStep').textContent='QUESTION '+String(qi+1).padStart(2,'0')+' / '+String(questions.length).padStart(2,'0');$('#quizQuestion').textContent=q.q;$('#quizFeedback').textContent='';$('#quizNext').hidden=true;answered=false;const box=$('#quizAnswers');box.innerHTML='';q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='quiz-answer';b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.addEventListener('click',()=>{if(answered)return;answered=true;[...box.children].forEach(x=>x.disabled=true);if(i===q.c)b.classList.add('correct');else{b.classList.add('wrong');box.children[q.c].classList.add('correct')}$('#quizFeedback').textContent=q.e;$('#quizNext').hidden=false});box.appendChild(b)})}
-$('#quizNext').addEventListener('click',()=>{qi=(qi+1)%questions.length;renderQuiz()});
+{q:'Sur une action litigieuse, quel est le premier réflexe ?',a:['Réagir au bruit du public.','Observer précisément les faits et leurs conséquences.','Regarder uniquement le joueur qui tombe.'],c:1,e:'La décision doit partir de faits observés. Distingue ce que tu as vu de ce que tu supposes.'},
+{q:'Avant une rencontre, quel document prime pour une adaptation propre à la compétition ?',a:['Le règlement applicable et les consignes officielles de l’organisateur.','Une ancienne fiche trouvée en ligne.','Les habitudes d’un autre championnat.'],c:0,e:'Vérifie toujours la version, la catégorie, la date d’application et le champ du règlement.'},
+{q:'Tu hésites sur une situation de jet de 7 mètres. Quelle démarche est la plus solide ?',a:['Décider au hasard pour ne pas ralentir le jeu.','Reconstituer les faits, appliquer les critères du texte en vigueur et communiquer clairement.','Demander au public de trancher.'],c:1,e:'Ne mémorise pas une réponse isolée : identifie les critères réglementaires applicables à la situation.'},
+{q:'Ton binôme a une meilleure ligne de vue sur une action. Que faut-il privilégier ?',a:['Une décision cohérente et une communication prévue entre arbitres.','Deux décisions contradictoires simultanées.','Ignorer systématiquement son partenaire.'],c:0,e:'La coopération repose sur des responsabilités partagées, des signaux convenus et une communication claire.'},
+{q:'Un banc conteste vivement une décision. Quelle priorité conserver ?',a:['Répondre sur le même ton.','Rester calme, appliquer les procédures et garder le contrôle de la rencontre.','Modifier la décision pour apaiser le banc.'],c:1,e:'La gestion des bancs doit rester maîtrisée, proportionnée et conforme aux procédures officielles.'},
+{q:'Tu as un doute après le match sur une sanction disciplinaire. Que faire ?',a:['Conclure à partir d’un souvenir imprécis.','Revoir les faits, consulter le texte à jour et demander un retour à un formateur si nécessaire.','Te fier uniquement aux commentaires en ligne.'],c:1,e:'Un débriefing utile distingue les faits, le fondement réglementaire et la qualité de la communication.'},
+{q:'Pourquoi la position et le déplacement des arbitres sont-ils importants ?',a:['Pour être mieux placés afin d’observer les actions et les espaces utiles.','Pour suivre toujours le ballon des yeux sans regarder les joueurs.','Pour rester immobiles pendant toute la rencontre.'],c:0,e:'Le placement sert la qualité de l’observation : angle de vue, distance, partage des responsabilités et anticipation.'},
+{q:'Une situation inhabituelle se produit et tu ne connais pas la consigne spécifique. Quelle attitude adopter ?',a:['Inventer une règle.','Appliquer le cadre réglementaire connu et suivre les procédures de la compétition.','Copier une décision vue dans un autre sport.'],c:1,e:'Ne crée pas de règle. Après la rencontre, vérifie le texte et demande une clarification à l’encadrement.'},
+{q:'Quel est le meilleur objectif de débriefing ?',a:['« Être parfait la prochaine fois ».','« Travailler un point précis et observable lors de la prochaine rencontre ».','« Ne plus jamais siffler cette situation ».'],c:1,e:'Un objectif précis, réaliste et observable permet de mesurer les progrès.'},
+{q:'Comment utiliser une vidéo pour progresser ?',a:['La regarder sans question précise.','Analyser une séquence, noter les faits observables et confronter son analyse au règlement.','Considérer qu’une vidéo courte donne toujours tout le contexte.'],c:1,e:'Une séquence peut manquer de contexte. Il faut vérifier l’angle, le début de l’action et le texte applicable.'}
+];
+let qi=0,answered=false,quizScore=0;
+function renderQuiz(){const q=questions[qi];$('#quizStep').textContent='QUESTION '+String(qi+1).padStart(2,'0')+' / '+String(questions.length).padStart(2,'0')+' · SCORE '+quizScore;$('#quizQuestion').textContent=q.q;$('#quizFeedback').textContent='';$('#quizNext').hidden=true;$('#quizNext').textContent=qi===questions.length-1?'Recommencer →':'Question suivante →';answered=false;const box=$('#quizAnswers');box.innerHTML='';q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='quiz-answer';b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.addEventListener('click',()=>{if(answered)return;answered=true;[...box.children].forEach(x=>x.disabled=true);if(i===q.c){quizScore++;b.classList.add('correct')}else{b.classList.add('wrong');box.children[q.c].classList.add('correct')}$('#quizFeedback').textContent=q.e;$('#quizStep').textContent='QUESTION '+String(qi+1).padStart(2,'0')+' / '+String(questions.length).padStart(2,'0')+' · SCORE '+quizScore+'/'+(qi+1);$('#quizNext').hidden=false;if(qi===questions.length-1)$('#quizFeedback').textContent+=' Bilan : '+quizScore+' bonne(s) réponse(s) sur '+questions.length+'.';});box.appendChild(b)})}
+$('#quizNext').addEventListener('click',()=>{if(qi===questions.length-1){qi=0;quizScore=0}else qi++;renderQuiz()});
+function initMatchWorkbench(){
+ const key='reflex.matchwork.v1';let saved={checks:{},notes:''};
+ try{saved={...saved,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+ const checks=$('[data-match-check]');
+ checks.forEach(input=>{input.checked=Boolean(saved.checks?.[input.dataset.matchCheck]);input.addEventListener('change',persist)});
+ const notes=$('#matchNotes');notes.value=saved.notes||'';
+ function persist(){const checksState={};checks.forEach(input=>checksState[input.dataset.matchCheck]=input.checked);try{localStorage.setItem(key,JSON.stringify({checks:checksState,notes:notes.value}));$('#notesStatus').textContent='Enregistré sur cet appareil'}catch(e){$('#notesStatus').textContent='Stockage local indisponible'}updateProgress()}
+ function updateProgress(){const done=checks.filter(x=>x.checked).length;$('#checkProgress').textContent=done+' / '+checks.length+' points vérifiés';$('#checkProgressBar').style.width=(done/checks.length*100)+'%'}
+ notes.addEventListener('input',()=>{ $('#notesStatus').textContent='Modifications non enregistrées';persist()});
+ $('#resetMatchChecks').addEventListener('click',()=>{checks.forEach(x=>x.checked=false);persist()});
+ $('#clearMatchNotes').addEventListener('click',()=>{notes.value='';persist()});
+ updateProgress();
+}
+
 
 /* Chaque grande carte ouvre une fiche REFLEX avant de proposer sa source externe. */
 const detailDialog=$('#detailDialog');
@@ -84,5 +106,5 @@ $('#closeDetail').addEventListener('click',()=>detailDialog.close());
 $('#detailBack').addEventListener('click',()=>detailDialog.close());
 detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close()});
 
-renderProfile();applyCompetitionFilters();renderQuiz();
+renderProfile();applyCompetitionFilters();renderQuiz();initMatchWorkbench();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
