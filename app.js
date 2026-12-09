@@ -65,8 +65,8 @@ function openDetail(data){
 }
 function cardDetail(link){
  const card=link.closest('.competition-card');
- const title=card?.dataset.title||link.querySelector('b,strong,h3')?.textContent?.replace(/\\s+/g,' ').trim()||link.getAttribute('aria-label')||'Ressource handball';
- const description=card?.dataset.description||link.querySelector('small,p')?.textContent?.trim()||link.getAttribute('data-description')||'Accède aux informations, ressources et contenus associés à cette rubrique.';
+ const title=card?.dataset.title||link.querySelector('b,strong,h3')?.textContent?.replace(/\\s+/g,' ').trim()||link.closest('.media-feature,.referee-feature')?.querySelector('h2')?.textContent?.replace(/\\s+/g,' ').trim()||link.getAttribute('aria-label')||'Ressource handball';
+ const description=card?.dataset.description||link.querySelector('small,p')?.textContent?.trim()||link.closest('.media-feature,.referee-feature')?.querySelector('p')?.textContent?.trim()||link.getAttribute('data-description')||'Accède aux informations, ressources et contenus associés à cette rubrique.';
  const image=link.querySelector('img')?.src||link.closest('.media-feature,.referee-feature')?.querySelector('img')?.src||'';
  const alt=link.querySelector('img')?.alt||'';
  const category=link.classList.contains('competition-open')?'COMPÉTITION':link.classList.contains('ref-card')?'ARBITRAGE':link.classList.contains('source-card')?'SOURCE OFFICIELLE':link.classList.contains('league-tile')?'COMPÉTITION':link.closest('#page-medias')?'MÉDIAS':'REFLEX / FICHE';
@@ -75,7 +75,7 @@ function cardDetail(link){
 document.addEventListener('click',e=>{
  const link=e.target.closest('a');
  if(!link||!link.href)return;
- if(link.target==='_blank'&&!link.matches('.competition-open,.league-tile,.source-card,.ref-card,.media-links a,.search-result,.dash-card.dash-main'))return;
+ if(link.target==='_blank'&&!link.matches('.competition-open,.league-tile,.source-card,.ref-card,.media-links a,.search-result,.dash-card.dash-main,.media-feature .btn,.referee-feature .btn'))return;
  if(link.matches('.competition-open,.league-tile,.source-card,.ref-card,.media-links a,.search-result')||link.matches('.dash-card.dash-main')||link.closest('.media-feature,.referee-feature')&&link.classList.contains('btn')){
   e.preventDefault();openDetail(cardDetail(link));
  }
