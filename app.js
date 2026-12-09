@@ -115,7 +115,7 @@ $('#quizNext').addEventListener('click',()=>{if(qi===questions.length-1){qi=0;qu
 function initMatchWorkbench(){
  const key='reflex.matchwork.v1';let saved={checks:{},notes:''};
  try{saved={...saved,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
- const checks=$('[data-match-check]');
+ const checks=$$('[data-match-check]');
  checks.forEach(input=>{input.checked=Boolean(saved.checks?.[input.dataset.matchCheck]);input.addEventListener('change',persist)});
  const notes=$('#matchNotes');notes.value=saved.notes||'';
  function persist(){const checksState={};checks.forEach(input=>checksState[input.dataset.matchCheck]=input.checked);try{localStorage.setItem(key,JSON.stringify({checks:checksState,notes:notes.value}));$('#notesStatus').textContent='Enregistré sur cet appareil'}catch(e){$('#notesStatus').textContent='Stockage local indisponible'}updateProgress()}
