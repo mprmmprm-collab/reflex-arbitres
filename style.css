@@ -43,3 +43,7 @@
  .competition-open img.competition-logo-image{padding:34px 18px}
 }
 
+
+/* ProLigue : logo officiel fourni par la LNH/HandballTV, affiché entier et centré. */
+.competition-open img.competition-logo-image[src*="pl-logo-V2.jpg"]{object-fit:contain;object-position:center;padding:24px;background:#174b91;}
+@media(max-width:680px){.competition-open img.competition-logo-image[src*="pl-logo-V2.jpg"]{padding:18px}}
