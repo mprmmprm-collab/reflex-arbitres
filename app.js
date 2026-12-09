@@ -48,5 +48,40 @@ const questions=[
 ];let qi=0,answered=false;
 function renderQuiz(){const q=questions[qi];$('#quizStep').textContent='QUESTION '+String(qi+1).padStart(2,'0')+' / '+String(questions.length).padStart(2,'0');$('#quizQuestion').textContent=q.q;$('#quizFeedback').textContent='';$('#quizNext').hidden=true;answered=false;const box=$('#quizAnswers');box.innerHTML='';q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='quiz-answer';b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.addEventListener('click',()=>{if(answered)return;answered=true;[...box.children].forEach(x=>x.disabled=true);if(i===q.c)b.classList.add('correct');else{b.classList.add('wrong');box.children[q.c].classList.add('correct')}$('#quizFeedback').textContent=q.e;$('#quizNext').hidden=false});box.appendChild(b)})}
 $('#quizNext').addEventListener('click',()=>{qi=(qi+1)%questions.length;renderQuiz()});
+
+/* Chaque grande carte ouvre une fiche REFLEX avant de proposer sa source externe. */
+const detailDialog=$('#detailDialog');
+function openDetail(data){
+ if(!data||!data.title)return;
+ $('#detailTitle').textContent=data.title;
+ $('#detailEyebrow').textContent=data.category||'REFLEX / FICHE';
+ $('#detailDescription').textContent=data.description||'Cette fiche rassemble les points d’entrée utiles. Les informations détaillées sont consultables auprès de la source officielle.';
+ const img=$('#detailImage');
+ if(data.image){img.src=data.image;img.alt=data.alt||data.title;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
+ $('#detailMeta').textContent=data.note||'Données détaillées : consulte la source officielle. REFLEX ne publie pas de résultats non vérifiés.';
+ const source=$('#detailSource');
+ if(data.url){source.href=data.url;source.hidden=false}else{source.hidden=true}
+ if(!detailDialog.open)detailDialog.showModal();
+}
+function cardDetail(link){
+ const card=link.closest('.competition-card');
+ const title=card?.dataset.title||link.querySelector('b,strong,h3')?.textContent?.replace(/\\s+/g,' ').trim()||link.getAttribute('aria-label')||'Ressource handball';
+ const description=card?.dataset.description||link.querySelector('small,p')?.textContent?.trim()||link.getAttribute('data-description')||'Accède aux informations, ressources et contenus associés à cette rubrique.';
+ const image=link.querySelector('img')?.src||link.closest('.media-feature,.referee-feature')?.querySelector('img')?.src||'';
+ const alt=link.querySelector('img')?.alt||'';
+ const category=link.classList.contains('competition-open')?'COMPÉTITION':link.classList.contains('ref-card')?'ARBITRAGE':link.classList.contains('source-card')?'SOURCE OFFICIELLE':link.classList.contains('league-tile')?'COMPÉTITION':link.closest('#page-medias')?'MÉDIAS':'REFLEX / FICHE';
+ return {title,description,image,alt,url:link.href,category,note:'Cette fiche ouvre la ressource officielle associée. Les calendriers, scores et statistiques sont consultés à la source et ne sont pas simulés dans REFLEX.'};
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a');
+ if(!link||!link.href||link.target==='_blank')return;
+ if(link.matches('.competition-open,.league-tile,.source-card,.ref-card,.media-links a')||link.matches('.dash-card.dash-main')||link.closest('.media-feature,.referee-feature')&&link.classList.contains('btn')){
+  e.preventDefault();openDetail(cardDetail(link));
+ }
+});
+$('#closeDetail').addEventListener('click',()=>detailDialog.close());
+$('#detailBack').addEventListener('click',()=>detailDialog.close());
+detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close()});
+
 renderProfile();applyCompetitionFilters();renderQuiz();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
