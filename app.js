@@ -36,7 +36,10 @@ const searchItems=[
 {title:'HandballTV',desc:'Directs, replays, résumés, highlights et magazines',url:'https://www.handballtv.fr/home-static',page:'medias'},
 {title:'Règlements FFHandball',desc:'Textes officiels et documents fédéraux',url:'https://www.ffhandball.fr/vie-federale/documentation/reglements/',page:'arbitrage'},
 {title:'Formation et arbitrage',desc:'Ressources fédérales pour les arbitres',url:'https://www.ffhandball.fr/',page:'arbitrage'},
-{title:'Règles internationales IHF',desc:'Règles du jeu et ressources internationales',url:'https://www.ihf.info/',page:'arbitrage'},
+{title:'Règles internationales IHF',desc:'Règles du jeu indoor et ressources internationales',url:'https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf',page:'arbitrage'},
+{title:'Livret de l’arbitrage FFHandball 2026',desc:'Livret indoor, initiation JAJ et supports de formation CNA',url:'https://www.ffhandball.fr/vie-du-hand/jouer/documents_arbitrage/',page:'arbitrage'},
+{title:'Règlements FFHandball 2026-2027',desc:'Textes généraux et règlements des compétitions de la saison',url:'https://www.ffhandball.fr/vie-federale/documentation/reglements/',page:'arbitrage'},
+{title:'Bibliothèque des 18 règles',desc:'Recherche par numéro de règle, thème ou mot-clé',url:'https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf',page:'arbitrage'},
 {title:'EHF',desc:'Fédération européenne de handball',url:'https://www.eurohandball.com/',page:'medias'},
 {title:'LNH',desc:'Calendriers, résultats, classements et statistiques',url:'https://www.lnh.fr/',page:'competitions'},
 {title:'FFHandball',desc:'Fédération française, territoires et compétitions',url:'https://www.ffhandball.fr/',page:'competitions'}
