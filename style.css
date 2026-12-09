@@ -16,3 +16,30 @@
  background-size:cover;background-position:center 38%;
 }
 
+
+
+/* Logos de compétitions : plaques dédiées, sans recadrage des identités visuelles. */
+.competition-open img.competition-logo-image{
+ inset:0;width:100%;height:100%;object-fit:contain;object-position:center;
+ padding:42px 28px;background:linear-gradient(145deg,#f6f7f8,#e6ebef);
+ filter:none;
+}
+.competition-open:after{
+ background:linear-gradient(0deg,#081118f2 0%,#08111830 54%,#08111808 100%);
+}
+.competition-open img.competition-logo-image[src*="lequipe.fr"]{
+ object-fit:cover;object-position:86% 50%;padding:0;
+}
+#page-competitions .competition-card:has(.competition-logo-image) .competition-open{
+ background:#e9edf0;
+}
+#page-competitions .competition-card:has(.competition-logo-image) .comp-label{
+ text-shadow:0 1px 5px #000;
+}
+#page-arbitrage .referee-feature>img{
+ object-position:center 36%;
+}
+@media(max-width:680px){
+ .competition-open img.competition-logo-image{padding:34px 18px}
+}
+
