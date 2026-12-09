@@ -74,8 +74,9 @@ function cardDetail(link){
 }
 document.addEventListener('click',e=>{
  const link=e.target.closest('a');
- if(!link||!link.href||link.target==='_blank')return;
- if(link.matches('.competition-open,.league-tile,.source-card,.ref-card,.media-links a')||link.matches('.dash-card.dash-main')||link.closest('.media-feature,.referee-feature')&&link.classList.contains('btn')){
+ if(!link||!link.href)return;
+ if(link.target==='_blank'&&!link.matches('.competition-open,.league-tile,.source-card,.ref-card,.media-links a,.search-result,.dash-card.dash-main'))return;
+ if(link.matches('.competition-open,.league-tile,.source-card,.ref-card,.media-links a,.search-result')||link.matches('.dash-card.dash-main')||link.closest('.media-feature,.referee-feature')&&link.classList.contains('btn')){
   e.preventDefault();openDetail(cardDetail(link));
  }
 });
