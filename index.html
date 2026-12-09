@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12"><title>REFLEX — Handball Intelligence</title>
+<link rel="stylesheet" href="style.css?v=13"><title>REFLEX — Handball Intelligence</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -76,6 +76,14 @@
  </div>
  <div class="empty-state" id="emptyCompetitions" hidden><b>Aucune compétition dans cette sélection.</b><p>Modifie les filtres ou ajoute des compétitions à tes favoris.</p><button class="btn btn-outline" id="resetFilters">Réinitialiser les filtres</button></div>
  <div class="callout"><b>Transparence des données.</b><p>Cette version ouvre les pages des organisateurs. Les résultats et classements ne sont pas recopiés ici tant qu'un flux de données fiable et réutilisable n'est pas connecté.</p></div>
+
+ <section class="section-block intel-section">
+  <div class="section-heading"><div><span class="eyebrow">BASE DE CONNAISSANCE · 08 DOSSIERS</span><h2>Les compétitions <em>décryptées.</em></h2></div><p class="section-intro">Des fiches homogènes pour comprendre chaque compétition, identifier son organisateur et rejoindre les bonnes sources. Les données en direct ne sont pas simulées.</p></div>
+  <label class="intel-search-label" for="competitionIntelSearch">Rechercher dans les dossiers</label>
+  <input id="competitionIntelSearch" class="intel-search" type="search" placeholder="Nom, organisateur, territoire, catégorie…">
+  <div class="intel-grid" id="competitionIntelGrid" aria-live="polite"></div>
+  <p class="integrity-note"><b>Statut des données.</b> Les fiches décrivent le périmètre et les sources. Calendriers, classements, résultats et statistiques restent à consulter chez les organisateurs tant qu'une intégration autorisée n'est pas connectée.</p>
+ </section>
 </section>
 <section class="page" id="page-medias" data-page="medias">
  <div class="page-banner media-banner"><span class="eyebrow">VIDÉOS · RÉSUMÉS · REPORTAGES</span><h1>AU CŒUR <em>DU JEU.</em></h1><p>Retrouve les contenus vidéo du handball auprès des diffuseurs et organisateurs officiels. Les contenus protégés restent hébergés chez leurs ayants droit.</p></div>
@@ -137,7 +145,34 @@
    <article><b>04</b><h3>Communiquer</h3><p>Utiliser les signaux, la voix et la coordination avec son binôme et la table de marque.</p></article>
    <article><b>05</b><h3>Analyser</h3><p>Après la rencontre, revenir sur les situations importantes et vérifier les textes avant de conclure.</p></article>
   </div>
+
+ <section class="section-block section-dark rule-library-section">
+  <div class="section-heading"><div><span class="eyebrow">BIBLIOTHÈQUE RÉGLEMENTAIRE</span><h2>Retrouver la <em>bonne règle.</em></h2></div><p class="section-intro">Index de travail organisé selon les 18 règles du handball indoor IHF. Les résumés servent au repérage : le texte officiel et les adaptations FFHandball font foi.</p></div>
+  <div class="rule-source-row">
+   <a class="rule-source primary" href="https://www.ffhandball.fr/vie-du-hand/jouer/documents_arbitrage/" target="_blank" rel="noopener"><b>FFHANDBALL · CNA</b><strong>Livret de l'arbitrage 2026</strong><span>Documents indoor, initiation JAJ et supports de formation ↗</span></a>
+   <a class="rule-source" href="https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf" target="_blank" rel="noopener"><b>IHF · 1 JUILLET 2025</b><strong>Rules of the Game</strong><span>Texte international indoor, 18 règles ↗</span></a>
+   <a class="rule-source" href="https://www.ffhandball.fr/vie-federale/documentation/reglements/" target="_blank" rel="noopener"><b>FFHANDBALL · 2026–2027</b><strong>Règlements applicables</strong><span>Textes généraux et règlements des compétitions ↗</span></a>
+  </div>
+  <label class="intel-search-label" for="ruleSearch">Chercher un thème, un mot-clé ou un numéro d'article</label>
+  <input id="ruleSearch" class="intel-search" type="search" placeholder="Ex. : 7 mètres, jeu passif, sanctions, règle 8…">
+  <div class="rule-grid" id="ruleLibrary" aria-live="polite"></div>
+  <p class="integrity-note"><b>Attention aux versions.</b> L'IHF publie les règles internationales. En France, vérifie aussi le Livret de l'arbitrage FFHandball, les règlements 2026–2027 et les dispositions particulières de ta compétition. Une fiche de synthèse ne remplace jamais le texte intégral.</p>
  </section>
+ <section class="section-block incident-section">
+  <div class="section-heading"><div><span class="eyebrow">OUTIL D'ANALYSE · PERSONNEL</span><h2>Construire une fiche <em>de situation.</em></h2></div><p class="section-intro">Structure ton analyse à partir de faits observables. Cette fiche reste sur ton appareil et peut être copiée pour ton débriefing.</p></div>
+  <div class="incident-form" id="incidentForm">
+   <div class="incident-fields">
+    <label>Compétition / contexte<input id="incidentCompetition" maxlength="100" placeholder="Ex. : U18 départemental"></label>
+    <label>Période / temps de jeu<input id="incidentTime" maxlength="40" placeholder="Ex. : 2e période, 18:42"></label>
+    <label>Thème principal<select id="incidentTheme"><option value="Jeu avec le ballon">Jeu avec le ballon</option><option value="Zone">Zone</option><option value="Jeu passif">Jeu passif</option><option value="Faute et comportement">Faute et comportement</option><option value="Sanction disciplinaire">Sanction disciplinaire</option><option value="Jet de 7 mètres">Jet de 7 mètres</option><option value="Remise en jeu / exécution">Remise en jeu / exécution</option><option value="Gestion du temps">Gestion du temps</option><option value="Communication / coopération">Communication / coopération</option><option value="Autre">Autre</option></select></label>
+    <label>Référence réglementaire à vérifier<input id="incidentRule" maxlength="80" placeholder="Ex. : règle 8, article 8:…"></label>
+   </div>
+   <label class="incident-wide">Faits observés — sans interprétation<input id="incidentFacts" maxlength="800" placeholder="Décrire les positions, actions, contacts et éléments vus."></label>
+   <label class="incident-wide">Décision prise / communication<input id="incidentDecision" maxlength="500" placeholder="Quelle décision a été prise et comment a-t-elle été communiquée ?"></label>
+   <label class="incident-wide">Analyse et prochain axe de progrès<textarea id="incidentLearning" rows="3" maxlength="800" placeholder="Texte à vérifier, autre angle de vue, coordination avec le binôme, objectif concret…"></textarea></label>
+   <div class="incident-actions"><button type="button" class="btn btn-lime" id="copyIncident">Copier la fiche</button><button type="button" class="btn btn-outline" id="clearIncident">Effacer les champs</button><span id="incidentStatus" aria-live="polite">Aucune fiche enregistrée</span></div>
+  </div>
+ </section> </section>
  <div class="quiz-module"><div><span class="eyebrow">ENTRAÎNEMENT PERSONNEL</span><h2>Affûte ton <em>analyse.</em></h2><p>Trois questions pédagogiques pour travailler la méthode d'observation et le recours aux textes. Ce module ne remplace pas les consignes de formation.</p></div><div class="quiz-box"><span class="quiz-step" id="quizStep">QUESTION 01 / 03</span><h3 id="quizQuestion"></h3><div id="quizAnswers"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="btn btn-lime" id="quizNext" hidden>Question suivante →</button></div></div>
 </section>
 </main>
@@ -145,5 +180,5 @@
 <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle"><div class="detail-shell"><div class="detail-top"><span class="eyebrow" id="detailEyebrow">REFLEX / FICHE</span><button class="close-btn" id="closeDetail" type="button" aria-label="Fermer">×</button></div><img id="detailImage" class="detail-image" alt="" hidden><div class="detail-body"><h2 id="detailTitle"></h2><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><div class="detail-actions"><button class="btn btn-outline" id="detailBack" type="button">Retour à REFLEX</button><a class="btn btn-lime" id="detailSource" href="#" target="_blank" rel="noopener">Ouvrir la source officielle ↗</a></div></div></div></dialog>
 <dialog class="profile-dialog" id="profileDialog"><form method="dialog" id="profileForm"><div class="panel-top"><div><span class="eyebrow">PERSONNALISATION LOCALE</span><h2>Ton espace REFLEX</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div><p class="dialog-copy">Enregistre un pseudonyme et tes favoris sur cet appareil. Aucun compte en ligne n'est créé dans cette version.</p><label for="profileName">Pseudonyme (facultatif)</label><input id="profileName" maxlength="24" placeholder="Ex. : Arbitre 14"><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Annuler</button><button class="btn btn-lime" id="saveProfile" value="save">Enregistrer</button></div><button type="button" class="reset-local" id="resetLocal">Effacer mes préférences locales</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=12" defer></script>
+<script src="app.js?v=13" defer></script>
 </body></html>
