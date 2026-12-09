@@ -1,33 +1,30 @@
 # REFLEX — Handball Intelligence
-Version : V3 — refonte de l'interface et des rubriques.
+Version : V4 — ergonomie, recherche et personnalisation locale.
 
-## Direction produit
-REFLEX est un hub indépendant consacré au handball : compétitions françaises, européennes et internationales, médias officiels, territoires et arbitrage. L'interface a été reconstruite pour donner une place centrale au handball réel, avec une hiérarchie éditoriale forte et une navigation responsive.
+## Expérience
+- Navigation à quatre espaces, avec prise en charge du bouton retour du navigateur.
+- Recherche globale par compétition, ressource ou thème.
+- Filtres de compétitions combinables : zone, catégorie et favoris.
+- Favoris et pseudonyme enregistrés localement sur l'appareil.
+- Dialogue accessible, navigation clavier, état des boutons annoncé et respect de la préférence de réduction des animations.
+- Interface responsive et PWA avec renouvellement du cache.
 
-## Fonctionnalités présentes
-- Accueil éditorial avec photographie de match, accès rapides et rubriques.
-- Pages Compétitions, Médias et Arbitrage.
-- Filtres France / Europe / International.
-- Recherche locale parmi les rubriques référencées.
-- Quiz pédagogique d'analyse arbitrale.
-- Navigation mobile, mode invité et PWA.
-- Liens directs vers les sources officielles.
-
-## Photographies et licences
-Les images sont de vraies photographies de handball vérifiées sur Wikimedia Commons :
-- **Handball match.jpg** — auteur : liga-dnepr ; match du championnat ukrainien ; licence CC BY-SA 4.0. Source : https://commons.wikimedia.org/wiki/File:Handball_match.jpg
-- **Handball golakeeper.ahcp.00.jpg** — auteur : Marciljoni ; gardien de handball en action ; licence CC0 1.0. Source : https://commons.wikimedia.org/wiki/File:Handball_golakeeper.ahcp.00.jpg
-- **Arbitre handball - Jeu passif 20170531.jpg** — auteur : Wenflou ; signalement du jeu passif ; licence CC0 1.0. Source : https://commons.wikimedia.org/wiki/File:Arbitre_handball_-_Jeu_passif_20170531.jpg
-
-Les visuels illustrent le handball en général. Ils ne prétendent pas représenter les équipes, joueurs ou compétitions cités dans les liens.
+## Ce qui est réellement connecté
+Les liens ouvrent les pages publiques des organisateurs. Cette version ne prétend pas afficher des scores live ni des classements synchronisés. Les intégrations automatiques nécessitent des flux documentés et des droits de réutilisation. Les préférences sont locales : aucun compte serveur n'est créé.
 
 ## Sources de référence
+- LNH : https://www.lnh.fr/ (calendriers, résultats, classements, actualités, clubs, joueurs et statistiques)
+- FFHandball : https://www.ffhandball.fr/ (compétitions fédérales et territoires)
+- Règlements FFHandball : https://www.ffhandball.fr/vie-federale/documentation/reglements/
 - HandballTV : https://www.handballtv.fr/home-static
-- FFHandball — règlements : https://www.ffhandball.fr/vie-federale/documentation/reglements/
-- LNH — calendriers : https://www.lnh.fr/matchs/calendrier
-- LNH — statistiques : https://www.lnh.fr/daikin-starligue/stats/joueurs
 - EHF : https://www.eurohandball.com/
 - IHF : https://www.ihf.info/
 
-## Limites techniques et intégrations à réaliser
-Cette version ne prétend pas disposer de flux de scores en direct, de base de données de joueurs, ni de comptes synchronisés. Les données sont consultables auprès des organismes officiels. Une intégration automatique nécessitera des flux documentés, des autorisations de réutilisation ou des partenariats. GitHub Pages héberge uniquement le front-end statique ; les comptes et données partagées nécessitent un backend sécurisé. Les vidéos protégées sont accessibles uniquement via les lecteurs et liens autorisés des ayants droit.
+## Photographies
+- Handball match.jpg — https://commons.wikimedia.org/wiki/File:Handball_match.jpg
+- Handball golakeeper.ahcp.00.jpg — https://commons.wikimedia.org/wiki/File:Handball_golakeeper.ahcp.00.jpg
+- Arbitre handball - Jeu passif 20170531.jpg — https://commons.wikimedia.org/wiki/File:Arbitre_handball_-_Jeu_passif_20170531.jpg
+Les crédits et licences détaillés sont conservés dans les pages sources Wikimedia. Les photos illustrent le handball en général et ne prétendent pas représenter les équipes citées.
+
+## Hébergement et limites
+GitHub Pages héberge le front-end statique. Les comptes synchronisés, les notifications, les données en direct et les préférences multi-appareils nécessitent un backend et des intégrations autorisées. Les vidéos restent chez leurs ayants droit.
