@@ -57,3 +57,35 @@
 .competition-card[data-title="ProLigue"] .competition-open{background:#fff!important;}
 .competition-card[data-title="ProLigue"] .competition-open img.competition-logo-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:center!important;padding:12px!important;background:#fff!important;opacity:1!important;visibility:visible!important;}
 .competition-card[data-title="ProLigue"] .competition-open:after{background:linear-gradient(0deg,#081118ee 0%,transparent 42%)!important;pointer-events:none;}
+
+/* REFLEX 10 — approfondissement des espaces médias, compétition et arbitrage. */
+.media-guide{margin-top:22px}
+.media-guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.media-guide-grid>a{min-height:205px;padding:20px;background:#172630;border:1px solid #ffffff16;display:flex;flex-direction:column;gap:12px;transition:.2s}
+.media-guide-grid>a:hover{border-color:var(--lime);transform:translateY(-3px)}
+.media-guide-grid b{font-size:8px;letter-spacing:1.5px;color:var(--lime)}
+.media-guide-grid strong{font:900 27px/.95 var(--display);text-transform:uppercase}
+.media-guide-grid span{font-size:10px;line-height:1.7;color:#aab7b8}
+.media-guide-grid i{font-style:normal;font-size:9px;color:var(--lime);font-weight:900;margin-top:auto}
+.workbench-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.workbench-panel{padding:24px;background:#14212a;border:1px solid #ffffff14}
+.workbench-panel h3{font:900 30px/.95 var(--display);text-transform:uppercase;margin:12px 0}
+.workbench-help{font-size:10px;line-height:1.7;color:#aab7b8;max-width:560px}
+.match-checks{display:grid;gap:0;margin:20px 0}
+.match-checks label{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:10px;line-height:1.55;color:#d9e0dc;cursor:pointer}
+.match-checks input{width:17px;height:17px;accent-color:var(--lime);flex:none;margin:0}
+.check-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:9px;color:var(--lime)}
+.check-progress button{border:0;background:none;color:#aab7b8;text-decoration:underline;font-size:9px;cursor:pointer;min-height:36px}
+.progress-track{height:5px;background:#ffffff16;margin-top:10px;overflow:hidden}
+.progress-track span{display:block;width:0;height:100%;background:var(--lime);transition:width .2s}
+.note-label{display:block;font-size:9px;color:var(--lime);font-weight:900;margin:18px 0 8px}
+#matchNotes{width:100%;min-height:190px;resize:vertical;background:#0b151d;border:1px solid #ffffff25;color:#f4f6f1;padding:13px;font:500 11px/1.7 var(--font);outline:none}
+#matchNotes:focus{border-color:var(--lime)}
+.referee-method{padding-top:30px}
+.method-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.method-grid article{padding:20px;background:#14212a;border-top:2px solid var(--lime);min-height:175px}
+.method-grid article>b{font:900 24px var(--display);color:var(--lime)}
+.method-grid h3{font:900 25px var(--display);text-transform:uppercase;margin:10px 0}
+.method-grid p{font-size:10px;line-height:1.7;color:#aab7b8;margin:0}
+@media(max-width:900px){.media-guide-grid{grid-template-columns:repeat(2,1fr)}.method-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.media-guide-grid,.workbench-grid{grid-template-columns:1fr}.media-guide-grid>a{min-height:160px}.workbench-panel{padding:18px}.method-grid{grid-template-columns:1fr 1fr}.method-grid article{min-height:0;padding:16px}.method-grid h3{font-size:22px}}
