@@ -45,5 +45,10 @@
 
 
 /* ProLigue : logo officiel fourni par la LNH/HandballTV, affiché entier et centré. */
-.competition-open img.competition-logo-image[src*="pl-logo-V2.jpg"]{object-fit:contain;object-position:center;padding:24px;background:#174b91;}
+.competition-open img.competition-logo-image[src*="pl-logo-V2.png"]{object-fit:contain;object-position:center;padding:24px;background:#174b91;}
 @media(max-width:680px){.competition-open img.competition-logo-image[src*="pl-logo-V2.jpg"]{padding:18px}}
+
+/* ProLigue : conserver le logo officiel dans son ratio natif et garantir son contraste. */
+.competition-card[data-title="ProLigue"] .competition-open{background:#fff!important;}
+.competition-card[data-title="ProLigue"] .competition-open img.competition-logo-image{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important;padding:20px!important;background:#fff!important;opacity:1!important;visibility:visible!important;}
+.competition-card[data-title="ProLigue"] .competition-open:after{background:linear-gradient(0deg,#081118ee 0%,transparent 42%)!important;pointer-events:none;}
