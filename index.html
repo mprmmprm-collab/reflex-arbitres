@@ -6,14 +6,14 @@
 <meta name="color-scheme" content="dark"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13"><title>REFLEX — Handball Intelligence</title>
+<link rel="stylesheet" href="style.css?v=17"><title>REFLEX — Handball Intelligence</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <header class="topbar">
  <a class="brand" href="#accueil" data-page="accueil" aria-label="REFLEX, accueil"><span class="brand-mark">R<span>.</span></span><span class="brand-name">REFLEX<small>HANDBALL INTELLIGENCE</small></span></a>
  <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
-  <a class="nav-link active" href="#accueil" data-page="accueil">Accueil</a><a class="nav-link" href="#competitions" data-page="competitions">Compétitions</a><a class="nav-link" href="#medias" data-page="medias">Médias</a><a class="nav-link" href="#arbitrage" data-page="arbitrage">Arbitrage</a>
+  <a class="nav-link active" href="#accueil" data-page="accueil">Accueil</a><a class="nav-link" href="#competitions" data-page="competitions">Compétitions</a><a class="nav-link" href="#donnees" data-page="donnees">Données</a><a class="nav-link" href="#medias" data-page="medias">Médias</a><a class="nav-link" href="#arbitrage" data-page="arbitrage">Arbitrage</a>
  </nav>
  <div class="top-actions"><button class="icon-btn" id="searchToggle" aria-label="Rechercher dans REFLEX" aria-expanded="false">⌕</button><button class="profile-btn" id="profileBtn" aria-haspopup="dialog"><span id="profileLabel">Mon espace</span><b id="profileInitial">G</b></button><button class="menu-btn" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button></div>
 </header>
@@ -85,6 +85,46 @@
   <p class="integrity-note"><b>Statut des données.</b> Les fiches décrivent le périmètre et les sources. Calendriers, classements, résultats et statistiques restent à consulter chez les organisateurs tant qu'une intégration autorisée n'est pas connectée.</p>
  </section>
 </section>
+
+<section class="page" id="page-donnees" data-page="donnees">
+ <div class="page-banner data-banner"><span class="eyebrow">REFLEX DATA LAB · VERSION 7</span><h1>LE HANDBALL <em>EN DONNÉES.</em></h1><p>Un espace de travail pour réunir, explorer et relier les données de rencontres, clubs, équipes, joueurs et arbitres. Chaque import conserve sa provenance.</p></div>
+ <section class="section-block data-lab-intro">
+  <div class="data-trust"><span class="data-live-dot"></span><div><b>ESPACE DE DONNÉES LOCAL</b><small>Import, indexation et recherche fonctionnent sur cet appareil. Aucun score n'est inventé.</small></div><span class="data-mode">MODE LOCAL</span></div>
+  <div class="data-kpis"><article><small>ENREGISTREMENTS</small><b id="dataTotal">0</b><span>dans ta bibliothèque</span></article><article><small>JEUX DE DONNÉES</small><b id="dataSets">0</b><span>sources importées</span></article><article><small>DERNIER IMPORT</small><b id="dataLast">—</b><span>date locale</span></article><article><small>COUVERTURE</small><b id="dataTypes">0/5</b><span>types de données</span></article></div>
+ </section>
+ <section class="section-block section-dark data-import-section">
+  <div class="section-heading"><div><span class="eyebrow">01 / INGESTION</span><h2>Construire ta <em>base.</em></h2></div><p class="section-intro">Importe un export JSON ou CSV provenant d'une source autorisée. REFLEX détecte les structures courantes, normalise les champs utiles et conserve le fichier d'origine dans ta bibliothèque locale.</p></div>
+  <div class="data-import-grid">
+   <label class="data-drop" for="dataFile"><span class="data-drop-icon">＋</span><b>Importer un fichier</b><small>JSON ou CSV · jusqu'à 8 Mo</small><input id="dataFile" type="file" accept=".json,.csv,application/json,text/csv"></label>
+   <div class="data-import-options">
+    <label>Type de données<select id="dataType"><option value="auto">Détection automatique</option><option value="matches">Rencontres</option><option value="clubs">Clubs</option><option value="teams">Équipes</option><option value="players">Joueurs</option><option value="referees">Arbitres</option></select></label>
+    <label>Nom de la source<input id="dataSource" maxlength="90" placeholder="Ex. : Export FFHandball — comité 92"></label>
+    <button class="btn btn-lime" id="importData" type="button" disabled>Analyser et importer</button>
+    <button class="btn btn-outline" id="downloadTemplate" type="button">Télécharger un modèle CSV</button>
+    <p id="importStatus" class="data-status" aria-live="polite">Choisis un fichier pour commencer.</p>
+   </div>
+  </div>
+  <p class="integrity-note"><b>Protection des données.</b> Les fichiers restent dans le stockage local du navigateur. N'importe pas de numéros de licence, coordonnées personnelles ou données privées de mineurs. Pour une diffusion publique, utilise uniquement des données dont tu as le droit de réutilisation.</p>
+ </section>
+ <section class="section-block data-explorer">
+  <div class="section-heading"><div><span class="eyebrow">02 / EXPLORATION</span><h2>Explorer les <em>données.</em></h2></div><p class="section-intro">Recherche transversale, filtres par type et fiches détaillées. Les relations sont proposées à partir des identifiants et noms présents dans les fichiers importés.</p></div>
+  <div class="data-searchbar"><input id="dataSearch" type="search" placeholder="Rechercher un club, un joueur, un arbitre, un match…"><select id="dataFilter"><option value="all">Tous les types</option><option value="matches">Rencontres</option><option value="clubs">Clubs</option><option value="teams">Équipes</option><option value="players">Joueurs</option><option value="referees">Arbitres</option></select><select id="dataSetFilter"><option value="all">Toutes les sources</option></select></div>
+  <div class="data-results-head"><span id="dataResultCount">0 résultat</span><button class="text-link" id="clearDataSearch" type="button">Effacer la recherche</button></div>
+  <div class="data-results" id="dataResults" aria-live="polite"><div class="data-empty"><b>Ta bibliothèque est prête.</b><p>Importe un fichier JSON ou CSV pour commencer à explorer tes données.</p></div></div>
+  <div class="data-pagination"><button class="btn btn-outline" id="dataPrev" disabled>← Précédent</button><span id="dataPageLabel">Page 0 / 0</span><button class="btn btn-outline" id="dataNext" disabled>Suivant →</button></div>
+ </section>
+ <section class="section-block section-dark">
+  <div class="section-heading"><div><span class="eyebrow">03 / SOURCES & CONNECTEURS</span><h2>Relier les <em>écosystèmes.</em></h2></div><p class="section-intro">Le socle d'intégration est prêt côté interface. Les connexions automatiques nécessitent un serveur sécurisé : aucune clé privée ne doit être placée dans le JavaScript public.</p></div>
+  <button class="btn btn-outline" id="deleteDataSet" type="button">Gérer / supprimer le jeu de données sélectionné</button><div class="connector-grid">
+   <a class="connector-card" href="https://www.ffhandball.fr/" target="_blank" rel="noopener"><b>FRANCE · FÉDÉRATION</b><strong>FFHandball</strong><span>Référentiel fédéral, compétitions territoriales, feuilles de match et documents officiels.</span><i>Ouvrir la fédération ↗</i></a>
+   <a class="connector-card" href="https://www.lnh.fr/matchs/calendrier" target="_blank" rel="noopener"><b>FRANCE · PROFESSIONNEL</b><strong>LNH</strong><span>Daikin StarLigue et ProLigue : calendriers, résultats, classements et actualités.</span><i>Ouvrir les calendriers ↗</i></a>
+   <a class="connector-card" href="https://www.eurohandball.com/" target="_blank" rel="noopener"><b>EUROPE</b><strong>EHF</strong><span>Compétitions européennes, clubs, sélections et informations officielles.</span><i>Ouvrir l'EHF ↗</i></a>
+   <a class="connector-card" href="https://www.ihf.info/competitions" target="_blank" rel="noopener"><b>INTERNATIONAL</b><strong>IHF</strong><span>Compétitions mondiales et équipes nationales.</span><i>Ouvrir l'IHF ↗</i></a>
+  </div>
+  <div class="connector-note"><b>Pourquoi pas de direct automatique aujourd'hui ?</b><p>Les API françaises documentées nécessitent une clé et un appel serveur (pas d'en-têtes CORS pour le navigateur). Une clé placée dans GitHub Pages serait exposée à tous les visiteurs. Cette version apporte donc un vrai import local et une structure d'exploration, sans prétendre être déjà reliée à un flux privé.</p><a href="https://handapi.fr/" target="_blank" rel="noopener">Documentation technique de l'API Handball France ↗</a></div>
+ </section>
+</section>
+
 <section class="page" id="page-medias" data-page="medias">
  <div class="page-banner media-banner"><span class="eyebrow">VIDÉOS · RÉSUMÉS · REPORTAGES</span><h1>AU CŒUR <em>DU JEU.</em></h1><p>Retrouve les contenus vidéo du handball auprès des diffuseurs et organisateurs officiels. Les contenus protégés restent hébergés chez leurs ayants droit.</p></div>
  <div class="media-feature"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Equipe%20de%20France%20au%20TIPIFF%202015-20151129%203.JPG?width=1500" alt="Équipe de France féminine de handball en tournoi"><div><span class="eyebrow">LE HANDBALL EN IMAGES</span><h2>Le match.<br><em>Les émotions.</em></h2><p>Directs, replays, résumés, top buts, top arrêts, reportages et magazines.</p><a class="btn btn-lime" href="https://www.handballtv.fr/home-static" target="_blank" rel="noopener">Explorer HandballTV ↗</a></div></div>
@@ -175,10 +215,11 @@
  </section> </section>
  <div class="quiz-module"><div><span class="eyebrow">ENTRAÎNEMENT PERSONNEL</span><h2>Affûte ton <em>analyse.</em></h2><p>Une série de dix questions pour travailler la lecture du jeu, le placement, la coopération arbitrale et le recours aux textes. Ce module ne remplace pas les règles officielles ni les consignes de formation.</p></div><div class="quiz-box"><span class="quiz-step" id="quizStep">QUESTION 01 / 10</span><h3 id="quizQuestion"></h3><div id="quizAnswers"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="btn btn-lime" id="quizNext" hidden>Question suivante →</button></div></div>
 </section>
+<dialog id="dataRecordDialog"><div class="panel-top"><div><span class="eyebrow">REFLEX DATA LAB / FICHE</span><h2 id="dataRecordTitle">Fiche</h2></div><button class="close-btn" id="closeDataRecord" type="button">×</button></div><div id="dataRecordBody"></div></dialog>
 </main>
 <footer class="site-footer"><a class="brand" href="#accueil" data-page="accueil"><span class="brand-mark">R<span>.</span></span><span class="brand-name">REFLEX<small>HANDBALL INTELLIGENCE</small></span></a><p>Un seul terrain. Toutes les perspectives.</p><div><a href="https://www.ffhandball.fr/" target="_blank" rel="noopener">FFHandball</a><a href="https://www.lnh.fr/" target="_blank" rel="noopener">LNH</a><a href="https://www.eurohandball.com/" target="_blank" rel="noopener">EHF</a><a href="https://www.ihf.info/" target="_blank" rel="noopener">IHF</a><a href="https://www.handballtv.fr/home-static" target="_blank" rel="noopener">HandballTV</a></div><small>© 2026 REFLEX · Projet indépendant. Photographies issues de Wikimedia Commons ; auteurs et licences consultables sur les fiches originales.</small></footer>
 <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle"><div class="detail-shell"><div class="detail-top"><span class="eyebrow" id="detailEyebrow">REFLEX / FICHE</span><button class="close-btn" id="closeDetail" type="button" aria-label="Fermer">×</button></div><img id="detailImage" class="detail-image" alt="" hidden><div class="detail-body"><h2 id="detailTitle"></h2><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><div class="detail-actions"><button class="btn btn-outline" id="detailBack" type="button">Retour à REFLEX</button><a class="btn btn-lime" id="detailSource" href="#" target="_blank" rel="noopener">Ouvrir la source officielle ↗</a></div></div></div></dialog>
 <dialog class="profile-dialog" id="profileDialog"><form method="dialog" id="profileForm"><div class="panel-top"><div><span class="eyebrow">PERSONNALISATION LOCALE</span><h2>Ton espace REFLEX</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div><p class="dialog-copy">Enregistre un pseudonyme et tes favoris sur cet appareil. Aucun compte en ligne n'est créé dans cette version.</p><label for="profileName">Pseudonyme (facultatif)</label><input id="profileName" maxlength="24" placeholder="Ex. : Arbitre 14"><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Annuler</button><button class="btn btn-lime" id="saveProfile" value="save">Enregistrer</button></div><button type="button" class="reset-local" id="resetLocal">Effacer mes préférences locales</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=16" defer></script>
+<script src="app.js?v=17" defer></script>
 </body></html>
