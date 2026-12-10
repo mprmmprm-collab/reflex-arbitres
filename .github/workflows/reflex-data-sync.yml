@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
       - name: Fetch FFHandball match data
         env:
-          HANDAPI_KEY: \${{ secrets.HANDAPI_KEY }}
+          HANDAPI_KEY: ${{ secrets.HANDAPI_KEY }}
           HANDAPI_BASE_URL: https://handapi.fr
         run: python scripts/sync_handball.py
       - name: Publish updated feed
