@@ -1,4 +1,4 @@
-const CACHE='reflex-handball-v23';
+const CACHE='reflex-handball-v24';
 const CORE=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('reflex-handball-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
