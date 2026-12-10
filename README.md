@@ -66,3 +66,9 @@ GitHub Pages héberge le front-end statique. Toute synchronisation, compte utili
 - Le répertoire des clubs FFHandball propose désormais un filtre par région administrative française, à partir du département publié dans le flux source.
 - La recherche textuelle et le filtre régional peuvent être combinés. Les départements non reconnus sont regroupés dans « Outre-mer / non classé ».
 - Cette classification géographique sert à la navigation ; elle ne constitue pas un classement sportif ni une validation d'affiliation.
+
+
+## Contrôles qualité continus
+- À chaque modification de la branche principale, GitHub Actions vérifie la syntaxe JavaScript, l'unicité des identifiants HTML, les références entre le script et l'interface, la navigation et le câblage des modules principaux.
+- Le contrôle qualité est indépendant de la synchronisation des données.
+- La synchronisation automatique est déclenchée toutes les six heures et lors d'une modification du connecteur ou de son workflow, pas à chaque retouche visuelle.
