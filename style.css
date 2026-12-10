@@ -193,7 +193,7 @@
 
 /* REFLEX NEXUS V8 — connected entity explorer */
 .data-live-dot.is-online{background:#d8f36a;box-shadow:0 0 0 5px #d8f36a24,0 0 16px #d8f36a88}
-.feed-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px}
+.feed-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px 220px;gap:10px}.feed-type-filter[hidden]{display:none}
 .feed-type-filter{min-height:44px;background:#0b151d;color:#f4f6f1;border:1px solid #ffffff25;padding:10px 12px;font:700 10px var(--font)}
 .feed-search{margin:0}
 .feed-entity-title{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:18px 0 12px}
@@ -211,7 +211,7 @@
 .related-record-btn span{font-size:8px;text-transform:uppercase;color:var(--lime);letter-spacing:.8px}
 .related-record-btn b{font-size:11px;overflow-wrap:anywhere}
 .search-result{width:100%;text-align:left;color:inherit;cursor:pointer;font:inherit}
-@media(max-width:620px){.feed-toolbar{grid-template-columns:1fr}.related-record-list{grid-template-columns:1fr}.feed-entity-title b{font-size:17px}}
+@media(max-width:820px){.feed-toolbar{grid-template-columns:1fr 1fr}.feed-toolbar .feed-search{grid-column:1/-1}}\n@media(max-width:620px){.feed-toolbar{grid-template-columns:1fr}.related-record-list{grid-template-columns:1fr}.feed-entity-title b{font-size:17px}}
 
 
 /* REFLEX NEXUS V9 — carnet de progression arbitrale */
