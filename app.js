@@ -29,7 +29,7 @@ function renderCompetitionProfiles(){
 /* REFLEX DATA LAB — import local, normalisation, recherche et fiches d'entités. */
 const dataDBName='reflex-data-lab-v1',dataStore='records';
 let dataDB=null,stagedFile=null,dataPage=0,dataPageSize=12,dataRows=[];
-const typeLabels={matches:'Rencontre',clubs:'Club',teams:'Équipe',players:'Joueur',referees:'Arbitre'};
+const typeLabels={matches:'Rencontre',clubs:'Club',teams:'Équipe',players:'Joueur',referees:'Arbitre',competitions:'Compétition'};
 const aliases={
  matches:['match','matches','rencontre','rencontres','matchs','games'],
  clubs:['club','clubs'],
@@ -74,7 +74,7 @@ function showDataRecord(r){
 function showAutomaticRecord(type,item){
  const raw={...item};
  const name=type==='matches'?[item.home,item.away].filter(Boolean).join(' — '):item.name||item.nom||item.competition;
- showDataRecord({type:type==='competitions'?'clubs':type,name:name||'Fiche REFLEX',raw,source:'Flux automatique FFHandball',importedAt:automaticFeed.updatedAt||null,sourceUrl:item.sourceUrl||''});
+ showDataRecord({type:type,name:name||'Fiche REFLEX',raw,source:'Flux automatique FFHandball',importedAt:automaticFeed.updatedAt||null,sourceUrl:item.sourceUrl||''});
 }
 function exportDataJSON(){const selected=$('#dataSetFilter').value;const rows=dataRows.filter(r=>selected==='all'||r.datasetId===selected);if(!rows.length){$('#importStatus').textContent='Aucune donnée à exporter.';return}const payload={application:'REFLEX Data Lab',exportedAt:new Date().toISOString(),records:rows.map(({id,...rest})=>rest)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reflex-export-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);$('#importStatus').textContent=rows.length+' enregistrement(s) exporté(s).'}
 function downloadCSVTemplate(){const rows=[['id_ffhb_match','date_heure','equipe_dom_nom','equipe_ext_nom','score_dom','score_ext','statut','competition_nom'],['EXEMPLE-001','2026-09-12T19:00:00+02:00','Club A','Club B','','','a_jouer','Championnat exemple']];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reflex-modele-rencontres.csv';a.click();URL.revokeObjectURL(url)}
