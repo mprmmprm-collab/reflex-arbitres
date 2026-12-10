@@ -27,8 +27,9 @@ for (const page of pages) {
 }
 if (!html.includes('id="refLogForm"') || !js.includes('initRefereeLog();')) failures.push('Arbitration log is not wired.');
 if (!html.includes('id="feedResults"') || !js.includes('initAutomaticFeed();')) failures.push('Automatic feed is not wired.');
+if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepartment(c.department)')) failures.push('Regional club filter is not wired.');
 if (!/app\.js\?v=23/.test(html) || !/style\.css\?v=20/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
-if (!/reflex-handball-v23/.test(sw)) failures.push('Service worker cache version is not V23.');
+if (!/reflex-handball-v24/.test(sw)) failures.push('Service worker cache version is not V23.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
 
 if (failures.length) {
