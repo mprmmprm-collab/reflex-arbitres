@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Synchronise un flux public de rencontres FFHandball vers REFLEX.
-Aucune donnée individuelle de joueur/arbitre n'est exportée.
+"""Synchronise le catalogue public FFHandball vers REFLEX.
+Les appels API sont effectués côté serveur. Les contacts personnels ne sont pas exportés.
 """
-import json, os, sys, time
+import json
+import os
+import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -15,66 +18,107 @@ OUT = Path("data/reflex-feed.json")
 NOW = datetime.now(timezone.utc)
 START = (NOW - timedelta(days=7)).date().isoformat()
 END = (NOW + timedelta(days=30)).date().isoformat()
-HEADERS = {"Accept": "application/json", "User-Agent": "REFLEX-Handball-Connect/1.0"}
+HEADERS = {"Accept": "application/json", "User-Agent": "REFLEX-Handball-Connect/2.0"}
 if KEY:
     HEADERS["Authorization"] = "Bearer " + KEY
 
-def fetch_page(offset):
-    query = urlencode({"date_from": START, "date_to": END, "limit": 100, "offset": offset})
-    req = Request(f"{BASE}/v1/matchs?{query}", headers=HEADERS)
-    with urlopen(req, timeout=30) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-        raise RuntimeError("Réponse API inattendue : tableau 'data' absent.")
-    return payload
+def fetch_collection(path, extra=None, max_records=5000):
+    """Lit une collection paginée (limit<=100) sans dépasser une borne connue."""
+    rows, offset = [], 0
+    while offset < max_records:
+        params = {"limit": min(100, max_records - offset), "offset": offset}
+        params.update(extra or {})
+        request = Request(f"{BASE}{path}?{urlencode(params)}", headers=HEADERS)
+        with urlopen(request, timeout=35) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+            raise RuntimeError(f"Réponse API inattendue pour {path}: tableau data absent.")
+        page = payload["data"]
+        rows.extend(page)
+        meta = payload.get("meta") or {}
+        total = int(meta.get("total", len(rows)))
+        if not page or len(rows) >= total or len(page) < params["limit"]:
+            break
+        offset += len(page)
+        time.sleep(0.55)
+    return rows
 
-def clean(match):
+def clean_match(row):
     return {
-        "id": str(match.get("id_ffhb_match") or ""),
-        "date": match.get("date_heure"),
-        "status": match.get("statut"),
-        "home": match.get("equipe_dom_nom"),
-        "away": match.get("equipe_ext_nom"),
-        "homeScore": match.get("score_dom"),
-        "awayScore": match.get("score_ext"),
-        "competition": match.get("competition_nom"),
-        "city": match.get("salle_ville") or match.get("ville"),
-        "sourceUrl": match.get("fdm_url"),
+        "id": str(row.get("id_ffhb_match") or ""),
+        "date": row.get("date_heure"),
+        "status": row.get("statut"),
+        "home": row.get("equipe_dom_nom"),
+        "away": row.get("equipe_ext_nom"),
+        "homeScore": row.get("score_dom"),
+        "awayScore": row.get("score_ext"),
+        "competition": row.get("competition_nom"),
+        "competitionId": str(row.get("poule_id_ffhb") or ""),
+        "city": row.get("salle_ville") or row.get("ville"),
+        "sourceUrl": row.get("fdm_url"),
+    }
+
+def clean_club(row):
+    # Exclusion volontaire des numéros de téléphone et adresses e-mail.
+    return {
+        "id": str(row.get("id_ffhb") or ""),
+        "code": str(row.get("code_ffhb") or ""),
+        "name": row.get("nom") or "",
+        "city": row.get("ville") or "",
+        "department": str(row.get("departement_code") or ""),
     }
 
 def main():
-    all_rows = []
-    offset = 0
-    while offset < 500:
-        payload = fetch_page(offset)
-        page = payload["data"]
-        all_rows.extend(clean(row) for row in page)
-        meta = payload.get("meta") or {}
-        total = int(meta.get("total", len(all_rows)))
-        if not page or len(all_rows) >= total or len(page) < 100:
-            break
-        offset += len(page)
-        time.sleep(0.6)
-    all_rows.sort(key=lambda row: row.get("date") or "")
+    matches = [clean_match(row) for row in fetch_collection(
+        "/v1/matchs",
+        {"date_from": START, "date_to": END},
+        max_records=5000,
+    )]
+    clubs = [clean_club(row) for row in fetch_collection(
+        "/v1/clubs",
+        max_records=5000,
+    )]
+    matches.sort(key=lambda row: row.get("date") or "")
+    clubs.sort(key=lambda row: (row.get("name") or "").casefold())
+    competitions_by_id = {}
+    for match in matches:
+        cid = match.get("competitionId")
+        name = match.get("competition")
+        if cid or name:
+            key = cid or name
+            item = competitions_by_id.setdefault(key, {
+                "id": cid,
+                "name": name or "Compétition non renseignée",
+                "matchCount": 0,
+            })
+            item["matchCount"] += 1
+    competitions = sorted(competitions_by_id.values(), key=lambda row: (row["name"] or "").casefold())
     document = {
-        "schemaVersion": 1,
-        "sourceLabel": "API Handball France · données publiques FFHandball",
+        "schemaVersion": 2,
+        "sourceLabel": "API Handball France · données publiques issues de FFHandball",
         "sourceUrl": "https://handapi.fr/",
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "window": {"from": START, "to": END},
-        "count": len(all_rows),
-        "matches": all_rows,
+        "counts": {
+            "matches": len(matches),
+            "clubs": len(clubs),
+            "competitions": len(competitions),
+        },
+        "matches": matches,
+        "clubs": clubs,
+        "competitions": competitions,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"REFLEX feed: {len(all_rows)} matches written to {OUT}")
+    print("REFLEX feed refreshed: "
+          f"{len(matches)} matches, {len(clubs)} clubs, {len(competitions)} competitions")
 
 if __name__ == "__main__":
     try:
         main()
     except HTTPError as exc:
         if exc.code == 401:
-            print("API 401: ajoute le secret HANDAPI_KEY dans les paramètres Actions du dépôt.", file=sys.stderr)
+            print("API 401: ajoute ou renouvelle le secret HANDAPI_KEY dans GitHub Actions.", file=sys.stderr)
         elif exc.code == 429:
             print("API 429: quota atteint ; la prochaine synchronisation planifiée réessaiera.", file=sys.stderr)
         else:
