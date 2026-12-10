@@ -277,6 +277,71 @@ function initMatchWorkbench(){
 }
 
 
+
+/* Carnet d'arbitrage personnel — données conservées localement. */
+function initRefereeLog(){
+ const key='reflex.referee-log.v1';
+ const $id=id=>document.getElementById(id);
+ const form=$id('refLogForm');
+ if(!form)return;
+ const date=$id('refLogDate');
+ date.value=new Date().toLocaleDateString('en-CA');
+ let entries=[];
+ try{const parsed=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(parsed))entries=parsed}catch(e){}
+ const average=entry=>{const values=Object.values(entry.ratings||{}).map(Number).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);return values.length?values.reduce((a,b)=>a+b,0)/values.length:0};
+ const formatDate=value=>{if(!value)return 'Date non précisée';const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(d)};
+ const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function persist(){
+  try{localStorage.setItem(key,JSON.stringify(entries));$id('refLogStatus').textContent='Carnet enregistré sur cet appareil';render()}
+  catch(e){$id('refLogStatus').textContent='Stockage indisponible : exporte tes données avant de fermer cette page.'}
+ }
+ function render(){
+  const total=entries.length;
+  const avg=total?entries.reduce((sum,e)=>sum+average(e),0)/total:0;
+  $id('refLogTotal').textContent=String(total);
+  $id('refLogAverage').textContent=total?avg.toFixed(1).replace('.',',')+'/5':'—';
+  const latest=[...entries].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+  $id('refLogLast').textContent=latest?formatDate(latest.date):'—';
+  const history=$id('refLogHistory');
+  if(!total){history.innerHTML='<div class="data-empty"><b>Ton carnet commence ici.</b><p>Après une rencontre, ajoute une entrée pour construire ton historique.</p></div>';return}
+  history.innerHTML=[...entries].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(entry=>{
+   const ratings=entry.ratings||{};
+   const bars=[['Placement',ratings.position],['Communication',ratings.communication],['Coopération',ratings.teamwork],['Cohérence',ratings.consistency]];
+   return '<article class="ref-log-entry"><div class="ref-log-entry-top"><span>'+escape(formatDate(entry.date))+'</span><b>'+average(entry).toFixed(1).replace('.',',')+'/5</b></div><h4>'+escape(entry.category||'Rencontre')+'</h4><p>'+escape(entry.competition||'Contexte non précisé')+' · '+escape(entry.role||'')+'</p><div class="ref-log-bars">'+bars.map(([label,value])=>'<div><span>'+label+'</span><b>'+Number(value||0)+'/5</b><i><u style="width:'+(Number(value||0)*20)+'%"></u></i></div>').join('')+'</div>'+(entry.goal?'<p class="ref-log-goal"><strong>Prochain objectif :</strong> '+escape(entry.goal)+'</p>':'')+'<button type="button" class="ref-log-delete" data-delete-ref-log="'+escape(entry.id)+'">Supprimer cette entrée</button></article>';
+  }).join('');
+ }
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const entry={
+   id:(globalThis.crypto?.randomUUID?.()||('ref-'+Date.now()+'-'+Math.random().toString(36).slice(2,8))),
+   date:date.value,category:$id('refLogCategory').value.trim(),competition:$id('refLogCompetition').value.trim(),role:$id('refLogRole').value,
+   ratings:{position:Number($id('refRatePosition').value),communication:Number($id('refRateCommunication').value),teamwork:Number($id('refRateTeamwork').value),consistency:Number($id('refRateConsistency').value)},
+   success:$id('refLogSuccess').value.trim(),improve:$id('refLogImprove').value.trim(),goal:$id('refLogGoal').value.trim(),createdAt:new Date().toISOString()
+  };
+  if(!entry.date){$id('refLogStatus').textContent='Renseigne la date de la rencontre.';return}
+  entries.push(entry);persist();
+  form.reset();date.value=new Date().toLocaleDateString('en-CA');
+  ['refRatePosition','refRateCommunication','refRateTeamwork','refRateConsistency'].forEach(id=>$id(id).value='3');
+ });
+ $id('refLogHistory').addEventListener('click',event=>{
+  const button=event.target.closest('[data-delete-ref-log]');
+  if(!button)return;
+  entries=entries.filter(entry=>entry.id!==button.dataset.deleteRefLog);persist();
+ });
+ $id('clearRefLog').addEventListener('click',()=>{
+  if(!entries.length)return;
+  if(!confirm('Supprimer toutes les entrées de ce carnet sur cet appareil ?'))return;
+  entries=[];persist();
+ });
+ $id('exportRefLog').addEventListener('click',()=>{
+  const payload={product:'REFLEX',exportedAt:new Date().toISOString(),schemaVersion:1,entries};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=url;anchor.download='reflex-carnet-arbitrage.json';document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(url);
+  $id('refLogStatus').textContent='Export JSON préparé.';
+ });
+ render();
+}
+
 /* Chaque grande carte ouvre une fiche REFLEX avant de proposer sa source externe. */
 const detailDialog=$('#detailDialog');
 function openDetail(data){
@@ -312,5 +377,5 @@ $('#closeDetail').addEventListener('click',()=>detailDialog.close());
 $('#detailBack').addEventListener('click',()=>detailDialog.close());
 detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close()});
 
-renderProfile();applyCompetitionFilters();initDataLab();initAutomaticFeed();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);renderQuiz();initMatchWorkbench();initIncidentForm();
+renderProfile();applyCompetitionFilters();initDataLab();initAutomaticFeed();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);renderQuiz();initMatchWorkbench();initIncidentForm();initRefereeLog();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
