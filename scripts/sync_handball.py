@@ -12,7 +12,7 @@ from urllib.parse import urlencode, urljoin
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-BASE = os.environ.get("HANDAPI_BASE_URL", "https://handapi.fr").rstrip("/")
+BASE = os.environ.get("HANDAPI_BASE_URL", "https://api.handapi.fr").rstrip("/")
 API_BASE = BASE
 KEY = os.environ.get("HANDAPI_KEY", "").strip()
 OUT = Path("data/reflex-feed.json")
