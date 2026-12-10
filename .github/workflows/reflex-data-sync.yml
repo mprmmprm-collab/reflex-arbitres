@@ -3,8 +3,9 @@ name: REFLEX automatic handball data sync
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'data/reflex-feed.json'
+    paths:
+      - 'scripts/sync_handball.py'
+      - '.github/workflows/reflex-data-sync.yml'
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
