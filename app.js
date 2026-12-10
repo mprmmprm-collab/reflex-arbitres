@@ -83,14 +83,36 @@ function downloadCSVTemplate(){const rows=[['id_ffhb_match','date_heure','equipe
 let automaticFeed={matches:[],clubs:[],competitions:[],updatedAt:null,sourceLabel:'API Handball France'};
 function feedDate(value){if(!value)return'En attente';const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}
 function feedStatusLabel(value){return({joue:'TERMINÉ',a_jouer:'À VENIR',reporte:'REPORTÉ',annule:'ANNULÉ',forfait:'FORFAIT'})[value]||value||'STATUT NON PRÉCISÉ'}
+const REFLEX_DEPARTMENT_REGIONS={
+ '01':'Auvergne-Rhône-Alpes','03':'Auvergne-Rhône-Alpes','07':'Auvergne-Rhône-Alpes','15':'Auvergne-Rhône-Alpes','26':'Auvergne-Rhône-Alpes','38':'Auvergne-Rhône-Alpes','42':'Auvergne-Rhône-Alpes','43':'Auvergne-Rhône-Alpes','63':'Auvergne-Rhône-Alpes','69':'Auvergne-Rhône-Alpes','73':'Auvergne-Rhône-Alpes','74':'Auvergne-Rhône-Alpes',
+ '21':'Bourgogne-Franche-Comté','25':'Bourgogne-Franche-Comté','39':'Bourgogne-Franche-Comté','58':'Bourgogne-Franche-Comté','70':'Bourgogne-Franche-Comté','71':'Bourgogne-Franche-Comté','89':'Bourgogne-Franche-Comté','90':'Bourgogne-Franche-Comté',
+ '22':'Bretagne','29':'Bretagne','35':'Bretagne','56':'Bretagne',
+ '18':'Centre-Val de Loire','28':'Centre-Val de Loire','36':'Centre-Val de Loire','37':'Centre-Val de Loire','41':'Centre-Val de Loire','45':'Centre-Val de Loire',
+ '2A':'Corse','2B':'Corse','20':'Corse',
+ '08':'Grand Est','10':'Grand Est','51':'Grand Est','52':'Grand Est','54':'Grand Est','55':'Grand Est','57':'Grand Est','67':'Grand Est','68':'Grand Est','88':'Grand Est',
+ '02':'Hauts-de-France','59':'Hauts-de-France','60':'Hauts-de-France','62':'Hauts-de-France','80':'Hauts-de-France',
+ '75':'Île-de-France','77':'Île-de-France','78':'Île-de-France','91':'Île-de-France','92':'Île-de-France','93':'Île-de-France','94':'Île-de-France','95':'Île-de-France',
+ '14':'Normandie','27':'Normandie','50':'Normandie','61':'Normandie','76':'Normandie',
+ '16':'Nouvelle-Aquitaine','17':'Nouvelle-Aquitaine','19':'Nouvelle-Aquitaine','23':'Nouvelle-Aquitaine','24':'Nouvelle-Aquitaine','33':'Nouvelle-Aquitaine','40':'Nouvelle-Aquitaine','47':'Nouvelle-Aquitaine','64':'Nouvelle-Aquitaine','79':'Nouvelle-Aquitaine','86':'Nouvelle-Aquitaine','87':'Nouvelle-Aquitaine',
+ '09':'Occitanie','11':'Occitanie','12':'Occitanie','30':'Occitanie','31':'Occitanie','32':'Occitanie','34':'Occitanie','46':'Occitanie','48':'Occitanie','65':'Occitanie','66':'Occitanie','81':'Occitanie','82':'Occitanie',
+ '44':'Pays de la Loire','49':'Pays de la Loire','53':'Pays de la Loire','72':'Pays de la Loire','85':'Pays de la Loire',
+ '04':'Provence-Alpes-Côte d’Azur','05':'Provence-Alpes-Côte d’Azur','06':'Provence-Alpes-Côte d’Azur','13':'Provence-Alpes-Côte d’Azur','83':'Provence-Alpes-Côte d’Azur','84':'Provence-Alpes-Côte d’Azur'
+};
+function reflexRegionForDepartment(value){
+ const raw=String(value??'').trim().toUpperCase();
+ const code=raw.padStart(2,'0');
+ return REFLEX_DEPARTMENT_REGIONS[raw]||REFLEX_DEPARTMENT_REGIONS[code]||'Outre-mer / non classé';
+}
 function renderAutomaticFeed(){
  const q=normalize($('#feedSearch').value.trim()),type=$('#feedTypeFilter').value;
+ const region=$('#feedRegionFilter').value;
+ $('#feedRegionFilter').hidden=type!=='clubs';
  const root=$('#feedResults');root.innerHTML='';
  const matches=automaticFeed.matches||[],clubs=automaticFeed.clubs||[],competitions=automaticFeed.competitions||[];
  $('#feedCount').textContent=matches.length+' rencontres · '+clubs.length+' clubs · '+competitions.length+' compétitions';
  let rows=[];
  if(type==='matches')rows=matches.filter(m=>!q||normalize([m.home,m.away,m.competition,m.city,m.status].join(' ')).includes(q)).slice(0,40);
- if(type==='clubs')rows=clubs.filter(c=>!q||normalize([c.name,c.city,c.department].join(' ')).includes(q)).slice(0,40);
+ if(type==='clubs')rows=clubs.filter(c=>(!q||normalize([c.name,c.city,c.department].join(' ')).includes(q))&&(!region||reflexRegionForDepartment(c.department)===region)).slice(0,40);
  if(type==='competitions')rows=competitions.filter(c=>!q||normalize([c.name,c.id].join(' ')).includes(q)).slice(0,40);
  if(!rows.length){const empty=document.createElement('div');empty.className='data-empty';empty.innerHTML='<b>Aucune donnée correspondante.</b><p>Essaie un autre terme ou vérifie la prochaine synchronisation.</p>';root.append(empty);return}
  rows.forEach(item=>{
@@ -143,6 +165,7 @@ function initAutomaticFeed(){
  $('#refreshFeed').addEventListener('click',loadAutomaticFeed);
  $('#feedSearch').addEventListener('input',renderAutomaticFeed);
  $('#feedTypeFilter').addEventListener('change',renderAutomaticFeed);
+ $('#feedRegionFilter').addEventListener('change',renderAutomaticFeed);
  loadAutomaticFeed();
 }
 function initDataLab(){openDataDB().then(async db=>{dataDB=db;await refreshDataLab()}).catch(e=>{$('#importStatus').textContent='Stockage local indisponible : '+e.message});$('#dataFile').addEventListener('change',async e=>{stagedFile=e.target.files[0]||null;$('#importData').disabled=!stagedFile;$('#importStatus').textContent=stagedFile?stagedFile.name+' · '+Math.round(stagedFile.size/1024)+' Ko':'Choisis un fichier.'});$('#importData').addEventListener('click',async()=>{if(!stagedFile||!dataDB)return;try{if(stagedFile.size>8*1024*1024)throw new Error('Fichier supérieur à 8 Mo.');const content=await stagedFile.text();let parsed;if(stagedFile.name.toLowerCase().endsWith('.csv'))parsed=parseCSV(content);else{const json=JSON.parse(content);parsed=Array.isArray(json)?json:(Array.isArray(json.data)?json.data:Object.values(json).find(Array.isArray)||[])}if(!parsed.length||typeof parsed[0]!=='object')throw new Error('Aucun tableau d’enregistrements reconnu dans ce fichier.');if(parsed.length>50000)throw new Error('Limite de 50 000 lignes par import pour préserver les performances.');const type=inferType(parsed,$('#dataType').value),source=$('#dataSource').value.trim()||stagedFile.name,datasetId='ds-'+Date.now(),importedAt=new Date().toISOString();const batch=parsed.map((raw,i)=>({datasetId,source,importedAt,type,index:i,...normalizeRecord(type,raw)}));await dbAddMany(batch);$('#importStatus').textContent=batch.length+' enregistrement(s) importé(s) · '+typeLabels[type];$('#dataFile').value='';stagedFile=null;$('#importData').disabled=true;await refreshDataLab()}catch(e){$('#importStatus').textContent='Import impossible : '+e.message}});['dataSearch','dataFilter','dataSetFilter'].forEach(id=>$('#'+id).addEventListener(id==='dataSearch'?'input':'change',()=>{dataPage=0;renderDataResults()}));$('#clearDataSearch').addEventListener('click',()=>{$('#dataSearch').value='';$('#dataFilter').value='all';$('#dataSetFilter').value='all';dataPage=0;renderDataResults()});$('#dataPrev').addEventListener('click',()=>{dataPage=Math.max(0,dataPage-1);renderDataResults()});$('#dataNext').addEventListener('click',()=>{dataPage++;renderDataResults()});$('#downloadTemplate').addEventListener('click',downloadCSVTemplate);$('#exportData').addEventListener('click',exportDataJSON);$('#deleteDataSet').addEventListener('click',async()=>{const id=$('#dataSetFilter').value;if(id==='all'){if(!confirm('Supprimer toutes les données importées sur cet appareil ?'))return;const tx=dataDB.transaction(dataStore,'readwrite');tx.objectStore(dataStore).clear();await txDone(tx)}else{if(!confirm('Supprimer ce jeu de données ?'))return;await dbDeleteDataset(id)}await refreshDataLab()});$('#closeDataRecord').addEventListener('click',()=>$('#dataRecordDialog').close())}
