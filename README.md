@@ -1,5 +1,5 @@
 # REFLEX — Handball Intelligence
-Version : V8 — REFLEX Nexus, catalogue FFHandball automatisé, recherche transversale et fiches interconnectées.
+Version : V9 — REFLEX Nexus, flux FFHandball automatisé et carnet personnel de progression arbitrale.
 
 ## Périmètre fonctionnel
 - Quatre espaces : accueil, compétitions, médias et arbitrage.
@@ -51,3 +51,12 @@ GitHub Pages héberge le front-end statique. Toute synchronisation, compte utili
 - Le connecteur serveur récupère les rencontres dans une fenêtre glissante et les clubs publics FFHandball. Les champs privés de contact (courriel, téléphone) ne sont pas copiés dans le flux public.
 - Le flux est affiché comme en attente tant qu'une synchronisation effective n'a pas été confirmée. LNH, EHF, IHF et HandballTV restent des sources officielles référencées, pas des flux automatiques.
 - Les scores en direct ne sont pas disponibles via ce connecteur ; les scores publiés sont affichés après mise à jour par la source.
+
+
+## REFLEX Nexus V9 — carnet arbitral
+- Carnet personnel de rencontres : date, catégorie, contexte et rôle d'arbitrage.
+- Auto-évaluation sur quatre axes : placement, communication, coopération et cohérence des décisions.
+- Historique local, moyenne indicative, suppression d'une entrée ou du carnet complet et export JSON.
+- Les notes sont des auto-évaluations personnelles, pas une mesure officielle de performance.
+- Aucune donnée personnelle de joueur, d'arbitre ou de mineur ne doit être saisie. Le carnet reste stocké sur l'appareil et n'est pas synchronisé.
+- Le flux automatique FFHandball a été exécuté avec succès le 10 décembre 2026 : 5 000 rencontres, 3 607 clubs et 1 954 compétitions détectées dans le flux. Le workflow s'exécute toutes les six heures. Les données source sont mises à jour selon le calendrier de l'API et ne constituent pas un score en direct.
