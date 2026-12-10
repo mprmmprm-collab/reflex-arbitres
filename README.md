@@ -60,3 +60,9 @@ GitHub Pages héberge le front-end statique. Toute synchronisation, compte utili
 - Les notes sont des auto-évaluations personnelles, pas une mesure officielle de performance.
 - Aucune donnée personnelle de joueur, d'arbitre ou de mineur ne doit être saisie. Le carnet reste stocké sur l'appareil et n'est pas synchronisé.
 - Le flux automatique FFHandball a été exécuté avec succès le 10 décembre 2026 : 5 000 rencontres, 3 607 clubs et 1 954 compétitions détectées dans le flux. Le workflow s'exécute toutes les six heures. Les données source sont mises à jour selon le calendrier de l'API et ne constituent pas un score en direct.
+
+
+## REFLEX Nexus V9 — annuaire territorial
+- Le répertoire des clubs FFHandball propose désormais un filtre par région administrative française, à partir du département publié dans le flux source.
+- La recherche textuelle et le filtre régional peuvent être combinés. Les départements non reconnus sont regroupés dans « Outre-mer / non classé ».
+- Cette classification géographique sert à la navigation ; elle ne constitue pas un classement sportif ni une validation d'affiliation.
