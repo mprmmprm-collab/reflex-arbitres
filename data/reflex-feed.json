@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-10T14:02:23.406013+00:00",
+  "updatedAt": "2026-12-10T19:49:44.008257+00:00",
   "window": {
     "from": "2026-12-03",
     "to": "2027-01-09"
@@ -869,6 +869,19 @@
       "competition": "RASSEMBLEMENT -11 ANS",
       "competitionId": "197246",
       "city": "ARCHIAC",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660492",
+      "date": "2026-12-13T10:00:00.000Z",
+      "status": "a_jouer",
+      "home": "DAMBACH LA VILLE SF3",
+      "away": "ENTZHEIM SF1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-13 2E DIVISION TERRITORIALE FEMININES",
+      "competitionId": "191200",
+      "city": "DAMBACH LA VILLE",
       "sourceUrl": null
     },
     {
@@ -8006,19 +8019,6 @@
       "competition": "10 BRASSAGE 24-47 MOINS DE 18 ANS FILLES",
       "competitionId": "193848",
       "city": "SARLAT LA CANEDA",
-      "sourceUrl": null
-    },
-    {
-      "id": "2689588",
-      "date": "2026-12-13T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "GUENANGE",
-      "away": "ENT HOMBOURG H FOLSCHVILLER -15 F",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "57-11 -15 FEMININES",
-      "competitionId": "193201",
-      "city": "GUENANGE",
       "sourceUrl": null
     },
     {
@@ -92772,11 +92772,6 @@
       "matchCount": 1
     },
     {
-      "id": "193201",
-      "name": "57-11 -15 FEMININES",
-      "matchCount": 1
-    },
-    {
       "id": "192677",
       "name": "57-11 -15 FEMININES",
       "matchCount": 2
@@ -92849,6 +92844,11 @@
     {
       "id": "191197",
       "name": "67-12 1ERE DIVISION TERRITORIALE FEMININES",
+      "matchCount": 1
+    },
+    {
+      "id": "191200",
+      "name": "67-13 2E DIVISION TERRITORIALE FEMININES",
       "matchCount": 1
     },
     {
