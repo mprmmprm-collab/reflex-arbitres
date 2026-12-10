@@ -128,3 +128,60 @@
 #incidentStatus{font-size:9px;color:#aab7b8}
 @media(max-width:850px){.rule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rule-source-row{grid-template-columns:1fr 1fr}.rule-source:last-child{grid-column:1/-1}}
 @media(max-width:620px){.intel-grid,.rule-grid,.incident-fields,.rule-source-row{grid-template-columns:1fr}.rule-source:last-child{grid-column:auto}.intel-card{padding:17px}.rule-card p{min-height:0}.incident-form{padding:15px}.incident-actions .btn{width:100%}}
+
+/* REFLEX V7 — data intelligence workspace */
+.data-banner{background-image:linear-gradient(90deg,rgba(8,15,20,.96),rgba(8,15,20,.65)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Handball_match.jpg?width=1800')}
+.data-trust{display:flex;align-items:center;gap:12px;padding:17px 19px;background:#152630;border:1px solid #ffffff20}
+.data-live-dot{width:9px;height:9px;border-radius:50%;background:#d8f36a;box-shadow:0 0 0 5px #d8f36a20;flex:none}
+.data-trust div{display:flex;flex-direction:column;gap:4px;flex:1}
+.data-trust b{font-size:10px;letter-spacing:1.2px;color:#eaf1e9}
+.data-trust small{font-size:10px;color:#aab8b8}
+.data-mode{font-size:8px;letter-spacing:1px;color:#d8f36a;border:1px solid #d8f36a66;padding:6px 8px}
+.data-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.data-kpis article{background:#121f28;border:1px solid #ffffff18;padding:17px;display:flex;flex-direction:column;gap:5px}
+.data-kpis small{font-size:8px;letter-spacing:1px;color:#aab8b8;font-weight:900}
+.data-kpis b{font:900 34px/.95 var(--display);color:#d8f36a}
+.data-kpis span{font-size:9px;color:#aab8b8}
+.data-import-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:18px}
+.data-drop{min-height:220px;border:1px dashed #d8f36a77;background:#101b23;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;text-align:center;padding:20px}
+.data-drop-icon{font-size:42px;color:#d8f36a}
+.data-drop b{font:900 27px/.95 var(--display);text-transform:uppercase}
+.data-drop small{font-size:10px;color:#aab8b8}
+.data-drop input{max-width:230px;font-size:10px;color:#aab8b8}
+.data-import-options{display:flex;flex-direction:column;gap:12px}
+.data-import-options label{display:flex;flex-direction:column;gap:6px;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:#d8f36a}
+.data-import-options input,.data-import-options select,.data-searchbar input,.data-searchbar select{width:100%;min-height:43px;background:#0b151d;color:#f4f6f1;border:1px solid #ffffff28;padding:10px 12px;font:500 11px var(--font);text-transform:none;letter-spacing:0}
+.data-status{font-size:10px;color:#aab8b8;min-height:25px;line-height:1.5}
+.data-searchbar{display:grid;grid-template-columns:1fr 180px 220px;gap:9px}
+.data-results-head{display:flex;justify-content:space-between;align-items:center;margin:17px 0 10px;font-size:10px;color:#aab8b8}
+.data-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.data-record{background:#14232c;border:1px solid #ffffff1b;padding:16px;min-width:0}
+.data-record h3{font:900 23px/1 var(--display);text-transform:uppercase;margin:10px 0}
+.data-record p{font-size:10px;line-height:1.5;color:#aab8b8;min-height:28px}
+.data-record small{display:block;font-size:8px;color:#819294;line-height:1.5;overflow-wrap:anywhere}
+.data-type-tag{display:inline-block;padding:5px 7px;background:#d8f36a;color:#111a20;font-size:8px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+.data-detail-btn{margin-top:12px;background:transparent;border:1px solid #d8f36a;color:#d8f36a;padding:9px 11px;font-size:9px;font-weight:900;cursor:pointer}
+.data-empty{grid-column:1/-1;padding:32px;text-align:center;background:#14232c;border:1px dashed #ffffff30}
+.data-empty b{font:900 24px var(--display);text-transform:uppercase}
+.data-empty p{font-size:10px;color:#aab8b8}
+.data-pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.data-pagination span{font-size:10px;color:#aab8b8}
+.connector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.connector-card{display:flex;flex-direction:column;gap:9px;padding:19px;background:#14232c;border:1px solid #ffffff1b;text-decoration:none}
+.connector-card b{font-size:8px;letter-spacing:1px;color:#d8f36a}
+.connector-card strong{font:900 27px var(--display);text-transform:uppercase;color:#f4f6f1}
+.connector-card span{font-size:10px;line-height:1.6;color:#aab8b8;flex:1}
+.connector-card i{font-style:normal;font-size:9px;font-weight:900;color:#d8f36a}
+.connector-note{margin-top:15px;padding:18px;background:#101b23;border-left:3px solid #d8f36a}
+.connector-note b{font-size:11px}
+.connector-note p{font-size:10px;line-height:1.65;color:#aab8b8}
+.connector-note a{font-size:10px;color:#d8f36a}
+#dataRecordDialog{width:min(760px,calc(100% - 24px));max-height:85vh;overflow:auto;background:#101b23;color:#f4f6f1;border:1px solid #ffffff35;padding:24px}
+#dataRecordDialog::backdrop{background:#02070bd9}
+.data-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.data-detail-grid div{display:flex;flex-direction:column;gap:5px;padding:11px;background:#172630;min-width:0}
+.data-detail-grid small{font-size:8px;color:#d8f36a;text-transform:uppercase;overflow-wrap:anywhere}
+.data-detail-grid b{font-size:10px;font-weight:600;overflow-wrap:anywhere}
+.data-provenance{font-size:9px;color:#aab8b8;line-height:1.6}
+@media(max-width:760px){.data-kpis{grid-template-columns:repeat(2,1fr)}.data-import-grid{grid-template-columns:1fr}.data-searchbar{grid-template-columns:1fr}.data-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.data-results,.connector-grid,.data-detail-grid{grid-template-columns:1fr}.data-mode{display:none}.data-kpis article{padding:13px}.data-kpis b{font-size:29px}}
