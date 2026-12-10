@@ -1,6 +1,10 @@
 name: REFLEX automatic handball data sync
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/reflex-feed.json'
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
