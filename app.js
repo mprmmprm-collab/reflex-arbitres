@@ -285,7 +285,8 @@ function initRefereeLog(){
  const form=$id('refLogForm');
  if(!form)return;
  const date=$id('refLogDate');
- date.value=new Date().toLocaleDateString('en-CA');
+ const todayISO=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+ date.value=todayISO();
  let entries=[];
  try{const parsed=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(parsed))entries=parsed}catch(e){}
  const average=entry=>{const values=Object.values(entry.ratings||{}).map(Number).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);return values.length?values.reduce((a,b)=>a+b,0)/values.length:0};
@@ -320,7 +321,7 @@ function initRefereeLog(){
   };
   if(!entry.date){$id('refLogStatus').textContent='Renseigne la date de la rencontre.';return}
   entries.push(entry);persist();
-  form.reset();date.value=new Date().toLocaleDateString('en-CA');
+  form.reset();date.value=todayISO();
   ['refRatePosition','refRateCommunication','refRateTeamwork','refRateConsistency'].forEach(id=>$id(id).value='3');
  });
  $id('refLogHistory').addEventListener('click',event=>{
