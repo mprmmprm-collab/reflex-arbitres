@@ -1,5 +1,5 @@
 # REFLEX — Handball Intelligence
-Version : V6 — dossiers structurés des huit compétitions, bibliothèque des 18 règles IHF, sources officielles 2026–2027 et fiche locale d'analyse arbitrale.
+Version : V7 — REFLEX Data Lab, import JSON/CSV local, normalisation de données, recherche multi-entités, fiches et traçabilité des imports.
 
 ## Périmètre fonctionnel
 - Quatre espaces : accueil, compétitions, médias et arbitrage.
@@ -33,4 +33,4 @@ Version : V6 — dossiers structurés des huit compétitions, bibliothèque des 
 Les visuels de compétition et les photographies sont utilisés à titre illustratif. Consulter les pages originales pour les auteurs, licences et éventuelles conditions de réutilisation. Le logo ProLigue fourni par l'utilisateur est conservé dans assets/proligue-logo.svg.
 
 ## Hébergement
-GitHub Pages héberge le front-end statique. Toute synchronisation, compte utilisateur réel, notification ou intégration de données en direct nécessitera un backend et des intégrations autorisées.
+GitHub Pages héberge le front-end statique. Toute synchronisation, compte utilisateur réel, notification ou intégration de données en direct nécessitera un backend et des intégrations autorisées.\n\n## REFLEX Data Lab V7\n- Import JSON/CSV sur l'appareil (IndexedDB), détection de type, normalisation et recherche transversale sur rencontres, clubs, équipes, joueurs et arbitres.\n- Filtrage par source et type, fiches détaillées, pagination, modèle CSV et suppression de jeux de données.\n- Les données ne sont pas synchronisées entre appareils. Aucune clé d'API n'est exposée dans le client. Les connexions automatiques nécessitent un backend sécurisé.\n- Sources d'intégration étudiées : FFHandball, LNH, EHF, IHF. Les connecteurs ne sont pas présentés comme actifs sans intégration réelle.\n
