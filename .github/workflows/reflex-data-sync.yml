@@ -27,6 +27,19 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Inspect API metadata
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          url = "https://handapi.fr/openapi.json"
+          try:
+              with urllib.request.urlopen(url, timeout=15) as response:
+                  spec = json.loads(response.read().decode("utf-8"))
+              print("OpenAPI servers:", json.dumps(spec.get("servers", [])))
+          except Exception as error:
+              print("OpenAPI metadata not reachable:", repr(error))
+          PY
       - name: Fetch FFHandball match data
         env:
           HANDAPI_KEY: ${{ secrets.HANDAPI_KEY }}
