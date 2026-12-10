@@ -8,11 +8,12 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 BASE = os.environ.get("HANDAPI_BASE_URL", "https://handapi.fr").rstrip("/")
+API_BASE = BASE
 KEY = os.environ.get("HANDAPI_KEY", "").strip()
 OUT = Path("data/reflex-feed.json")
 NOW = datetime.now(timezone.utc)
@@ -22,13 +23,38 @@ HEADERS = {"Accept": "application/json", "User-Agent": "REFLEX-Handball-Connect/
 if KEY:
     HEADERS["Authorization"] = "Bearer " + KEY
 
+def discover_api_base():
+    """Lit le serveur déclaré dans OpenAPI plutôt que de deviner un sous-domaine."""
+    global API_BASE
+    url = BASE + "/openapi.json"
+    try:
+        request = Request(url, headers={"Accept": "application/json", "User-Agent": HEADERS["User-Agent"]})
+        with urlopen(request, timeout=20) as response:
+            spec = json.loads(response.read().decode("utf-8"))
+        servers = spec.get("servers") or []
+        if servers and isinstance(servers[0], dict) and servers[0].get("url"):
+            API_BASE = urljoin(BASE + "/", servers[0]["url"])
+        else:
+            API_BASE = BASE
+        print(f"API base resolved from OpenAPI: {API_BASE}")
+    except HTTPError as exc:
+        # Certaines installations servent OpenAPI sur /docs ; le diagnostic conserve
+        # la base documentée et affiche explicitement l'absence de découverte.
+        print(f"OpenAPI discovery returned HTTP {exc.code}; using documented host {BASE}")
+        API_BASE = BASE
+    except (URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        print(f"OpenAPI discovery unavailable ({exc}); using documented host {BASE}")
+        API_BASE = BASE
+
 def fetch_collection(path, extra=None, max_records=5000):
     """Lit une collection paginée (limit<=100) sans dépasser une borne connue."""
     rows, offset = [], 0
     while offset < max_records:
         params = {"limit": min(100, max_records - offset), "offset": offset}
         params.update(extra or {})
-        request = Request(f"{BASE}{path}?{urlencode(params)}", headers=HEADERS)
+        url = f"{API_BASE}{path}?{urlencode(params)}"
+        print(f"GET {url}")
+        request = Request(url, headers=HEADERS)
         with urlopen(request, timeout=35) as response:
             payload = json.loads(response.read().decode("utf-8"))
         if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
@@ -69,6 +95,7 @@ def clean_club(row):
     }
 
 def main():
+    discover_api_base()
     matches = [clean_match(row) for row in fetch_collection(
         "/v1/matchs",
         {"date_from": START, "date_to": END},
