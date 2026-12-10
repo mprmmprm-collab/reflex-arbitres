@@ -53,55 +53,98 @@ function normalizeRecord(type,raw){const get=(...names)=>pick(raw,names);const c
 function dataEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function refreshDataLab(){const rows=await dbAll();dataRows=rows;const datasets=[...new Map(rows.map(r=>[r.datasetId,{id:r.datasetId,source:r.source,importedAt:r.importedAt,type:r.type}])).values()];$('#dataTotal').textContent=rows.length.toLocaleString('fr-FR');$('#dataSets').textContent=datasets.length;const last=datasets.map(x=>x.importedAt).sort().at(-1);$('#dataLast').textContent=last?new Date(last).toLocaleDateString('fr-FR'):'—';$('#dataTypes').textContent=new Set(rows.map(x=>x.type)).size+'/5';const select=$('#dataSetFilter'),old=select.value;select.innerHTML='<option value="all">Toutes les sources</option>'+datasets.map(d=>'<option value="'+dataEsc(d.id)+'">'+dataEsc(d.source)+' · '+d.type+'</option>').join('');if(datasets.some(d=>d.id===old))select.value=old;renderDataResults()}
 function renderDataResults(){const q=normalize($('#dataSearch').value.trim()),type=$('#dataFilter').value,set=$('#dataSetFilter').value;const filtered=dataRows.filter(r=>(type==='all'||r.type===type)&&(set==='all'||r.datasetId===set)&&(!q||normalize([r.name,r.id,r.city,r.competition,r.season,r.home,r.away,r.club,r.role,r.status,r.source].join(' ')).includes(q)));const pages=Math.max(1,Math.ceil(filtered.length/dataPageSize));dataPage=Math.min(dataPage,pages-1);const shown=filtered.slice(dataPage*dataPageSize,(dataPage+1)*dataPageSize);$('#dataResultCount').textContent=filtered.length+' résultat(s)';$('#dataPageLabel').textContent='Page '+(filtered.length?dataPage+1:0)+' / '+(filtered.length?pages:0);$('#dataPrev').disabled=dataPage===0;$('#dataNext').disabled=dataPage>=pages-1;const root=$('#dataResults');root.innerHTML='';if(!shown.length){const e=document.createElement('div');e.className='data-empty';e.innerHTML='<b>Aucun résultat.</b><p>Essaie un autre terme ou importe un jeu de données.</p>';root.append(e);return}shown.forEach(r=>{const card=document.createElement('article');card.className='data-record';const title=document.createElement('h3');title.textContent=r.name||'Enregistrement sans nom';const tag=document.createElement('span');tag.className='data-type-tag';tag.textContent=typeLabels[r.type]||r.type;const meta=document.createElement('p');meta.textContent=[r.city,r.competition,r.season].filter(Boolean).join(' · ')||'Informations complémentaires dans la fiche';const source=document.createElement('small');source.textContent='Source : '+r.source+' · Import : '+new Date(r.importedAt).toLocaleDateString('fr-FR');const details=document.createElement('button');details.type='button';details.className='data-detail-btn';details.textContent='Ouvrir la fiche ↗';details.addEventListener('click',()=>showDataRecord(r));card.append(tag,title,meta,source,details);root.append(card)})}
-function showDataRecord(r){const fields=Object.entries(r.raw||{}).filter(([k,v])=>v!==''&&v!==null&&v!==undefined).slice(0,40);const dialog=$('#dataRecordDialog'),title=$('#dataRecordTitle'),body=$('#dataRecordBody');title.textContent=r.name||'Fiche de données';body.innerHTML='<div class="data-detail-grid">'+fields.map(([k,v])=>'<div><small>'+dataEsc(k)+'</small><b>'+dataEsc(typeof v==='object'?JSON.stringify(v):v)+'</b></div>').join('')+'</div><p class="data-provenance">Type : '+dataEsc(typeLabels[r.type])+' · Source déclarée : '+dataEsc(r.source)+' · Import : '+dataEsc(new Date(r.importedAt).toLocaleString('fr-FR'))+'</p>'+(r.sourceUrl?'<a class="intel-open" target="_blank" rel="noopener" href="'+dataEsc(r.sourceUrl)+'">Ouvrir la fiche source ↗</a>':'');dialog.showModal()}
+function relatedDataRecords(r){
+ const keys=[r.name,r.home,r.away,r.club,r.competition].filter(Boolean).map(normalize);
+ if(!keys.length)return [];
+ return dataRows.filter(x=>x!==r&&keys.some(k=>k.length>2&&[x.name,x.home,x.away,x.club,x.competition].filter(Boolean).some(v=>normalize(v)===k))).slice(0,8);
+}
+function showDataRecord(r){
+ const fields=Object.entries(r.raw||{}).filter(([k,v])=>v!==''&&v!==null&&v!==undefined).slice(0,40);
+ const dialog=$('#dataRecordDialog'),title=$('#dataRecordTitle'),body=$('#dataRecordBody');
+ title.textContent=r.name||'Fiche de données';
+ body.innerHTML='<div class="data-detail-grid">'+fields.map(([k,v])=>'<div><small>'+dataEsc(k)+'</small><b>'+dataEsc(typeof v==='object'?JSON.stringify(v):v)+'</b></div>').join('')+'</div>';
+ const sourceName=r.source||'Flux REFLEX';
+ const stamp=r.importedAt?new Date(r.importedAt).toLocaleString('fr-FR'):'Donnée synchronisée';
+ body.insertAdjacentHTML('beforeend','<p class="data-provenance">Type : '+dataEsc(typeLabels[r.type]||r.type||'Donnée')+' · Source : '+dataEsc(sourceName)+' · Mise à jour : '+dataEsc(stamp)+'</p>');
+ if(r.sourceUrl){const a=document.createElement('a');a.className='intel-open';a.target='_blank';a.rel='noopener';a.href=r.sourceUrl;a.textContent='Ouvrir la fiche source ↗';body.append(a)}
+ const related=relatedDataRecords(r);
+ if(related.length){const section=document.createElement('section');section.className='related-records';const heading=document.createElement('h3');heading.textContent='ENTITÉS RELIÉES DANS TA BIBLIOTHÈQUE';const list=document.createElement('div');list.className='related-record-list';related.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='related-record-btn';button.innerHTML='<span>'+dataEsc(typeLabels[item.type]||item.type)+'</span><b>'+dataEsc(item.name)+'</b>';button.addEventListener('click',()=>showDataRecord(item));list.append(button)});section.append(heading,list);body.append(section)}
+ dialog.showModal();
+}
+function showAutomaticRecord(type,item){
+ const raw={...item};
+ const name=type==='matches'?[item.home,item.away].filter(Boolean).join(' — '):item.name||item.nom||item.competition;
+ showDataRecord({type:type==='competitions'?'clubs':type,name:name||'Fiche REFLEX',raw,source:'Flux automatique FFHandball',importedAt:automaticFeed.updatedAt||null,sourceUrl:item.sourceUrl||''});
+}
 function exportDataJSON(){const selected=$('#dataSetFilter').value;const rows=dataRows.filter(r=>selected==='all'||r.datasetId===selected);if(!rows.length){$('#importStatus').textContent='Aucune donnée à exporter.';return}const payload={application:'REFLEX Data Lab',exportedAt:new Date().toISOString(),records:rows.map(({id,...rest})=>rest)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reflex-export-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);$('#importStatus').textContent=rows.length+' enregistrement(s) exporté(s).'}
 function downloadCSVTemplate(){const rows=[['id_ffhb_match','date_heure','equipe_dom_nom','equipe_ext_nom','score_dom','score_ext','statut','competition_nom'],['EXEMPLE-001','2026-09-12T19:00:00+02:00','Club A','Club B','','','a_jouer','Championnat exemple']];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reflex-modele-rencontres.csv';a.click();URL.revokeObjectURL(url)}
 
-/* REFLEX CONNECT — lecture du flux serveur généré par la synchronisation planifiée. */
-let automaticFeed=[];
-function feedDate(value){if(!value)return'—';const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}
+/* REFLEX NEXUS — flux fédéral, catalogue et recherche interconnectés. */
+let automaticFeed={matches:[],clubs:[],competitions:[],updatedAt:null,sourceLabel:'API Handball France'};
+function feedDate(value){if(!value)return'En attente';const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}
+function feedStatusLabel(value){return({joue:'TERMINÉ',a_jouer:'À VENIR',reporte:'REPORTÉ',annule:'ANNULÉ',forfait:'FORFAIT'})[value]||value||'STATUT NON PRÉCISÉ'}
 function renderAutomaticFeed(){
- const q=normalize($('#feedSearch').value.trim());
- const rows=automaticFeed.filter(m=>!q||normalize([m.home,m.away,m.competition,m.city,m.status].join(' ')).includes(q));
- $('#feedCount').textContent=rows.length+' rencontre(s)';
+ const q=normalize($('#feedSearch').value.trim()),type=$('#feedTypeFilter').value;
  const root=$('#feedResults');root.innerHTML='';
- if(!rows.length){const empty=document.createElement('div');empty.className='data-empty';empty.innerHTML='<b>Aucune rencontre correspondante.</b><p>Modifie le filtre ou attends la prochaine synchronisation.</p>';root.append(empty);return}
- rows.slice(0,30).forEach(m=>{
+ const matches=automaticFeed.matches||[],clubs=automaticFeed.clubs||[],competitions=automaticFeed.competitions||[];
+ $('#feedCount').textContent=matches.length+' rencontres · '+clubs.length+' clubs · '+competitions.length+' compétitions';
+ let rows=[];
+ if(type==='matches')rows=matches.filter(m=>!q||normalize([m.home,m.away,m.competition,m.city,m.status].join(' ')).includes(q)).slice(0,40);
+ if(type==='clubs')rows=clubs.filter(c=>!q||normalize([c.name,c.city,c.department].join(' ')).includes(q)).slice(0,40);
+ if(type==='competitions')rows=competitions.filter(c=>!q||normalize([c.name,c.id].join(' ')).includes(q)).slice(0,40);
+ if(!rows.length){const empty=document.createElement('div');empty.className='data-empty';empty.innerHTML='<b>Aucune donnée correspondante.</b><p>Essaie un autre terme ou vérifie la prochaine synchronisation.</p>';root.append(empty);return}
+ rows.forEach(item=>{
   const card=document.createElement('article');card.className='feed-match';
   const top=document.createElement('div');top.className='feed-match-top';
-  const comp=document.createElement('span');comp.textContent=m.competition||'Compétition FFHandball';
-  const state=document.createElement('span');state.className='feed-state';state.textContent=({joue:'TERMINÉ',a_jouer:'À VENIR',reporte:'REPORTÉ',annule:'ANNULÉ',forfait:'FORFAIT'})[m.status]||m.status||'STATUT INCONNU';
+  const comp=document.createElement('span');comp.textContent=type==='matches'?(item.competition||'Compétition FFHandball'):type==='clubs'?'CLUB · FFHANDBALL':'COMPÉTITION · FFHANDBALL';
+  const state=document.createElement('span');state.className='feed-state';state.textContent=type==='matches'?feedStatusLabel(item.status):type==='clubs'?(item.department?'DÉPARTEMENT '+item.department:'CLUB RÉFÉRENCÉ'):item.matchCount+' rencontre(s)';
   top.append(comp,state);
-  const teams=document.createElement('div');teams.className='feed-teams';
-  const home=document.createElement('b');home.textContent=m.home||'Équipe à confirmer';
-  const score=document.createElement('strong');score.textContent=m.homeScore!==null&&m.homeScore!==undefined&&m.awayScore!==null&&m.awayScore!==undefined?m.homeScore+' – '+m.awayScore:'VS';
-  const away=document.createElement('b');away.textContent=m.away||'Équipe à confirmer';
-  teams.append(home,score,away);
-  const meta=document.createElement('small');meta.textContent=[feedDate(m.date),m.city].filter(Boolean).join(' · ');
-  card.append(top,teams,meta);
-  if(m.sourceUrl){const link=document.createElement('a');link.href=m.sourceUrl;link.target='_blank';link.rel='noopener';link.className='feed-source-link';link.textContent='Feuille de match ↗';card.append(link)}
-  root.append(card);
+  const title=document.createElement('div');title.className='feed-entity-title';
+  if(type==='matches'){
+   const home=document.createElement('b');home.textContent=item.home||'Équipe à confirmer';
+   const score=document.createElement('strong');score.textContent=item.homeScore!==null&&item.homeScore!==undefined&&item.awayScore!==null&&item.awayScore!==undefined?item.homeScore+' – '+item.awayScore:'VS';
+   const away=document.createElement('b');away.textContent=item.away||'Équipe à confirmer';
+   title.append(home,score,away);
+  }else{const name=document.createElement('b');name.textContent=item.name||'Sans nom';title.append(name)}
+  const meta=document.createElement('small');meta.textContent=type==='matches'?[feedDate(item.date),item.city].filter(Boolean).join(' · '):type==='clubs'?[item.city,item.department?'Département '+item.department:''].filter(Boolean).join(' · '):'Identifiant de poule : '+(item.id||'non communiqué');
+  const actions=document.createElement('div');actions.className='feed-card-actions';
+  const open=document.createElement('button');open.type='button';open.className='feed-source-link';open.textContent='Ouvrir la fiche REFLEX ↗';open.addEventListener('click',()=>showAutomaticRecord(type,item));actions.append(open);
+  if(item.sourceUrl){const link=document.createElement('a');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener';link.className='feed-source-link';link.textContent='Source ↗';actions.append(link)}
+  card.append(top,title,meta,actions);root.append(card);
  });
 }
 async function loadAutomaticFeed(){
- const status=$('#feedStatus');status.textContent='Actualisation du flux…';
+ const status=$('#feedStatus');status.textContent='Vérification du flux serveur…';
  try{
   const response=await fetch('./data/reflex-feed.json?refresh='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('Flux indisponible ('+response.status+').');
   const payload=await response.json();
-  if(!Array.isArray(payload.matches))throw new Error('Format de flux non reconnu.');
-  automaticFeed=payload.matches;
+  if(!Array.isArray(payload.matches)||!Array.isArray(payload.clubs)||!Array.isArray(payload.competitions))throw new Error('Schéma de données incomplet : nouvelle synchronisation requise.');
+  automaticFeed={...payload,updatedAt:payload.updatedAt||null};
   $('#feedUpdated').textContent='Dernière synchronisation : '+feedDate(payload.updatedAt);
-  status.textContent=payload.matches.length?'Flux synchronisé · '+(payload.sourceLabel||'FFHandball'):'Connecteur installé · première synchronisation en attente.';
+  const count=payload.matches.length+payload.clubs.length+payload.competitions.length;
+  const healthy=Boolean(payload.updatedAt)&&count>0;
+  status.textContent=healthy?'Flux chargé · '+count.toLocaleString('fr-FR')+' enregistrements':'Connecteur installé · première synchronisation effective en attente.';
+  $('#feedHealthText').textContent=healthy?'Données publiques FFHandball chargées ; les imports personnels restent sur cet appareil.':'Le flux est accessible, mais aucune synchronisation de données n’a encore été confirmée.';
+  $('#feedHealthBadge').textContent=healthy?'FLUX CHARGÉ':'EN ATTENTE';
+  $('#feedHealthDot').classList.toggle('is-online',healthy);
   renderAutomaticFeed();
- }catch(error){status.textContent='Flux momentanément indisponible : '+error.message;$('#feedUpdated').textContent='Aucune synchronisation vérifiée';}
+ }catch(error){
+  status.textContent='Flux momentanément indisponible : '+error.message;
+  $('#feedUpdated').textContent='Aucune synchronisation vérifiée';
+  $('#feedHealthText').textContent='Connexion non vérifiée. Le site reste utilisable avec les ressources officielles et les imports locaux.';
+  $('#feedHealthBadge').textContent='HORS LIGNE';
+  $('#feedHealthDot').classList.remove('is-online');
+  automaticFeed={matches:[],clubs:[],competitions:[],updatedAt:null};
+  renderAutomaticFeed();
+ }
 }
 function initAutomaticFeed(){
  $('#refreshFeed').addEventListener('click',loadAutomaticFeed);
  $('#feedSearch').addEventListener('input',renderAutomaticFeed);
+ $('#feedTypeFilter').addEventListener('change',renderAutomaticFeed);
  loadAutomaticFeed();
 }
-
 function initDataLab(){openDataDB().then(async db=>{dataDB=db;await refreshDataLab()}).catch(e=>{$('#importStatus').textContent='Stockage local indisponible : '+e.message});$('#dataFile').addEventListener('change',async e=>{stagedFile=e.target.files[0]||null;$('#importData').disabled=!stagedFile;$('#importStatus').textContent=stagedFile?stagedFile.name+' · '+Math.round(stagedFile.size/1024)+' Ko':'Choisis un fichier.'});$('#importData').addEventListener('click',async()=>{if(!stagedFile||!dataDB)return;try{if(stagedFile.size>8*1024*1024)throw new Error('Fichier supérieur à 8 Mo.');const content=await stagedFile.text();let parsed;if(stagedFile.name.toLowerCase().endsWith('.csv'))parsed=parseCSV(content);else{const json=JSON.parse(content);parsed=Array.isArray(json)?json:(Array.isArray(json.data)?json.data:Object.values(json).find(Array.isArray)||[])}if(!parsed.length||typeof parsed[0]!=='object')throw new Error('Aucun tableau d’enregistrements reconnu dans ce fichier.');if(parsed.length>50000)throw new Error('Limite de 50 000 lignes par import pour préserver les performances.');const type=inferType(parsed,$('#dataType').value),source=$('#dataSource').value.trim()||stagedFile.name,datasetId='ds-'+Date.now(),importedAt=new Date().toISOString();const batch=parsed.map((raw,i)=>({datasetId,source,importedAt,type,index:i,...normalizeRecord(type,raw)}));await dbAddMany(batch);$('#importStatus').textContent=batch.length+' enregistrement(s) importé(s) · '+typeLabels[type];$('#dataFile').value='';stagedFile=null;$('#importData').disabled=true;await refreshDataLab()}catch(e){$('#importStatus').textContent='Import impossible : '+e.message}});['dataSearch','dataFilter','dataSetFilter'].forEach(id=>$('#'+id).addEventListener(id==='dataSearch'?'input':'change',()=>{dataPage=0;renderDataResults()}));$('#clearDataSearch').addEventListener('click',()=>{$('#dataSearch').value='';$('#dataFilter').value='all';$('#dataSetFilter').value='all';dataPage=0;renderDataResults()});$('#dataPrev').addEventListener('click',()=>{dataPage=Math.max(0,dataPage-1);renderDataResults()});$('#dataNext').addEventListener('click',()=>{dataPage++;renderDataResults()});$('#downloadTemplate').addEventListener('click',downloadCSVTemplate);$('#exportData').addEventListener('click',exportDataJSON);$('#deleteDataSet').addEventListener('click',async()=>{const id=$('#dataSetFilter').value;if(id==='all'){if(!confirm('Supprimer toutes les données importées sur cet appareil ?'))return;const tx=dataDB.transaction(dataStore,'readwrite');tx.objectStore(dataStore).clear();await txDone(tx)}else{if(!confirm('Supprimer ce jeu de données ?'))return;await dbDeleteDataset(id)}await refreshDataLab()});$('#closeDataRecord').addEventListener('click',()=>$('#dataRecordDialog').close())}
 
 const searchItems=[
@@ -124,7 +167,31 @@ const searchItems=[
 {title:'LNH',desc:'Calendriers, résultats, classements et statistiques',url:'https://www.lnh.fr/',page:'competitions'},
 {title:'FFHandball',desc:'Fédération française, territoires et compétitions',url:'https://www.ffhandball.fr/',page:'competitions'}
 ];
-function renderSearch(){const q=normalize(searchInput.value.trim());searchResults.innerHTML='';if(!q){$('#searchHint').textContent='Exemples : StarLigue, EHF, arbitrage, HandballTV.';return}const results=searchItems.filter(item=>normalize(item.title+' '+item.desc).includes(q));$('#searchHint').textContent=results.length+' résultat(s)';if(!results.length){searchResults.innerHTML='<p class="search-help">Aucun résultat. Essaie un autre terme ou une autre orthographe.</p>';return}results.slice(0,8).forEach(item=>{const a=document.createElement('a');a.className='search-result';a.href=item.url;a.target='_blank';a.rel='noopener';a.innerHTML='<span><b></b><small></small></span><i>↗</i>';a.querySelector('b').textContent=item.title;a.querySelector('small').textContent=item.desc;a.addEventListener('click',()=>closeSearch());searchResults.appendChild(a)})}
+function renderSearch(){
+ const q=normalize(searchInput.value.trim());searchResults.innerHTML='';
+ if(!q){$('#searchHint').textContent='Recherche dans les ressources, les flux FFHandball et tes imports locaux.';return}
+ const results=[];
+ searchItems.filter(item=>normalize(item.title+' '+item.desc).includes(q)).forEach(item=>results.push({...item,kind:'resource'}));
+ (automaticFeed.matches||[]).filter(m=>normalize([m.home,m.away,m.competition,m.city,m.status].join(' ')).includes(q)).slice(0,8).forEach(m=>results.push({title:[m.home,m.away].filter(Boolean).join(' — ')||'Rencontre FFHandball',desc:[m.competition,feedDate(m.date),m.city].filter(Boolean).join(' · '),kind:'record',type:'matches',record:m}));
+ (automaticFeed.clubs||[]).filter(c=>normalize([c.name,c.city,c.department].join(' ')).includes(q)).slice(0,6).forEach(c=>results.push({title:c.name,desc:['Club FFHandball',c.city,c.department?'Département '+c.department:''].filter(Boolean).join(' · '),kind:'record',type:'clubs',record:c}));
+ (automaticFeed.competitions||[]).filter(c=>normalize(c.name+' '+c.id).includes(q)).slice(0,6).forEach(c=>results.push({title:c.name,desc:'Compétition FFHandball · '+c.matchCount+' rencontre(s)',kind:'record',type:'competitions',record:c}));
+ dataRows.filter(r=>normalize([r.name,r.id,r.city,r.competition,r.season,r.home,r.away,r.club,r.role].join(' ')).includes(q)).slice(0,8).forEach(r=>results.push({title:r.name,desc:(typeLabels[r.type]||r.type)+' · '+(r.city||r.competition||r.source||'Import local'),kind:'local',record:r}));
+ $('#searchHint').textContent=results.length+' résultat(s) · ressources + données connectées + imports locaux';
+ if(!results.length){searchResults.innerHTML='<p class="search-help">Aucun résultat. Essaie un autre terme ou une autre orthographe.</p>';return}
+ results.slice(0,16).forEach(item=>{
+  const button=document.createElement('button');button.type='button';button.className='search-result';
+  button.innerHTML='<span><b></b><small></small></span><i>↗</i>';
+  button.querySelector('b').textContent=item.title;button.querySelector('small').textContent=item.desc;
+  button.addEventListener('click',()=>{
+   closeSearch();
+   if(item.kind==='resource'){showPage(item.page||'accueil');openDetail({title:item.title,description:item.desc,url:item.url,category:'RESSOURCE REFLEX',note:'Ressource référencée par REFLEX. Les données détaillées restent consultables auprès de la source.'});return}
+   showPage('donnees');
+   if(item.kind==='local')showDataRecord(item.record);
+   else showAutomaticRecord(item.type,item.record);
+  });
+  searchResults.append(button);
+ });
+}
 function openSearch(){searchPanel.hidden=false;$('#searchToggle').setAttribute('aria-expanded','true');searchInput.value='';renderSearch();setTimeout(()=>searchInput.focus(),0)}
 function closeSearch(){searchPanel.hidden=true;$('#searchToggle').setAttribute('aria-expanded','false');$('#searchToggle').focus()}
 $('#searchToggle').addEventListener('click',()=>searchPanel.hidden?openSearch():closeSearch());$('#closeSearch').addEventListener('click',closeSearch);searchInput.addEventListener('input',renderSearch);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!searchPanel.hidden)closeSearch()});document.addEventListener('click',e=>{if(!searchPanel.hidden&&!searchPanel.contains(e.target)&&!$('#searchToggle').contains(e.target))searchPanel.hidden=true});
@@ -137,8 +204,7 @@ function applyCompetitionFilters(){const region=$('#regionFilters .active')?.dat
 $('#regionFilters').addEventListener('click',e=>{const b=e.target.closest('[data-region]');if(!b)return;$$('[data-region]', $('#regionFilters')).forEach(x=>x.classList.toggle('active',x===b));applyCompetitionFilters()});
 $('#genderFilters').addEventListener('click',e=>{const b=e.target.closest('[data-gender]');if(!b)return;$$('[data-gender]', $('#genderFilters')).forEach(x=>x.classList.toggle('active',x===b));applyCompetitionFilters()});
 $('#favoritesOnly').addEventListener('click',()=>{const active=$('#favoritesOnly').getAttribute('aria-pressed')!=='true';$('#favoritesOnly').setAttribute('aria-pressed',String(active));$('#favoritesOnly').firstChild.textContent=active?'★ Mes favoris ':'☆ Mes favoris ';applyCompetitionFilters();if(active&&!prefs.favorites.length)toast('Ajoute d’abord une compétition avec ☆.')});
-$('#competitionGrid').addEventListener('click',e=>{const btn=e.target.closest('[data-favorite]');if(!btn)return;e.preventDefault();e.stopPropagation();const id=btn.dataset.favorite;prefs.favorites=prefs.favorites.includes(id)?prefs.favorites.filter(x=>x!==id):[...prefs.favorites,id];savePrefs();initDataLab();initAutomaticFeed();
-renderProfile();applyCompetitionFilters();toast(prefs.favorites.includes(id)?'Ajouté à tes favoris.':'Retiré de tes favoris.')});
+$('#competitionGrid').addEventListener('click',e=>{const btn=e.target.closest('[data-favorite]');if(!btn)return;e.preventDefault();e.stopPropagation();const id=btn.dataset.favorite;prefs.favorites=prefs.favorites.includes(id)?prefs.favorites.filter(x=>x!==id):[...prefs.favorites,id];savePrefs();renderProfile();applyCompetitionFilters();toast(prefs.favorites.includes(id)?'Ajouté à tes favoris.':'Retiré de tes favoris.')});
 $('#resetFilters').addEventListener('click',()=>{$('#regionFilters [data-region="all"]').click();$('#genderFilters [data-gender="all"]').click();$('#favoritesOnly').setAttribute('aria-pressed','false');$('#favoritesOnly').firstChild.textContent='☆ Mes favoris ';applyCompetitionFilters()});
 const profileDialog=$('#profileDialog');$('#profileBtn').addEventListener('click',()=>{renderProfile();profileDialog.showModal();document.body.classList.add('dialog-open')});profileDialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
 $('#profileForm').addEventListener('submit',e=>{if(e.submitter?.id==='saveProfile'||!e.submitter){e.preventDefault();prefs.name=$('#profileName').value.trim().slice(0,24);savePrefs();renderProfile();profileDialog.close();toast('Préférences enregistrées sur cet appareil.')}});
@@ -246,5 +312,5 @@ $('#closeDetail').addEventListener('click',()=>detailDialog.close());
 $('#detailBack').addEventListener('click',()=>detailDialog.close());
 detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close()});
 
-renderProfile();applyCompetitionFilters();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);renderQuiz();initMatchWorkbench();initIncidentForm();
+renderProfile();applyCompetitionFilters();initDataLab();initAutomaticFeed();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);renderQuiz();initMatchWorkbench();initIncidentForm();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
