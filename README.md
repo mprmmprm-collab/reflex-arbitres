@@ -1,5 +1,5 @@
 # REFLEX — Handball Intelligence
-Version : V7 — REFLEX Data Lab, import JSON/CSV local, normalisation de données, recherche multi-entités, fiches et traçabilité des imports.
+Version : V8 — REFLEX Nexus, catalogue FFHandball automatisé, recherche transversale et fiches interconnectées.
 
 ## Périmètre fonctionnel
 - Quatre espaces : accueil, compétitions, médias et arbitrage.
@@ -13,7 +13,7 @@ Version : V7 — REFLEX Data Lab, import JSON/CSV local, normalisation de donné
 
 ## Données, comptes et limites
 - REFLEX est un hub indépendant de liens et de ressources. Il ne reproduit pas les bases de données des fédérations ou ligues.
-- Les scores, calendriers, classements et statistiques ne sont pas synchronisés automatiquement dans cette version.
+- Le connecteur FFHandball alimente un flux public de rencontres et un répertoire de clubs via un workflow serveur planifié ; l'état effectif dépend de la clé API et de l'exécution réussie du workflow.
 - Les informations propres à une compétition doivent être vérifiées sur le site officiel et dans les règlements applicables à la saison, à la catégorie et au territoire.
 - Le pseudonyme, les favoris, la check-list et les notes de débriefing sont stockés uniquement dans le navigateur de l'appareil. Il n'existe pas encore de compte serveur ni de synchronisation multi-appareils.
 - Le quiz est un entraînement à la méthode d'analyse ; il ne remplace ni les règles officielles, ni les consignes de la commission d'arbitrage, ni la formation.
@@ -41,3 +41,13 @@ GitHub Pages héberge le front-end statique. Toute synchronisation, compte utili
 - Le connecteur ne récupère pas les données individuelles des joueurs ou des arbitres dans le flux public. Les données affichées dépendent de l'API source et de ses droits/conditions.
 - Le workflow utilise le secret facultatif \`HANDAPI_KEY\`. Si l'API exige une clé, un administrateur du dépôt doit l'ajouter dans GitHub > Settings > Secrets and variables > Actions > New repository secret. La clé n'est jamais publiée dans le site.
 - Ce premier connecteur ne relie pas encore automatiquement LNH, EHF, IHF ou HandballTV ; ces sources demandent des interfaces et autorisations distinctes. Ne pas présenter ces connexions comme actives avant leur implémentation.
+
+
+## REFLEX Nexus V8
+- Initialisation unique du Data Lab et du flux automatique au chargement ; les favoris ne réinstallent plus les écouteurs ni les connexions.
+- Recherche globale sur les ressources, les rencontres et clubs du flux serveur, les compétitions dérivées des rencontres et les imports locaux.
+- Filtrage du flux automatique par rencontres, clubs et compétitions ; fiches détaillées ouvrables depuis les résultats.
+- Les fiches importées peuvent présenter des liens vers d'autres enregistrements lorsque les noms correspondent exactement. Les rapprochements ne sont pas supposés lorsque les identifiants manquent.
+- Le connecteur serveur récupère les rencontres dans une fenêtre glissante et les clubs publics FFHandball. Les champs privés de contact (courriel, téléphone) ne sont pas copiés dans le flux public.
+- Le flux est affiché comme en attente tant qu'une synchronisation effective n'a pas été confirmée. LNH, EHF, IHF et HandballTV restent des sources officielles référencées, pas des flux automatiques.
+- Les scores en direct ne sont pas disponibles via ce connecteur ; les scores publiés sont affichés après mise à jour par la source.
