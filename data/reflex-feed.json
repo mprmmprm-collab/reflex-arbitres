@@ -1,9 +1,15 @@
 {
-  "schemaVersion": 1,
-  "sourceLabel": "API Handball France · données publiques FFHandball",
+  "schemaVersion": 2,
+  "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
   "updatedAt": null,
   "window": null,
-  "count": 0,
-  "matches": []
+  "counts": {
+    "matches": 0,
+    "clubs": 0,
+    "competitions": 0
+  },
+  "matches": [],
+  "clubs": [],
+  "competitions": []
 }
