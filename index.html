@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17"><title>REFLEX — Handball Intelligence</title>
+<link rel="stylesheet" href="style.css?v=18"><title>REFLEX — Handball Intelligence</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -89,7 +89,14 @@
 <section class="page" id="page-donnees" data-page="donnees">
  <div class="page-banner data-banner"><span class="eyebrow">REFLEX DATA LAB · VERSION 7</span><h1>LE HANDBALL <em>EN DONNÉES.</em></h1><p>Un espace de travail pour réunir, explorer et relier les données de rencontres, clubs, équipes, joueurs et arbitres. Chaque import conserve sa provenance.</p></div>
  <section class="section-block data-lab-intro">
-  <div class="data-trust"><span class="data-live-dot"></span><div><b>ESPACE DE DONNÉES LOCAL</b><small>Import, indexation et recherche fonctionnent sur cet appareil. Aucun score n'est inventé.</small></div><span class="data-mode">MODE LOCAL</span></div>
+  <div class="data-trust"><span class="data-live-dot"></span><div><b>REFLEX CONNECT</b><small>Flux fédéral synchronisé automatiquement côté serveur ; les imports personnels restent sur cet appareil.</small></div><span class="data-mode">CONNECTÉ / LOCAL</span></div>
+  <section class="live-feed-panel" aria-labelledby="liveFeedTitle">
+   <div class="live-feed-heading"><div><span class="eyebrow">FLUX AUTOMATIQUE · FRANCE</span><h2 id="liveFeedTitle">Le terrain <em>en données.</em></h2><p id="feedStatus" role="status">Connexion au flux de données…</p></div><button class="btn btn-lime" id="refreshFeed" type="button">Actualiser ↻</button></div>
+   <div class="live-feed-meta"><span id="feedUpdated">Dernière synchronisation : en attente</span><span id="feedCount">0 rencontre</span></div>
+   <label class="sr-only" for="feedSearch">Filtrer les rencontres synchronisées</label><input id="feedSearch" class="feed-search" type="search" placeholder="Filtrer par club, compétition ou ville…">
+   <div id="feedResults" class="feed-results" aria-live="polite"><div class="data-empty"><b>Chargement du flux…</b><p>Les données apparaîtront dès la première synchronisation serveur.</p></div></div>
+   <p class="feed-disclaimer">Source fédérale française via API tierce indépendante. Les données ne sont pas un flux vidéo ni un score en direct ; elles dépendent de la publication de la source. Les compétitions EHF, IHF et LNH ne sont pas incluses dans ce premier connecteur.</p>
+  </section>
   <div class="data-kpis"><article><small>ENREGISTREMENTS</small><b id="dataTotal">0</b><span>dans ta bibliothèque</span></article><article><small>JEUX DE DONNÉES</small><b id="dataSets">0</b><span>sources importées</span></article><article><small>DERNIER IMPORT</small><b id="dataLast">—</b><span>date locale</span></article><article><small>COUVERTURE</small><b id="dataTypes">0/5</b><span>types de données</span></article></div>
  </section>
  <section class="section-block section-dark data-import-section">
@@ -221,5 +228,5 @@
 <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle"><div class="detail-shell"><div class="detail-top"><span class="eyebrow" id="detailEyebrow">REFLEX / FICHE</span><button class="close-btn" id="closeDetail" type="button" aria-label="Fermer">×</button></div><img id="detailImage" class="detail-image" alt="" hidden><div class="detail-body"><h2 id="detailTitle"></h2><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><div class="detail-actions"><button class="btn btn-outline" id="detailBack" type="button">Retour à REFLEX</button><a class="btn btn-lime" id="detailSource" href="#" target="_blank" rel="noopener">Ouvrir la source officielle ↗</a></div></div></div></dialog>
 <dialog class="profile-dialog" id="profileDialog"><form method="dialog" id="profileForm"><div class="panel-top"><div><span class="eyebrow">PERSONNALISATION LOCALE</span><h2>Ton espace REFLEX</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div><p class="dialog-copy">Enregistre un pseudonyme et tes favoris sur cet appareil. Aucun compte en ligne n'est créé dans cette version.</p><label for="profileName">Pseudonyme (facultatif)</label><input id="profileName" maxlength="24" placeholder="Ex. : Arbitre 14"><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Annuler</button><button class="btn btn-lime" id="saveProfile" value="save">Enregistrer</button></div><button type="button" class="reset-local" id="resetLocal">Effacer mes préférences locales</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20" defer></script>
+<script src="app.js?v=21" defer></script>
 </body></html>
