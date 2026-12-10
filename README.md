@@ -34,3 +34,10 @@ Les visuels de compétition et les photographies sont utilisés à titre illustr
 
 ## Hébergement
 GitHub Pages héberge le front-end statique. Toute synchronisation, compte utilisateur réel, notification ou intégration de données en direct nécessitera un backend et des intégrations autorisées.\n\n## REFLEX Data Lab V7\n- Import JSON/CSV sur l'appareil (IndexedDB), détection de type, normalisation et recherche transversale sur rencontres, clubs, équipes, joueurs et arbitres.\n- Filtrage par source et type, fiches détaillées, pagination, modèle CSV et suppression de jeux de données.\n- Les données ne sont pas synchronisées entre appareils. Aucune clé d'API n'est exposée dans le client. Les connexions automatiques nécessitent un backend sécurisé.\n- Sources d'intégration étudiées : FFHandball, LNH, EHF, IHF. Les connecteurs ne sont pas présentés comme actifs sans intégration réelle.\n
+
+## REFLEX CONNECT — première synchronisation automatisée
+- Le flux public \`data/reflex-feed.json\` est alimenté par un workflow GitHub Actions planifié toutes les 6 heures et déclenchable manuellement.
+- Le connecteur initial récupère uniquement les rencontres FFHandball autour de la date courante (fenêtre de 7 jours passés à 30 jours à venir), avec équipes, compétition, statut, score publié et lien de feuille de match lorsqu'il existe.
+- Le connecteur ne récupère pas les données individuelles des joueurs ou des arbitres dans le flux public. Les données affichées dépendent de l'API source et de ses droits/conditions.
+- Le workflow utilise le secret facultatif \`HANDAPI_KEY\`. Si l'API exige une clé, un administrateur du dépôt doit l'ajouter dans GitHub > Settings > Secrets and variables > Actions > New repository secret. La clé n'est jamais publiée dans le site.
+- Ce premier connecteur ne relie pas encore automatiquement LNH, EHF, IHF ou HandballTV ; ces sources demandent des interfaces et autorisations distinctes. Ne pas présenter ces connexions comme actives avant leur implémentation.
