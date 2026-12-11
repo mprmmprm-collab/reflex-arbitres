@@ -235,20 +235,49 @@ function initAutomaticFeed(){
 
 function initDataSectionMenu(){
  const menu=$('#dataSectionMenu');
- if(!menu)return;
+ const toggle=$('#dataMenuToggle');
+ const panel=$('#dataMenuPanel');
+ if(!menu||!toggle||!panel)return;
+ const setOpen=open=>{
+  toggle.setAttribute('aria-expanded',String(open));
+  panel.hidden=!open;
+  menu.classList.toggle('is-open',open);
+ };
+ toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
  menu.addEventListener('click',event=>{
   const link=event.target.closest('a[data-data-target]');
   if(!link)return;
+  const target=document.getElementById(link.dataset.dataTarget);
+  if(!target)return;
+  event.preventDefault();
   const type=link.dataset.feedChoice;
   if(type){
    const filter=$('#feedTypeFilter');
    if(filter){filter.value=type;filter.dispatchEvent(new Event('change',{bubbles:true}))}
   }
-  const dropdown=menu.querySelector('.data-dropdown');
-  if(dropdown)dropdown.open=false;
+  const action=link.dataset.menuAction;
+  if(action){
+   const control=document.getElementById(action);
+   if(control)control.click();
+  }else{
+   target.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+   const focusId=link.dataset.focusTarget;
+   if(focusId){const focusTarget=document.getElementById(focusId);if(focusTarget)focusTarget.focus({preventScroll:true})}
+  }
+  setOpen(false);
+ });
+ menu.addEventListener('click',event=>{
+  const external=event.target.closest('a[target="_blank"]');
+  if(external)setOpen(false);
+ });
+ document.addEventListener('click',event=>{if(!menu.contains(event.target))setOpen(false)});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){
+   setOpen(false);
+   toggle.focus();
+  }
  });
 }
-
 function initDataLab(){openDataDB().then(async db=>{dataDB=db;await refreshDataLab()}).catch(e=>{$('#importStatus').textContent='Stockage local indisponible : '+e.message});$('#dataFile').addEventListener('change',async e=>{stagedFile=e.target.files[0]||null;$('#importData').disabled=!stagedFile;$('#importStatus').textContent=stagedFile?stagedFile.name+' · '+Math.round(stagedFile.size/1024)+' Ko':'Choisis un fichier.'});$('#importData').addEventListener('click',async()=>{if(!stagedFile||!dataDB)return;try{if(stagedFile.size>8*1024*1024)throw new Error('Fichier supérieur à 8 Mo.');const content=await stagedFile.text();let parsed;if(stagedFile.name.toLowerCase().endsWith('.csv'))parsed=parseCSV(content);else{const json=JSON.parse(content);parsed=Array.isArray(json)?json:(Array.isArray(json.data)?json.data:Object.values(json).find(Array.isArray)||[])}if(!parsed.length||typeof parsed[0]!=='object')throw new Error('Aucun tableau d’enregistrements reconnu dans ce fichier.');if(parsed.length>50000)throw new Error('Limite de 50 000 lignes par import pour préserver les performances.');const type=inferType(parsed,$('#dataType').value),source=$('#dataSource').value.trim()||stagedFile.name,datasetId='ds-'+Date.now(),importedAt=new Date().toISOString();const batch=parsed.map((raw,i)=>({datasetId,source,importedAt,type,index:i,...normalizeRecord(type,raw)}));await dbAddMany(batch);$('#importStatus').textContent=batch.length+' enregistrement(s) importé(s) · '+typeLabels[type];$('#dataFile').value='';stagedFile=null;$('#importData').disabled=true;await refreshDataLab()}catch(e){$('#importStatus').textContent='Import impossible : '+e.message}});['dataSearch','dataFilter','dataSetFilter'].forEach(id=>$('#'+id).addEventListener(id==='dataSearch'?'input':'change',()=>{dataPage=0;renderDataResults()}));$('#clearDataSearch').addEventListener('click',()=>{$('#dataSearch').value='';$('#dataFilter').value='all';$('#dataSetFilter').value='all';dataPage=0;renderDataResults()});$('#dataPrev').addEventListener('click',()=>{dataPage=Math.max(0,dataPage-1);renderDataResults()});$('#dataNext').addEventListener('click',()=>{dataPage++;renderDataResults()});$('#downloadTemplate').addEventListener('click',downloadCSVTemplate);$('#exportData').addEventListener('click',exportDataJSON);$('#deleteDataSet').addEventListener('click',async()=>{const id=$('#dataSetFilter').value;if(id==='all'){if(!confirm('Supprimer toutes les données importées sur cet appareil ?'))return;const tx=dataDB.transaction(dataStore,'readwrite');tx.objectStore(dataStore).clear();await txDone(tx)}else{if(!confirm('Supprimer ce jeu de données ?'))return;await dbDeleteDataset(id)}await refreshDataLab()});$('#closeDataRecord').addEventListener('click',()=>$('#dataRecordDialog').close())}
 
 const searchItems=[
