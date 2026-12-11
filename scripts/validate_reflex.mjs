@@ -29,9 +29,11 @@ if (!html.includes('id="refLogForm"') || !js.includes('initRefereeLog();')) fail
 if (!html.includes('id="feedResults"') || !js.includes('initAutomaticFeed();')) failures.push('Automatic feed is not wired.');
 if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepartment(c.department)')) failures.push('Regional club filter is not wired.');
 if (!/app\.js\?v=28/.test(html) || !/style\.css\?v=24/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
-if (!/reflex-handball-v28/.test(sw)) failures.push('Service worker cache version is not V28.');
+if (!/reflex-handball-v29/.test(sw)) failures.push('Service worker cache version is not V28.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
-if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();')) failures.push('Data Lab dropdown navigation is not wired.');
+if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();')) failures.push('Data Lab mega-menu navigation is not wired.');
+if ((html.match(/class="data-menu-column"/g)||[]).length !== 4) failures.push('Data Lab navigation must contain four FFHandball-style columns.');
+if (!html.includes('data-menu-column') || !css.includes('grid-template-columns:repeat(4,minmax(0,1fr))')) failures.push('Four-column mega-menu layout is missing.');
 if (!html.includes('id="decisionScenario"') || !js.includes('initDecisionLab();')) failures.push('Decision Lab is not wired.');
 if (!html.includes('id="refLogTrend"') || !js.includes('refLogTrend')) failures.push('Arbitration competency trends are not wired.');
 if (!js.includes('function showAutomaticRecord') || !js.includes('RENCONTRES DU CLUB DANS LE FLUX')) failures.push('Relational club and competition profiles are missing.');
