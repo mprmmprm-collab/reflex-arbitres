@@ -71,10 +71,62 @@ function showDataRecord(r){
  if(related.length){const section=document.createElement('section');section.className='related-records';const heading=document.createElement('h3');heading.textContent='ENTITÉS RELIÉES DANS TA BIBLIOTHÈQUE';const list=document.createElement('div');list.className='related-record-list';related.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='related-record-btn';button.innerHTML='<span>'+dataEsc(typeLabels[item.type]||item.type)+'</span><b>'+dataEsc(item.name)+'</b>';button.addEventListener('click',()=>showDataRecord(item));list.append(button)});section.append(heading,list);body.append(section)}
  dialog.showModal();
 }
+
+function profileText(tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=String(value??'');return el}
 function showAutomaticRecord(type,item){
- const raw={...item};
- const name=type==='matches'?[item.home,item.away].filter(Boolean).join(' — '):item.name||item.nom||item.competition;
- showDataRecord({type:type,name:name||'Fiche REFLEX',raw,source:'Flux automatique FFHandball',importedAt:automaticFeed.updatedAt||null,sourceUrl:item.sourceUrl||''});
+ const dialog=$('#dataRecordDialog'),title=$('#dataRecordTitle'),body=$('#dataRecordBody');
+ const isMatch=type==='matches',isClub=type==='clubs',isCompetition=type==='competitions';
+ const heading=isMatch?[item.home,item.away].filter(Boolean).join(' — '):item.name||'Fiche REFLEX';
+ title.textContent=heading||'Fiche REFLEX';body.innerHTML='';
+ body.append(profileText('p','profile-intro',isMatch?'Fiche de rencontre issue du flux synchronisé.':isClub?'Fiche club construite à partir des informations publiques et des rencontres disponibles.':'Fiche compétition construite à partir des rencontres effectivement présentes dans le flux.'));
+ const metrics=profileText('div','profile-metrics','');body.append(metrics);
+ const metric=(label,value)=>{const box=profileText('div','profile-metric','');box.append(profileText('small','',label),profileText('b','',value));metrics.append(box)};
+ const allMatches=automaticFeed.matches||[],norm=normalize;
+ const clubMatches=name=>allMatches.filter(m=>[m.home,m.away].some(team=>norm(team)===norm(name)||(norm(name).length>5&&(norm(team).includes(norm(name))||norm(name).includes(norm(team))))));
+ let related=[];
+ if(isMatch){
+  metric('STATUT',feedStatusLabel(item.status));metric('DATE',item.date?new Date(item.date).toLocaleDateString('fr-FR'):'Non renseignée');metric('COMPÉTITION',item.competition||'Non renseignée');metric('LIEU',item.city||'Non renseigné');
+  const score=item.homeScore!==null&&item.homeScore!==undefined&&item.awayScore!==null&&item.awayScore!==undefined?item.homeScore+' – '+item.awayScore:'Non communiqué';
+  const scoreBox=profileText('div','profile-highlight','');scoreBox.append(profileText('small','','SCORE DISPONIBLE DANS LA SOURCE'),profileText('strong','',score));body.append(scoreBox);
+  const section=profileText('section','profile-section','');section.append(profileText('h3','','REPÈRES DE LA RENCONTRE'));
+  const list=profileText('ul','profile-facts','');
+  [['Équipe à domicile',item.home],['Équipe visiteuse',item.away],['Identifiant rencontre',item.id],['Identifiant compétition',item.competitionId],['Ville',item.city],['Date source',item.date]].forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=='')list.append(profileText('li','',k+' : '+v))});
+  section.append(list);body.append(section);
+  related=allMatches.filter(m=>m!==item&&((item.competitionId&&m.competitionId===item.competitionId)||(item.competition&&norm(m.competition)===norm(item.competition)))).slice(0,6);
+ }else if(isClub){
+  const region=reflexRegionForDepartment(item.department)||'Région non déterminée';
+  related=clubMatches(item.name).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+  metric('VILLE',item.city||'Non renseignée');metric('DÉPARTEMENT',item.department||'Non renseigné');metric('RÉGION',region);metric('RENCONTRES DANS LE FLUX',String(related.length));
+  const section=profileText('section','profile-section','');section.append(profileText('h3','','IDENTITÉ & ACTIVITÉ'));
+  const list=profileText('ul','profile-facts','');
+  [['Nom du club',item.name],['Code fédéral',item.code],['Identifiant source',item.id],['Rencontres à venir dans le flux',related.filter(m=>m.status==='a_jouer').length],['Rencontres jouées dans le flux',related.filter(m=>m.status==='joue').length]].forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=='')list.append(profileText('li','',k+' : '+v))});
+  section.append(list,profileText('p','profile-note','Le nombre de rencontres dépend de la fenêtre et du périmètre du flux synchronisé ; il ne représente pas nécessairement toute la saison.'));body.append(section);
+ }else if(isCompetition){
+  related=allMatches.filter(m=>(item.id&&String(m.competitionId)===String(item.id))||(item.name&&norm(m.competition)===norm(item.name))).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+  const clubs=[...new Set(related.flatMap(m=>[m.home,m.away]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  metric('RENCONTRES DANS LE FLUX',String(related.length));metric('ÉQUIPES DISTINCTES',String(clubs.length));metric('IDENTIFIANT SOURCE',item.id||'Non communiqué');metric('SOURCE','Flux FFHandball');
+  const section=profileText('section','profile-section','');section.append(profileText('h3','','PÉRIMÈTRE OBSERVÉ'));
+  section.append(profileText('p','profile-note','Éléments calculés à partir des rencontres présentes dans le flux. Ils ne constituent pas un classement officiel ni un calendrier exhaustif.'));
+  const list=profileText('div','profile-club-list','');
+  clubs.slice(0,24).forEach(name=>{const button=profileText('button','related-record-btn',name);button.type='button';button.addEventListener('click',()=>{const club=(automaticFeed.clubs||[]).find(c=>norm(c.name)===norm(name));if(club)showAutomaticRecord('clubs',club);else{dialog.close();$('#feedTypeFilter').value='clubs';$('#feedSearch').value=name;renderAutomaticFeed()}});list.append(button)});
+  if(clubs.length)section.append(list);else section.append(profileText('p','profile-note','Aucune équipe identifiable dans les rencontres correspondantes actuellement disponibles.'));
+  body.append(section);
+ }
+ if(!isMatch){
+  const section=profileText('section','profile-section','');section.append(profileText('h3','',isClub?'RENCONTRES DU CLUB DANS LE FLUX':'RENCONTRES DE LA COMPÉTITION'));
+  if(related.length){
+   const cards=profileText('div','profile-match-list','');
+   related.slice(0,8).forEach(m=>{const card=profileText('button','profile-match-card','');card.type='button';card.append(profileText('small','',feedDate(m.date)+' · '+feedStatusLabel(m.status)),profileText('b','',[m.home,m.away].filter(Boolean).join(' — ')),profileText('span','',m.homeScore!==null&&m.homeScore!==undefined&&m.awayScore!==null&&m.awayScore!==undefined?m.homeScore+' – '+m.awayScore:'Score non communiqué'));card.addEventListener('click',()=>showAutomaticRecord('matches',m));cards.append(card)});
+   section.append(cards);
+  }else section.append(profileText('p','profile-note','Aucune rencontre associée trouvée dans la fenêtre de données actuellement synchronisée.'));
+  body.append(section);
+ }
+ body.append(profileText('p','data-provenance','Source : '+(automaticFeed.sourceLabel||'Flux public FFHandball via API indépendante')+' · Synchronisation : '+feedDate(automaticFeed.updatedAt)+' · Données dépendantes du périmètre publié.'));
+ const links=profileText('div','profile-source-links','');
+ [['Consulter FFHandball ↗','https://www.ffhandball.fr/'],['Règlements fédéraux ↗','https://www.ffhandball.fr/vie-federale/documentation/reglements/']].forEach(([label,url])=>{const a=profileText('a','',label);a.href=url;a.target='_blank';a.rel='noopener';links.append(a)});
+ body.append(links);
+ const raw=profileText('details','profile-raw','');raw.append(profileText('summary','','Voir les champs bruts de la source'),profileText('pre','',JSON.stringify(item,null,2)));body.append(raw);
+ if(!dialog.open)dialog.showModal();
 }
 function exportDataJSON(){const selected=$('#dataSetFilter').value;const rows=dataRows.filter(r=>selected==='all'||r.datasetId===selected);if(!rows.length){$('#importStatus').textContent='Aucune donnée à exporter.';return}const payload={application:'REFLEX Data Lab',exportedAt:new Date().toISOString(),records:rows.map(({id,...rest})=>rest)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reflex-export-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);$('#importStatus').textContent=rows.length+' enregistrement(s) exporté(s).'}
 function downloadCSVTemplate(){const rows=[['id_ffhb_match','date_heure','equipe_dom_nom','equipe_ext_nom','score_dom','score_ext','statut','competition_nom'],['EXEMPLE-001','2026-09-12T19:00:00+02:00','Club A','Club B','','','a_jouer','Championnat exemple']];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reflex-modele-rencontres.csv';a.click();URL.revokeObjectURL(url)}
@@ -172,6 +224,8 @@ function initDataLab(){openDataDB().then(async db=>{dataDB=db;await refreshDataL
 
 const searchItems=[
 {title:'REFLEX Data Lab',desc:'Importer, indexer et explorer les données de handball',url:'#donnees',page:'donnees'},
+{title:'Laboratoire arbitral',desc:'Analyser les contacts, 7 mètres, jeu passif, zone, remplacements et coopération',url:'#arbitrage',page:'arbitrage'},
+{title:'Dossiers clubs et compétitions',desc:'Fiches relationnelles reliées aux rencontres du flux synchronisé',url:'#donnees',page:'donnees'},
 {title:'Daikin StarLigue',desc:'Championnat masculin français · calendrier, résultats, statistiques',url:'https://www.lnh.fr/competitions/starligue',page:'competitions'},
 {title:'ProLigue',desc:'Deuxième division masculine française',url:'https://www.lnh.fr/',page:'competitions'},
 {title:'Ligue Butagaz Énergie',desc:'Championnat féminin français',url:'https://www.ffhandball.fr/',page:'competitions'},
@@ -259,6 +313,40 @@ function renderRuleLibrary(){
  rows.forEach(x=>{const card=document.createElement('article');card.className='rule-card';const num=document.createElement('span');num.className='rule-number';num.textContent='RÈGLE '+x[0];const title=document.createElement('h3');title.textContent=x[1];const desc=document.createElement('p');desc.textContent=x[2];const link=document.createElement('a');link.href='https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_E.pdf';link.target='_blank';link.rel='noopener';link.textContent='Consulter le texte IHF ↗';card.append(num,title,desc,link);root.append(card)});
  if(!rows.length){const p=document.createElement('p');p.className='search-help';p.textContent='Aucune règle ne correspond à cette recherche.';root.append(p)}
 }
+
+const decisionScenarios={
+ contact:{title:'Contact, faute et sanction',summary:'Distinguer le contact licite, l’irrégularité et le degré de danger ou d’antisportivité. Ne pas déduire une sanction de la seule chute du joueur.',rule:'Règle 8 · Fautes et comportement antisportif ; règle 16 · Sanctions ; règle 17 · Arbitres.',observe:['Position et mouvement initial des deux joueurs.','Nature, intensité, direction et moment du contact.','Action jouée ou non sur le ballon et effet sur la progression.','Danger pour l’intégrité physique et éventuel caractère antisportif.'],questions:['Quel fait précis est irrégulier au regard du texte ?','Quels critères de sanction progressive ou plus sévère sont réunis ?','Une occasion manifeste de but a-t-elle été empêchée ?'],avoid:['Ne pas sanctionner uniquement parce qu’un joueur tombe.','Ne pas confondre intensité apparente et critères réglementaires.']},
+ seven:{title:'Jet de 7 mètres',summary:'Reconstituer l’occasion de but et l’action qui l’a empêchée. Le jet de 7 mètres répond à des critères réglementaires précis.',rule:'Règle 14 · Jet de 7 mètres ; règle 8 · Fautes et comportement antisportif.',observe:['Situation d’attaque au moment de l’intervention.','Existence et caractère manifeste d’une occasion de but.','Auteur, lieu et effet de l’action irrégulière.','Possibilité pour l’attaquant de poursuivre l’action.'],questions:['L’action correspond-elle à un cas prévu par la règle 14 ?','L’occasion de but était-elle manifeste au sens du règlement ?','Une autre reprise de jeu est-elle prévue ?'],avoid:['Ne pas assimiler toute faute proche de la zone à un 7 mètres.','Ne pas reconstruire une occasion manifeste à partir du seul résultat.']},
+ passive:{title:'Jeu passif',summary:'Évaluer la progression réelle de l’attaque et appliquer la procédure de signalisation prévue. Le jeu passif s’apprécie dans la continuité de la phase.',rule:'Règle 7 · Jouer le ballon et jeu passif ; directives et interprétations IHF.',observe:['Progression vers une situation de tir ou une occasion.','Vitesse, circulation du ballon et initiatives offensives.','Signal d’avertissement déjà donné et réaction de l’équipe.','Évolution de la situation après le signal.'],questions:['Le comportement collectif traduit-il une absence de tentative de créer une occasion ?','Le signal a-t-il été donné conformément à la procédure ?','La phase a-t-elle évolué depuis le signal ?'],avoid:['Ne pas réduire le jeu passif à un nombre de passes mémorisé hors contexte.','Vérifier les directives et adaptations applicables.']},
+ area:{title:'Surface de but',summary:'Distinguer la position du joueur, son action sur le ballon et l’avantage obtenu. La présence dans la zone ne suffit pas toujours à elle seule à qualifier toutes les conséquences.',rule:'Règle 6 · Surface de but ; règles 5, 9, 12 et 14 selon l’action.',observe:['Qui entre dans la surface et à quel moment ?','Le joueur tire, joue le ballon, prend un avantage ou intervient ?','Le gardien agit-il dans ou hors de sa zone ?','Où se trouvaient le ballon et les joueurs lors de l’action ?'],questions:['Quelle disposition précise de la règle 6 s’applique ?','La conséquence prévue est-elle un jet franc, un renvoi, un but ou un 7 mètres ?','Une disposition des règles 5, 9, 12 ou 14 complète-t-elle l’analyse ?'],avoid:['Ne pas appliquer une sanction unique à toutes les entrées dans la zone.','Ne pas oublier la position et l’action du gardien.']},
+ substitution:{title:'Remplacement irrégulier',summary:'Contrôler le lieu et le moment du changement, le joueur sortant et entrant et la procédure de sanction prévue.',rule:'Règle 4 · Équipe, remplacements, équipement et blessures ; règle 16 · Sanctions ; règlement de la zone de changement.',observe:['Position du joueur entrant au moment où le sortant a quitté le terrain.','Zone de changement utilisée.','Nombre de joueurs présents et éventuelle participation irrégulière.','Moment où l’irrégularité est constatée.'],questions:['Le changement respecte-t-il les modalités de la règle 4 ?','À quel moment l’irrégularité est-elle constatée ?','Quelle sanction individuelle et quelle reprise de jeu sont prévues ?'],avoid:['Ne pas appliquer une sanction sans identifier le joueur responsable.','Vérifier le règlement de zone de changement de l’épreuve.']},
+ time:{title:'Gestion du temps et signal final',summary:'Identifier le signal qui a interrompu le jeu, la situation du ballon et les conséquences prévues par les règles relatives au temps.',rule:'Règle 2 · Temps de jeu, signal de fin et temps mort ; règle 15 · Exécution des jets.',observe:['Temps affiché et nature du signal.','Situation du ballon au moment du signal.','Jet éventuellement à exécuter après le signal final.','Coordination avec le chronométreur et le secrétaire.'],questions:['Le temps devait-il être arrêté selon la règle et le contexte ?','Le signal final est-il intervenu avant ou après le départ du ballon ?','Une procédure de jet après le signal final est-elle applicable ?'],avoid:['Ne pas confondre signal de fin et signal de time-out.','Vérifier les dispositions d’exécution après le signal final.']},
+ teamwork:{title:'Désaccord ou coopération arbitrale',summary:'Les arbitres ont les mêmes prérogatives. En cas de divergence, appliquer la procédure de consultation et les critères de décision prévus par la règle 17.',rule:'Règle 17 · Arbitres ; règle 18 · Secrétaire et chronométreur.',observe:['Nature du désaccord : fait, sanction, possession ou temps.','Position et champ de vision de chaque arbitre.','Signal déjà donné et incidence sur la reprise.','Possibilité d’une courte consultation.'],questions:['La règle 17 prévoit-elle une procédure spécifique ?','Quelle responsabilité revient à l’arbitre de champ ou de but ?','La table doit-elle être informée ?'],avoid:['Ne pas transformer une consultation en débat prolongé.','Ne pas imposer une hiérarchie générale absente du texte.']}
+};
+function renderDecisionScenario(){
+ const scenario=decisionScenarios[$('#decisionScenario').value];if(!scenario)return;
+ const root=$('#decisionScenarioResult');root.innerHTML='';
+ root.append(profileText('span','eyebrow','GUIDE D’ANALYSE · '+scenario.rule),profileText('h3','',scenario.title),profileText('p','',scenario.summary));
+ const grid=profileText('div','decision-output-grid','');
+ [['Faits à observer',scenario.observe],['Questions à trancher',scenario.questions],['Points de vigilance',scenario.avoid]].forEach(([heading,items])=>{const card=profileText('section','decision-output-card','');card.append(profileText('h4','',heading));const list=profileText('ul','','');items.forEach(item=>list.append(profileText('li','',item)));card.append(list);grid.append(card)});
+ root.append(grid);
+ const links=profileText('div','','');
+ [['Texte IHF · français ↗','https://www.ihf.info/sites/default/files/2025-07/09A%20-%20Rules%20of%20the%20Game_Indoor%20Handball_F.pdf'],['Livret FFHandball 2026 ↗','https://www.ffhandball.fr/vie-du-hand/jouer/documents_arbitrage/'],['Règlements 2026–2027 ↗','https://www.ffhandball.fr/vie-federale/documentation/reglements/']].forEach(([label,url])=>{const a=profileText('a','decision-rule-ref',label);a.href=url;a.target='_blank';a.rel='noopener';links.append(a)});
+ root.append(links);
+}
+function initDecisionLab(){
+ $('#decisionScenario').addEventListener('change',renderDecisionScenario);
+ $('#useScenarioInDebrief').addEventListener('click',()=>{
+  const key=$('#decisionScenario').value,scenario=decisionScenarios[key];
+  $('#incidentTheme').value=({contact:'Faute et comportement',seven:'Jet de 7 mètres',passive:'Jeu passif',area:'Zone',substitution:'Remise en jeu / exécution',time:'Gestion du temps',teamwork:'Communication / coopération'})[key]||'Autre';
+  $('#incidentRule').value=scenario.rule;
+  $('#incidentLearning').value='Points à vérifier : '+scenario.questions.join(' | ')+'\nVigilance : '+scenario.avoid.join(' | ');
+  $('#incidentStatus').textContent='Trame préparée depuis le laboratoire d’analyse.';
+  $('#incidentForm').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+ });
+ renderDecisionScenario();
+}
+
 function initIncidentForm(){
  const ids=['incidentCompetition','incidentTime','incidentTheme','incidentRule','incidentFacts','incidentDecision','incidentLearning'];
  const key='reflex.incident.v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
@@ -401,5 +489,5 @@ $('#closeDetail').addEventListener('click',()=>detailDialog.close());
 $('#detailBack').addEventListener('click',()=>detailDialog.close());
 detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close()});
 
-renderProfile();applyCompetitionFilters();initDataLab();initAutomaticFeed();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);renderQuiz();initMatchWorkbench();initIncidentForm();initRefereeLog();
+renderProfile();applyCompetitionFilters();initDataLab();initAutomaticFeed();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);initDecisionLab();renderQuiz();initMatchWorkbench();initIncidentForm();initRefereeLog();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
