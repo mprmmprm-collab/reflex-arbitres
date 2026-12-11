@@ -301,3 +301,5 @@
 .ref-trend-track span{display:block;height:100%;background:#d8f36a}
 @media(max-width:820px){.decision-layout{grid-template-columns:1fr}.profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-club-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.decision-controls,.decision-output{padding:16px}.decision-output-grid{grid-template-columns:1fr}.profile-match-card{grid-template-columns:1fr}.profile-match-card span{grid-column:1}.profile-club-list{grid-template-columns:1fr}.ref-trend-grid{grid-template-columns:1fr}}
+
+.ref-trend-item small{display:block;color:#aab8b8;font-size:8px;line-height:1.4;margin-top:6px}
