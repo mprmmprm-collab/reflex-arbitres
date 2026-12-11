@@ -29,8 +29,11 @@ if (!html.includes('id="refLogForm"') || !js.includes('initRefereeLog();')) fail
 if (!html.includes('id="feedResults"') || !js.includes('initAutomaticFeed();')) failures.push('Automatic feed is not wired.');
 if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepartment(c.department)')) failures.push('Regional club filter is not wired.');
 if (!/app\.js\?v=24/.test(html) || !/style\.css\?v=21/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
-if (!/reflex-handball-v24/.test(sw)) failures.push('Service worker cache version is not V24.');
+if (!/reflex-handball-v25/.test(sw)) failures.push('Service worker cache version is not V24.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
+if (!html.includes('id="decisionScenario"') || !js.includes('initDecisionLab();')) failures.push('Decision Lab is not wired.');
+if (!html.includes('id="refLogTrend"') || !js.includes('refLogTrend')) failures.push('Arbitration competency trends are not wired.');
+if (!js.includes('function showAutomaticRecord') || !js.includes('RENCONTRES DU CLUB DANS LE FLUX')) failures.push('Relational club and competition profiles are missing.');
 
 if (failures.length) {
   console.error('REFLEX validation failed:');
