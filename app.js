@@ -415,12 +415,21 @@ function initRefereeLog(){
   const latest=[...entries].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
   $id('refLogLast').textContent=latest?formatDate(latest.date):'—';
   const history=$id('refLogHistory');
-  if(!total){history.innerHTML='<div class="data-empty"><b>Ton carnet commence ici.</b><p>Après une rencontre, ajoute une entrée pour construire ton historique.</p></div>';return}
-  history.innerHTML=[...entries].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(entry=>{
+  if(!total)history.innerHTML='<div class="data-empty"><b>Ton carnet commence ici.</b><p>Après une rencontre, ajoute une entrée pour construire ton historique.</p></div>';
+  else history.innerHTML=[...entries].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(entry=>{
    const ratings=entry.ratings||{};
    const bars=[['Placement',ratings.position],['Communication',ratings.communication],['Coopération',ratings.teamwork],['Cohérence',ratings.consistency]];
    return '<article class="ref-log-entry"><div class="ref-log-entry-top"><span>'+escape(formatDate(entry.date))+'</span><b>'+average(entry).toFixed(1).replace('.',',')+'/5</b></div><h4>'+escape(entry.category||'Rencontre')+'</h4><p>'+escape(entry.competition||'Contexte non précisé')+' · '+escape(entry.role||'')+'</p><div class="ref-log-bars">'+bars.map(([label,value])=>'<div><span>'+label+'</span><b>'+Number(value||0)+'/5</b><i><u style="width:'+(Number(value||0)*20)+'%"></u></i></div>').join('')+'</div>'+(entry.goal?'<p class="ref-log-goal"><strong>Prochain objectif :</strong> '+escape(entry.goal)+'</p>':'')+'<button type="button" class="ref-log-delete" data-delete-ref-log="'+escape(entry.id)+'">Supprimer cette entrée</button></article>';
   }).join('');
+  const trend=$id('refLogTrend');
+  if(trend){
+   if(!total)trend.innerHTML='<span class="eyebrow">TENDANCES PAR COMPÉTENCE</span><p>Les tendances apparaîtront après plusieurs rencontres enregistrées.</p>';
+   else{
+    const dimensions=[['Placement','position'],['Communication','communication'],['Coopération','teamwork'],['Cohérence','consistency']];
+    const averages=dimensions.map(([label,key])=>{const values=entries.map(e=>Number(e.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);return{label,value:values.length?values.reduce((a,b)=>a+b,0)/values.length:0}});
+    trend.innerHTML='<span class="eyebrow">TENDANCES PAR COMPÉTENCE · MOYENNES PERSONNELLES</span><div class="ref-trend-grid">'+averages.map(x=>'<div class="ref-trend-item"><div><span>'+x.label+'</span><b>'+x.value.toFixed(1).replace('.',',')+'/5</b></div><div class="ref-trend-track"><span style="width:'+(x.value*20)+'%"></span></div></div>').join('')+'</div><p>Ces moyennes décrivent les auto-évaluations enregistrées ; elles ne constituent ni une note officielle ni une évaluation de formateur.</p>';
+   }
+  }
  }
  form.addEventListener('submit',event=>{
   event.preventDefault();
