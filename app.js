@@ -244,7 +244,8 @@ function initDataSectionMenu(){
    const filter=$('#feedTypeFilter');
    if(filter){filter.value=type;filter.dispatchEvent(new Event('change',{bubbles:true}))}
   }
-  menu.open=false;
+  const dropdown=menu.querySelector('.data-dropdown');
+  if(dropdown)dropdown.open=false;
  });
 }
 
