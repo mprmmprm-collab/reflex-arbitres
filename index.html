@@ -121,14 +121,14 @@
   <div class="data-pagination"><button class="btn btn-outline" id="dataPrev" disabled>← Précédent</button><span id="dataPageLabel">Page 0 / 0</span><button class="btn btn-outline" id="dataNext" disabled>Suivant →</button></div>
  </section>
  <section class="section-block section-dark">
-  <div class="section-heading"><div><span class="eyebrow">03 / SOURCES & CONNECTEURS</span><h2>Relier les <em>écosystèmes.</em></h2></div><p class="section-intro">Le socle d'intégration est prêt côté interface. Les connexions automatiques nécessitent un serveur sécurisé : aucune clé privée ne doit être placée dans le JavaScript public.</p></div>
+  <div class="section-heading"><div><span class="eyebrow">03 / SOURCES & CONNECTEURS</span><h2>Relier les <em>écosystèmes.</em></h2></div><p class="section-intro">Le flux FFHandball disponible est synchronisé côté serveur. Les connecteurs LNH, EHF et IHF restent des sources officielles référencées, mais ne sont pas encore intégrés automatiquement. Toute future clé privée devra rester côté serveur.</p></div>
   <button class="btn btn-outline" id="deleteDataSet" type="button">Gérer / supprimer le jeu de données sélectionné</button><div class="connector-grid">
    <a class="connector-card" href="https://www.ffhandball.fr/" target="_blank" rel="noopener"><b>FRANCE · FÉDÉRATION</b><strong>FFHandball</strong><span>Référentiel fédéral, compétitions territoriales, feuilles de match et documents officiels.</span><i>Ouvrir la fédération ↗</i></a>
    <a class="connector-card" href="https://www.lnh.fr/matchs/calendrier" target="_blank" rel="noopener"><b>FRANCE · PROFESSIONNEL</b><strong>LNH</strong><span>Daikin StarLigue et ProLigue : calendriers, résultats, classements et actualités.</span><i>Ouvrir les calendriers ↗</i></a>
    <a class="connector-card" href="https://www.eurohandball.com/" target="_blank" rel="noopener"><b>EUROPE</b><strong>EHF</strong><span>Compétitions européennes, clubs, sélections et informations officielles.</span><i>Ouvrir l'EHF ↗</i></a>
    <a class="connector-card" href="https://www.ihf.info/competitions" target="_blank" rel="noopener"><b>INTERNATIONAL</b><strong>IHF</strong><span>Compétitions mondiales et équipes nationales.</span><i>Ouvrir l'IHF ↗</i></a>
   </div>
-  <div class="connector-note"><b>Pourquoi pas de direct automatique aujourd'hui ?</b><p>Les API françaises documentées nécessitent une clé et un appel serveur (pas d'en-têtes CORS pour le navigateur). Une clé placée dans GitHub Pages serait exposée à tous les visiteurs. Cette version apporte donc un vrai import local et une structure d'exploration, sans prétendre être déjà reliée à un flux privé.</p><a href="https://handapi.fr/" target="_blank" rel="noopener">Documentation technique de l'API Handball France ↗</a></div>
+  <div class="connector-note"><b>Un flux synchronisé, pas du direct.</b><p>Le flux français est alimenté côté serveur à partir d'une API indépendante qui republie des données publiques. Il est actualisé selon le calendrier de cette source : les scores ne sont pas du direct et la couverture dépend de son périmètre. LNH, EHF et IHF ne sont pas encore reliés automatiquement. Aucune clé privée n'est exposée dans le JavaScript public.</p><a href="https://handapi.fr/" target="_blank" rel="noopener">Documentation technique de l'API Handball France ↗</a></div>
  </section>
 </section>
 
