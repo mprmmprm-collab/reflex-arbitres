@@ -438,8 +438,10 @@ function initRefereeLog(){
    if(!total)trend.innerHTML='<span class="eyebrow">TENDANCES PAR COMPÉTENCE</span><p>Les tendances apparaîtront après plusieurs rencontres enregistrées.</p>';
    else{
     const dimensions=[['Placement','position'],['Communication','communication'],['Coopération','teamwork'],['Cohérence','consistency']];
-    const averages=dimensions.map(([label,key])=>{const values=entries.map(e=>Number(e.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);return{label,value:values.length?values.reduce((a,b)=>a+b,0)/values.length:0}});
-    trend.innerHTML='<span class="eyebrow">TENDANCES PAR COMPÉTENCE · MOYENNES PERSONNELLES</span><div class="ref-trend-grid">'+averages.map(x=>'<div class="ref-trend-item"><div><span>'+x.label+'</span><b>'+x.value.toFixed(1).replace('.',',')+'/5</b></div><div class="ref-trend-track"><span style="width:'+(x.value*20)+'%"></span></div></div>').join('')+'</div><p>Ces moyennes décrivent les auto-évaluations enregistrées ; elles ne constituent ni une note officielle ni une évaluation de formateur.</p>';
+    const timeline=[...entries].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+    const first=timeline[0],last=timeline[timeline.length-1];
+    const averages=dimensions.map(([label,key])=>{const values=entries.map(e=>Number(e.ratings?.[key])).filter(n=>Number.isFinite(n)&&n>=1&&n<=5);const delta=timeline.length>1?Number(last.ratings?.[key])-Number(first.ratings?.[key]):null;return{label,value:values.length?values.reduce((a,b)=>a+b,0)/values.length:0,delta:Number.isFinite(delta)?delta:null}});
+    trend.innerHTML='<span class="eyebrow">TENDANCES PAR COMPÉTENCE · MOYENNES PERSONNELLES</span><div class="ref-trend-grid">'+averages.map(x=>'<div class="ref-trend-item"><div><span>'+x.label+'</span><b>'+x.value.toFixed(1).replace('.',',')+'/5</b></div><div class="ref-trend-track"><span style="width:'+(x.value*20)+'%"></span></div><small>'+(x.delta===null?'Une seule évaluation':(x.delta>0?'+':'')+x.delta.toFixed(1).replace('.',',')+' entre la première et la dernière')+'</small></div>').join('')+'</div><p>Ces indicateurs sont calculés à partir de tes auto-évaluations, dans l’ordre des dates. Ils ne constituent ni une note officielle ni une évaluation de formateur.</p>';
    }
   }
  }
