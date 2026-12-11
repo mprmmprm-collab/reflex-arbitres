@@ -232,6 +232,22 @@ function initAutomaticFeed(){
  $('#feedRegionFilter').addEventListener('change',renderAutomaticFeed);
  loadAutomaticFeed();
 }
+
+function initDataSectionMenu(){
+ const menu=$('#dataSectionMenu');
+ if(!menu)return;
+ menu.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-data-target]');
+  if(!link)return;
+  const type=link.dataset.feedChoice;
+  if(type){
+   const filter=$('#feedTypeFilter');
+   if(filter){filter.value=type;filter.dispatchEvent(new Event('change',{bubbles:true}))}
+  }
+  menu.open=false;
+ });
+}
+
 function initDataLab(){openDataDB().then(async db=>{dataDB=db;await refreshDataLab()}).catch(e=>{$('#importStatus').textContent='Stockage local indisponible : '+e.message});$('#dataFile').addEventListener('change',async e=>{stagedFile=e.target.files[0]||null;$('#importData').disabled=!stagedFile;$('#importStatus').textContent=stagedFile?stagedFile.name+' · '+Math.round(stagedFile.size/1024)+' Ko':'Choisis un fichier.'});$('#importData').addEventListener('click',async()=>{if(!stagedFile||!dataDB)return;try{if(stagedFile.size>8*1024*1024)throw new Error('Fichier supérieur à 8 Mo.');const content=await stagedFile.text();let parsed;if(stagedFile.name.toLowerCase().endsWith('.csv'))parsed=parseCSV(content);else{const json=JSON.parse(content);parsed=Array.isArray(json)?json:(Array.isArray(json.data)?json.data:Object.values(json).find(Array.isArray)||[])}if(!parsed.length||typeof parsed[0]!=='object')throw new Error('Aucun tableau d’enregistrements reconnu dans ce fichier.');if(parsed.length>50000)throw new Error('Limite de 50 000 lignes par import pour préserver les performances.');const type=inferType(parsed,$('#dataType').value),source=$('#dataSource').value.trim()||stagedFile.name,datasetId='ds-'+Date.now(),importedAt=new Date().toISOString();const batch=parsed.map((raw,i)=>({datasetId,source,importedAt,type,index:i,...normalizeRecord(type,raw)}));await dbAddMany(batch);$('#importStatus').textContent=batch.length+' enregistrement(s) importé(s) · '+typeLabels[type];$('#dataFile').value='';stagedFile=null;$('#importData').disabled=true;await refreshDataLab()}catch(e){$('#importStatus').textContent='Import impossible : '+e.message}});['dataSearch','dataFilter','dataSetFilter'].forEach(id=>$('#'+id).addEventListener(id==='dataSearch'?'input':'change',()=>{dataPage=0;renderDataResults()}));$('#clearDataSearch').addEventListener('click',()=>{$('#dataSearch').value='';$('#dataFilter').value='all';$('#dataSetFilter').value='all';dataPage=0;renderDataResults()});$('#dataPrev').addEventListener('click',()=>{dataPage=Math.max(0,dataPage-1);renderDataResults()});$('#dataNext').addEventListener('click',()=>{dataPage++;renderDataResults()});$('#downloadTemplate').addEventListener('click',downloadCSVTemplate);$('#exportData').addEventListener('click',exportDataJSON);$('#deleteDataSet').addEventListener('click',async()=>{const id=$('#dataSetFilter').value;if(id==='all'){if(!confirm('Supprimer toutes les données importées sur cet appareil ?'))return;const tx=dataDB.transaction(dataStore,'readwrite');tx.objectStore(dataStore).clear();await txDone(tx)}else{if(!confirm('Supprimer ce jeu de données ?'))return;await dbDeleteDataset(id)}await refreshDataLab()});$('#closeDataRecord').addEventListener('click',()=>$('#dataRecordDialog').close())}
 
 const searchItems=[
@@ -512,5 +528,5 @@ $('#closeDetail').addEventListener('click',()=>detailDialog.close());
 $('#detailBack').addEventListener('click',()=>detailDialog.close());
 detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close()});
 
-renderProfile();applyCompetitionFilters();initDataLab();initAutomaticFeed();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);initDecisionLab();renderQuiz();initMatchWorkbench();initIncidentForm();initRefereeLog();
+renderProfile();applyCompetitionFilters();initDataSectionMenu();initDataLab();initAutomaticFeed();renderCompetitionProfiles();$('#competitionIntelSearch').addEventListener('input',renderCompetitionProfiles);renderRuleLibrary();$('#ruleSearch').addEventListener('input',renderRuleLibrary);initDecisionLab();renderQuiz();initMatchWorkbench();initIncidentForm();initRefereeLog();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
