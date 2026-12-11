@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21"><title>REFLEX — Handball Intelligence</title>
+<link rel="stylesheet" href="style.css?v=22"><title>REFLEX — Handball Intelligence</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -87,7 +87,7 @@
 </section>
 
 <section class="page" id="page-donnees" data-page="donnees">
- <div class="page-banner data-banner"><span class="eyebrow">REFLEX NEXUS · VERSION 9</span><h1>LE HANDBALL <em>EN DONNÉES.</em></h1><p>Un espace de travail pour réunir, explorer et relier les données de rencontres, clubs, équipes, joueurs et arbitres. Chaque import conserve sa provenance.</p></div>
+ <div class="page-banner data-banner"><span class="eyebrow">REFLEX NEXUS · VERSION 10</span><h1>LE HANDBALL <em>EN DONNÉES.</em></h1><p>Un espace de travail pour réunir, explorer et relier les données de rencontres, clubs, équipes, joueurs et arbitres. Chaque import conserve sa provenance.</p></div>
  <section class="section-block data-lab-intro">
   <div class="data-trust"><span class="data-live-dot" id="feedHealthDot"></span><div><b>REFLEX NEXUS · CENTRE DE DONNÉES</b><small id="feedHealthText">Connecteur FFHandball installé ; état de la première synchronisation à vérifier. Les imports restent sur cet appareil.</small></div><span class="data-mode" id="feedHealthBadge">INITIALISATION</span></div>
   <section class="live-feed-panel" aria-labelledby="liveFeedTitle">
@@ -193,6 +193,14 @@
    <article><b>05</b><h3>Analyser</h3><p>Après la rencontre, revenir sur les situations importantes et vérifier les textes avant de conclure.</p></article>
   </div>
 
+ <section class="section-block section-dark decision-lab" id="decisionLab">
+  <div class="section-heading"><div><span class="eyebrow">LABORATOIRE ARBITRAL · AIDE À L'ANALYSE</span><h2>Décomposer une <em>situation.</em></h2></div><p class="section-intro">Choisis une famille de situations pour afficher les faits à observer, les questions réglementaires et les références à vérifier. REFLEX ne rend pas de décision automatique : l'arbitre reste responsable de l'application du texte et des consignes de sa compétition.</p></div>
+  <div class="decision-layout">
+   <div class="decision-controls"><label for="decisionScenario">Situation à analyser</label><select id="decisionScenario"><option value="contact">Contact, faute et sanction</option><option value="seven">Jet de 7 mètres</option><option value="passive">Jeu passif</option><option value="area">Surface de but</option><option value="substitution">Remplacement irrégulier</option><option value="time">Gestion du temps et signal final</option><option value="teamwork">Désaccord ou coopération arbitrale</option></select><p class="decision-tip">Méthode : faits observés → règle applicable → conséquence → décision → communication.</p><button class="btn btn-lime" id="useScenarioInDebrief" type="button">Préparer une fiche de débriefing ↗</button></div>
+   <div class="decision-output" id="decisionScenarioResult" aria-live="polite"><span class="eyebrow">GUIDE D'ANALYSE</span><h3>Choisis une situation</h3><p>Le guide affichera les points d'observation et les références utiles.</p></div>
+  </div>
+  <p class="integrity-note">Référentiel : règles IHF indoor du 1er juillet 2025 ; Livret de l'arbitrage FFHandball 2026 ; règlements de compétition applicables à la saison et à la catégorie. Toujours vérifier la dernière publication officielle.</p>
+ </section>
  <section class="section-block section-dark rule-library-section">
   <div class="section-heading"><div><span class="eyebrow">BIBLIOTHÈQUE RÉGLEMENTAIRE</span><h2>Retrouver la <em>bonne règle.</em></h2></div><p class="section-intro">Index de travail organisé selon les 18 règles du handball indoor IHF. Les résumés servent au repérage : le texte officiel et les adaptations FFHandball font foi.</p></div>
   <div class="rule-source-row">
@@ -227,6 +235,7 @@
    <article><small>MOYENNE PERSONNELLE</small><b id="refLogAverage">—</b><span>sur 5 · auto-évaluation</span></article>
    <article><small>DERNIÈRE RENCONTRE</small><b id="refLogLast">—</b><span>date enregistrée</span></article>
   </div>
+  <div class="ref-log-trend" id="refLogTrend" aria-live="polite"><span class="eyebrow">TENDANCES PAR COMPÉTENCE</span><p>Les tendances apparaîtront après plusieurs rencontres enregistrées.</p></div>
   <div class="ref-log-layout">
    <form class="ref-log-form" id="refLogForm">
     <span class="eyebrow">NOUVELLE ENTRÉE</span><h3>Après le coup de sifflet final</h3>
@@ -265,5 +274,5 @@
 <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle"><div class="detail-shell"><div class="detail-top"><span class="eyebrow" id="detailEyebrow">REFLEX / FICHE</span><button class="close-btn" id="closeDetail" type="button" aria-label="Fermer">×</button></div><img id="detailImage" class="detail-image" alt="" hidden><div class="detail-body"><h2 id="detailTitle"></h2><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><div class="detail-actions"><button class="btn btn-outline" id="detailBack" type="button">Retour à REFLEX</button><a class="btn btn-lime" id="detailSource" href="#" target="_blank" rel="noopener">Ouvrir la source officielle ↗</a></div></div></div></dialog>
 <dialog class="profile-dialog" id="profileDialog"><form method="dialog" id="profileForm"><div class="panel-top"><div><span class="eyebrow">PERSONNALISATION LOCALE</span><h2>Ton espace REFLEX</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div><p class="dialog-copy">Enregistre un pseudonyme et tes favoris sur cet appareil. Aucun compte en ligne n'est créé dans cette version.</p><label for="profileName">Pseudonyme (facultatif)</label><input id="profileName" maxlength="24" placeholder="Ex. : Arbitre 14"><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Annuler</button><button class="btn btn-lime" id="saveProfile" value="save">Enregistrer</button></div><button type="button" class="reset-local" id="resetLocal">Effacer mes préférences locales</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=24" defer></script>
+<script src="app.js?v=25" defer></script>
 </body></html>
