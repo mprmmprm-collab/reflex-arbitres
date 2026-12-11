@@ -29,9 +29,18 @@ if (!html.includes('id="refLogForm"') || !js.includes('initRefereeLog();')) fail
 if (!html.includes('id="feedResults"') || !js.includes('initAutomaticFeed();')) failures.push('Automatic feed is not wired.');
 if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepartment(c.department)')) failures.push('Regional club filter is not wired.');
 if (!/app\.js\?v=29/.test(html) || !/style\.css\?v=25/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
-if (!/reflex-handball-v29/.test(sw)) failures.push('Service worker cache version is not V28.');
+if (!/reflex-handball-v29/.test(sw)) failures.push('Service worker cache version is not V30.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
-if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();')) failures.push('Data Lab mega-menu navigation is not wired.');
+if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();') || !html.includes('id="dataMenuToggle"') || !html.includes('id="dataMenuPanel"')) failures.push('Data Lab dropdown controls are not wired.');
+if (!js.includes("toggle.addEventListener('click'") || !js.includes("event.key==='Escape'") || !js.includes("document.addEventListener('click'")) failures.push('Data Lab dropdown open, close or keyboard handlers are missing.');
+const menuLinks = [...html.matchAll(/<a\\b([^>]*data-data-target="([^"]+)"[^>]*)>/g)];
+for (const match of menuLinks) {
+  const attrs = match[1], target = match[2];
+  if (!idSet.has(target)) failures.push('Data menu target does not exist: ' + target);
+  if (!attrs.includes('href="#' + target + '"')) failures.push('Data menu href does not match target: ' + target);
+}
+if (!html.includes('data-menu-action="downloadTemplate"') || !html.includes('data-menu-action="exportData"')) failures.push('Data menu actions are missing.');
+if ((html.match(/class="data-menu-column"/g)||[]).length !== 4) failures.push('Data Lab navigation must contain four columns.');
 if ((html.match(/class="data-menu-column"/g)||[]).length !== 4) failures.push('Data Lab navigation must contain four FFHandball-style columns.');
 if (!html.includes('data-menu-column') || !css.includes('grid-template-columns:repeat(4,minmax(0,1fr))')) failures.push('Four-column mega-menu layout is missing.');
 if (!html.includes('id="decisionScenario"') || !js.includes('initDecisionLab();')) failures.push('Decision Lab is not wired.');
