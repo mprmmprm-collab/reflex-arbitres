@@ -28,9 +28,10 @@ for (const page of pages) {
 if (!html.includes('id="refLogForm"') || !js.includes('initRefereeLog();')) failures.push('Arbitration log is not wired.');
 if (!html.includes('id="feedResults"') || !js.includes('initAutomaticFeed();')) failures.push('Automatic feed is not wired.');
 if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepartment(c.department)')) failures.push('Regional club filter is not wired.');
-if (!/app\.js\?v=26/.test(html) || !/style\.css\?v=23/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
-if (!/reflex-handball-v26/.test(sw)) failures.push('Service worker cache version is not V26.');
+if (!/app\.js\?v=27/.test(html) || !/style\.css\?v=24/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
+if (!/reflex-handball-v27/.test(sw)) failures.push('Service worker cache version is not V27.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
+if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();')) failures.push('Data Lab dropdown navigation is not wired.');
 if (!html.includes('id="decisionScenario"') || !js.includes('initDecisionLab();')) failures.push('Decision Lab is not wired.');
 if (!html.includes('id="refLogTrend"') || !js.includes('refLogTrend')) failures.push('Arbitration competency trends are not wired.');
 if (!js.includes('function showAutomaticRecord') || !js.includes('RENCONTRES DU CLUB DANS LE FLUX')) failures.push('Relational club and competition profiles are missing.');
