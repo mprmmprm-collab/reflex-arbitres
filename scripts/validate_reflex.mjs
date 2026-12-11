@@ -29,11 +29,11 @@ if (!html.includes('id="refLogForm"') || !js.includes('initRefereeLog();')) fail
 if (!html.includes('id="feedResults"') || !js.includes('initAutomaticFeed();')) failures.push('Automatic feed is not wired.');
 if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepartment(c.department)')) failures.push('Regional club filter is not wired.');
 if (!/app\.js\?v=29/.test(html) || !/style\.css\?v=25/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
-if (!/reflex-handball-v29/.test(sw)) failures.push('Service worker cache version is not V30.');
+if (!/reflex-handball-v30/.test(sw)) failures.push('Service worker cache version is not V30.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
-if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();') || !html.includes('id="dataMenuToggle"') || !html.includes('id="dataMenuPanel"')) failures.push('Data Lab dropdown controls are not wired.');
+if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();') || !/id="dataMenuToggle"[^>]*aria-controls="dataMenuPanel"/.test(html) || !/id="dataMenuPanel"[^>]*hidden/.test(html)) failures.push('Data Lab dropdown controls are not wired.');
 if (!js.includes("toggle.addEventListener('click'") || !js.includes("event.key==='Escape'") || !js.includes("document.addEventListener('click'")) failures.push('Data Lab dropdown open, close or keyboard handlers are missing.');
-const menuLinks = [...html.matchAll(/<a\\b([^>]*data-data-target="([^"]+)"[^>]*)>/g)];
+const menuLinks = [...html.matchAll(/<a\b([^>]*data-data-target="([^"]+)"[^>]*)>/g)];
 for (const match of menuLinks) {
   const attrs = match[1], target = match[2];
   if (!idSet.has(target)) failures.push('Data menu target does not exist: ' + target);
