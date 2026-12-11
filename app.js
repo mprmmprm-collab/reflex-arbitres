@@ -92,15 +92,27 @@ function showAutomaticRecord(type,item){
   const list=profileText('ul','profile-facts','');
   [['Équipe à domicile',item.home],['Équipe visiteuse',item.away],['Identifiant rencontre',item.id],['Identifiant compétition',item.competitionId],['Ville',item.city],['Date source',item.date]].forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=='')list.append(profileText('li','',k+' : '+v))});
   section.append(list);body.append(section);
+  const entities=profileText('section','profile-section','');entities.append(profileText('h3','','ÉQUIPES & COMPÉTITION'));
+  const entityList=profileText('div','profile-club-list','');
+  [item.home,item.away].filter(Boolean).forEach(name=>{const button=profileText('button','related-record-btn',name);button.type='button';button.addEventListener('click',()=>{const club=(automaticFeed.clubs||[]).find(c=>norm(c.name)===norm(name));if(club)showAutomaticRecord('clubs',club);else{dialog.close();$('#feedTypeFilter').value='clubs';$('#feedSearch').value=name;renderAutomaticFeed()}});entityList.append(button)});
+  const competition=(automaticFeed.competitions||[]).find(c=>(item.competitionId&&String(c.id)===String(item.competitionId))||(item.competition&&norm(c.name)===norm(item.competition)));
+  if(competition){const button=profileText('button','related-record-btn',competition.name);button.type='button';button.addEventListener('click',()=>showAutomaticRecord('competitions',competition));entityList.append(button)}
+  entities.append(entityList);body.append(entities);
   related=allMatches.filter(m=>m!==item&&((item.competitionId&&m.competitionId===item.competitionId)||(item.competition&&norm(m.competition)===norm(item.competition)))).slice(0,6);
  }else if(isClub){
   const region=reflexRegionForDepartment(item.department)||'Région non déterminée';
-  related=clubMatches(item.name).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+  related=clubMatches(item.name).sort((a,b)=>(a.status==='a_jouer'?0:1)-(b.status==='a_jouer'?0:1)||String(a.date||'').localeCompare(String(b.date||'')));
   metric('VILLE',item.city||'Non renseignée');metric('DÉPARTEMENT',item.department||'Non renseigné');metric('RÉGION',region);metric('RENCONTRES DANS LE FLUX',String(related.length));
   const section=profileText('section','profile-section','');section.append(profileText('h3','','IDENTITÉ & ACTIVITÉ'));
   const list=profileText('ul','profile-facts','');
   [['Nom du club',item.name],['Code fédéral',item.code],['Identifiant source',item.id],['Rencontres à venir dans le flux',related.filter(m=>m.status==='a_jouer').length],['Rencontres jouées dans le flux',related.filter(m=>m.status==='joue').length]].forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=='')list.append(profileText('li','',k+' : '+v))});
   section.append(list,profileText('p','profile-note','Le nombre de rencontres dépend de la fenêtre et du périmètre du flux synchronisé ; il ne représente pas nécessairement toute la saison.'));body.append(section);
+  const compRows=[...new Map(related.filter(m=>m.competition).map(m=>[String(m.competitionId||m.competition),{id:m.competitionId,name:m.competition}])).values()];
+  const compSection=profileText('section','profile-section','');compSection.append(profileText('h3','','COMPÉTITIONS OBSERVÉES'));
+  const compList=profileText('div','profile-club-list','');
+  compRows.slice(0,18).forEach(row=>{const button=profileText('button','related-record-btn',row.name);button.type='button';button.addEventListener('click',()=>{const comp=(automaticFeed.competitions||[]).find(c=>(row.id&&String(c.id)===String(row.id))||norm(c.name)===norm(row.name));if(comp)showAutomaticRecord('competitions',comp);else{dialog.close();$('#feedTypeFilter').value='competitions';$('#feedSearch').value=row.name;renderAutomaticFeed()}});compList.append(button)});
+  if(compRows.length)compSection.append(compList);else compSection.append(profileText('p','profile-note','Aucune compétition identifiée dans les rencontres disponibles.'));
+  body.append(compSection);
  }else if(isCompetition){
   related=allMatches.filter(m=>(item.id&&String(m.competitionId)===String(item.id))||(item.name&&norm(m.competition)===norm(item.name))).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
   const clubs=[...new Set(related.flatMap(m=>[m.home,m.away]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
