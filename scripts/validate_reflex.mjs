@@ -24,7 +24,7 @@ for (const page of pages) {
 if (!html.includes('id="refLogForm"') || !js.includes('initRefereeLog();')) failures.push('Arbitration log is not wired.');
 if (!html.includes('id="feedResults"') || !js.includes('initAutomaticFeed();')) failures.push('Automatic feed is not wired.');
 if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepartment(c.department)')) failures.push('Regional club filter is not wired.');
-if (!/app\\.js\\?v=30/.test(html) || !/style\\.css\\?v=26/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
+if (!/app\.js\?v=30/.test(html) || !/style\.css\?v=26/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
 if (!/reflex-handball-v30/.test(sw)) failures.push('Service worker cache version is not V30.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
 if (!fs.existsSync('scripts/test_data_menu.mjs')) failures.push('Data menu interaction tests are missing.');
