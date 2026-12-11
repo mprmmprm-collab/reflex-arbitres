@@ -24,3 +24,5 @@ jobs:
         run: node --check app.js
       - name: Validate navigation, IDs and feature wiring
         run: node scripts/validate_reflex.mjs
+      - name: Test Data menu interactions
+        run: node scripts/test_data_menu.mjs
