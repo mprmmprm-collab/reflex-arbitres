@@ -1,5 +1,5 @@
 # REFLEX — Handball Intelligence
-Version : V9 — REFLEX Nexus, flux FFHandball automatisé et carnet personnel de progression arbitrale.
+Version : V10 — REFLEX Nexus Intelligence : fiches relationnelles, laboratoire d’analyse arbitrale et tendances de progression.
 
 ## Périmètre fonctionnel
 - Quatre espaces : accueil, compétitions, médias et arbitrage.
@@ -8,10 +8,15 @@ Version : V9 — REFLEX Nexus, flux FFHandball automatisé et carnet personnel d
 - Recherche globale sur les compétitions et les principales ressources répertoriées.
 - Fiches de présentation qui conduisent vers les pages officielles des organisateurs.
 - Espace médias organisé par formats et sources : HandballTV, LNH, EHF et IHF.
-- Atelier arbitral : check-list de préparation, bibliothèque indexée des 18 règles indoor IHF, liens vers le Livret de l'arbitrage FFHandball 2026 et les règlements 2026–2027, fiche de situation structurée enregistrée localement, méthode d'analyse et quiz pédagogique.
+- Atelier arbitral : check-list de préparation, bibliothèque indexée des 18 règles indoor IHF, liens vers le Livret de l'arbitrage FFHandball 2026 et les règlements 2026–2027, laboratoire interactif d'analyse de sept familles de situations, fiche de situation structurée et quiz pédagogique.
+- Fiches relationnelles automatiques : profils de rencontres, clubs et compétitions ; rapprochement avec les rencontres effectivement présentes dans le flux, indicateurs de périmètre, historique de rencontres et liens de navigation entre entités.
+- Carnet de progression : moyennes personnelles par compétence calculées à partir des auto-évaluations enregistrées ; elles ne constituent pas une notation officielle.
 - Navigation responsive, navigation clavier, dialogues accessibles, bouton retour et application web progressive (PWA).
 
 ## Données, comptes et limites
+- Les fiches relationnelles sont calculées à partir du flux synchronisé disponible ; elles ne garantissent pas l'exhaustivité d'une saison ni l'exactitude de données absentes de la source.
+- Le laboratoire arbitral est un outil pédagogique de structuration du raisonnement, pas un moteur de décision ni un substitut au texte réglementaire, au formateur ou aux consignes de compétition.
+- Références affichées : règles IHF indoor du 1er juillet 2025, Livret FFHandball 2026 et règlements FFHandball 2026–2027 ; toujours vérifier la publication applicable à la compétition.
 - REFLEX est un hub indépendant de liens et de ressources. Il ne reproduit pas les bases de données des fédérations ou ligues.
 - Le connecteur FFHandball alimente un flux public de rencontres et un répertoire de clubs via un workflow serveur planifié ; l'état effectif dépend de la clé API et de l'exécution réussie du workflow.
 - Les informations propres à une compétition doivent être vérifiées sur le site officiel et dans les règlements applicables à la saison, à la catégorie et au territoire.
