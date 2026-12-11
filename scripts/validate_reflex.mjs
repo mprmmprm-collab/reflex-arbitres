@@ -27,6 +27,7 @@ if (!html.includes('id="feedRegionFilter"') || !js.includes('reflexRegionForDepa
 if (!/app\\.js\\?v=30/.test(html) || !/style\\.css\\?v=26/.test(html)) failures.push('Asset cache-busting versions are not aligned.');
 if (!/reflex-handball-v30/.test(sw)) failures.push('Service worker cache version is not V30.');
 if (!css.includes('.ref-log-layout')) failures.push('Arbitration log styles are missing.');
+if (!fs.existsSync('scripts/test_data_menu.mjs')) failures.push('Data menu interaction tests are missing.');
 if (!html.includes('id="dataSectionMenu"') || !js.includes('initDataSectionMenu();') || !/id="dataMenuToggle"[^>]*aria-controls="dataMenuPanel"/.test(html) || !/id="dataMenuPanel"[^>]*hidden/.test(html)) failures.push('Data Lab dropdown controls are not wired.');
 if (!js.includes("toggle.addEventListener('click'") || !js.includes("event.key==='Escape'") || !js.includes("document.addEventListener('click'")) failures.push('Data Lab dropdown open, close or keyboard handlers are missing.');
 const menuLinks = [...html.matchAll(/<a\b([^>]*data-data-target="([^"]+)"[^>]*)>/g)];
