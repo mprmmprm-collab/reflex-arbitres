@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-14T14:13:21.580653+00:00",
+  "updatedAt": "2026-12-14T19:45:02.241435+00:00",
   "window": {
     "from": "2026-12-07",
     "to": "2027-01-13"
@@ -52335,7 +52335,7 @@
       "awayScore": null,
       "competition": "NATIONALE 1 FEMININE 2026-2027",
       "competitionId": "191235",
-      "city": "St Amand les Eaux",
+      "city": "ST",
       "sourceUrl": null
     },
     {
