@@ -2,14 +2,14 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-20T07:13:29.839427+00:00",
+  "updatedAt": "2026-12-20T13:07:01.334817+00:00",
   "window": {
     "from": "2026-12-13",
     "to": "2027-01-19"
   },
   "counts": {
     "matches": 5000,
-    "clubs": 3607,
+    "clubs": 3608,
     "competitions": 1496
   },
   "matches": [
@@ -8954,7 +8954,7 @@
       "awayScore": null,
       "competition": "RENCONTRES LOISIR",
       "competitionId": "199053",
-      "city": "Marsas",
+      "city": "Peujard",
       "sourceUrl": null
     },
     {
@@ -65821,15 +65821,15 @@
       "department": "63"
     },
     {
-      "id": "10339",
-      "code": "6702002",
+      "id": "3677",
+      "code": "6701054",
       "name": "Amicale Croix Bleue Poya",
       "city": "Poya",
       "department": ""
     },
     {
-      "id": "3677",
-      "code": "6701054",
+      "id": "10339",
+      "code": "6702002",
       "name": "Amicale Croix Bleue Poya",
       "city": "Poya",
       "department": ""
@@ -71566,6 +71566,13 @@
       "name": "Cotiere Handball",
       "city": "St Maurice de Beynost",
       "department": "01"
+    },
+    {
+      "id": "12276",
+      "code": "5138071",
+      "name": "Cotois Handball",
+      "city": "La Cote St Andre",
+      "department": "38"
     },
     {
       "id": "2154",
@@ -77441,15 +77448,15 @@
       "department": "49"
     },
     {
-      "id": "10358",
-      "code": "5142043",
+      "id": "1670",
+      "code": "5143053",
       "name": "Handball Loire Semene",
       "city": "Aurec Sur Loire",
       "department": "43"
     },
     {
-      "id": "1670",
-      "code": "5143053",
+      "id": "10358",
+      "code": "5142043",
       "name": "Handball Loire Semene",
       "city": "Aurec Sur Loire",
       "department": "43"
@@ -77602,18 +77609,18 @@
       "department": "24"
     },
     {
-      "id": "11798",
-      "code": "5115030",
-      "name": "Handball Nord Lozere",
-      "city": "St Just",
-      "department": "15"
-    },
-    {
       "id": "10450",
       "code": "6148007",
       "name": "Handball Nord Lozere",
       "city": "St Chely D Apcher",
       "department": "48"
+    },
+    {
+      "id": "11798",
+      "code": "5115030",
+      "name": "Handball Nord Lozere",
+      "city": "St Just",
+      "department": "15"
     },
     {
       "id": "2243",
@@ -80962,15 +80969,15 @@
       "department": "971"
     },
     {
-      "id": "12137",
-      "code": "6401033",
+      "id": "12138",
+      "code": "6401034",
       "name": "Kaskod Marigalant'",
       "city": "Grand Bourg",
       "department": "971"
     },
     {
-      "id": "12138",
-      "code": "6401034",
+      "id": "12137",
+      "code": "6401033",
       "name": "Kaskod Marigalant'",
       "city": "Grand Bourg",
       "department": "971"
@@ -82974,7 +82981,7 @@
       "id": "2667",
       "code": "5657095",
       "name": "Montigny les Metz",
-      "city": "Montigny les Metz",
+      "city": "Metz",
       "department": "57"
     },
     {
@@ -83279,18 +83286,18 @@
       "department": "34"
     },
     {
-      "id": "11931",
-      "code": "6134087",
-      "name": "Ne Pas Utiliser",
-      "city": "Montpellier",
-      "department": "34"
-    },
-    {
       "id": "3750",
       "code": "6313095",
       "name": "Ne Pas Utiliser",
       "city": "Marseille 9e",
       "department": "13"
+    },
+    {
+      "id": "11931",
+      "code": "6134087",
+      "name": "Ne Pas Utiliser",
+      "city": "Montpellier",
+      "department": "34"
     },
     {
       "id": "3752",
@@ -83300,15 +83307,15 @@
       "department": "76"
     },
     {
-      "id": "11669",
-      "code": "5894060",
+      "id": "11670",
+      "code": "5894061",
       "name": "Ne Pas Utiliser 5794057",
       "city": "Chevilly Larue",
       "department": "94"
     },
     {
-      "id": "11670",
-      "code": "5894061",
+      "id": "11669",
+      "code": "5894060",
       "name": "Ne Pas Utiliser 5794057",
       "city": "Chevilly Larue",
       "department": "94"
@@ -84595,15 +84602,15 @@
       "department": "78"
     },
     {
-      "id": "11680",
-      "code": "2075088",
+      "id": "11681",
+      "code": "5875089",
       "name": "Ponts Handball Vieux",
       "city": "Paris 11e",
       "department": "75"
     },
     {
-      "id": "11681",
-      "code": "5875089",
+      "id": "11680",
+      "code": "2075088",
       "name": "Ponts Handball Vieux",
       "city": "Paris 11e",
       "department": "75"
@@ -85099,15 +85106,15 @@
       "department": "972"
     },
     {
-      "id": "10375",
-      "code": "6703002",
+      "id": "10386",
+      "code": "6703003",
       "name": "Reveil Sportif de Mare",
       "city": "Mare",
       "department": ""
     },
     {
-      "id": "10386",
-      "code": "6703003",
+      "id": "10375",
+      "code": "6703002",
       "name": "Reveil Sportif de Mare",
       "city": "Mare",
       "department": ""
@@ -85428,18 +85435,18 @@
       "department": "37"
     },
     {
-      "id": "10296",
-      "code": "5437037",
-      "name": "Saint Cyr Handball",
-      "city": "St Cyr Sur Loire",
-      "department": "37"
-    },
-    {
       "id": "11713",
       "code": "6383059",
       "name": "Saint Cyr Handball",
       "city": "St Cyr Sur Mer",
       "department": "83"
+    },
+    {
+      "id": "10296",
+      "code": "5437037",
+      "name": "Saint Cyr Handball",
+      "city": "St Cyr Sur Loire",
+      "department": "37"
     },
     {
       "id": "1999",
@@ -85575,18 +85582,18 @@
       "department": "64"
     },
     {
-      "id": "3093",
-      "code": "6285062",
-      "name": "Saint Pierre Handball",
-      "city": "St Pierre du Chemin",
-      "department": "85"
-    },
-    {
       "id": "2250",
       "code": "5173016",
       "name": "Saint Pierre Handball",
       "city": "St Pierre D Albigny",
       "department": "73"
+    },
+    {
+      "id": "3093",
+      "code": "6285062",
+      "name": "Saint Pierre Handball",
+      "city": "St Pierre du Chemin",
+      "department": "85"
     },
     {
       "id": "3755",
@@ -86142,15 +86149,15 @@
       "department": "21"
     },
     {
-      "id": "10035",
-      "code": "5126999",
+      "id": "10034",
+      "code": "5107999",
       "name": "Selection de Drome - Ardeche",
       "city": "Valence",
       "department": "26"
     },
     {
-      "id": "10034",
-      "code": "5107999",
+      "id": "10035",
+      "code": "5126999",
       "name": "Selection de Drome - Ardeche",
       "city": "Valence",
       "department": "26"
@@ -89992,10 +89999,10 @@
       "department": "06"
     },
     {
-      "id": "10290",
-      "code": "5893071",
+      "id": "10279",
+      "code": "5893069",
       "name": "Villepinte Handball Club",
-      "city": "Bondy",
+      "city": "Villepinte",
       "department": "93"
     },
     {
@@ -90006,10 +90013,10 @@
       "department": "93"
     },
     {
-      "id": "10279",
-      "code": "5893069",
+      "id": "10290",
+      "code": "5893071",
       "name": "Villepinte Handball Club",
-      "city": "Villepinte",
+      "city": "Bondy",
       "department": "93"
     },
     {
