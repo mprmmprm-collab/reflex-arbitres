@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-20T01:17:07.137500+00:00",
+  "updatedAt": "2026-12-20T07:13:29.839427+00:00",
   "window": {
     "from": "2026-12-13",
     "to": "2027-01-19"
@@ -115,19 +115,6 @@
       "competition": "-11 F DIVISION 2",
       "competitionId": "202694",
       "city": "CLERMONT L HERAULT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2802120",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PRADES-LE-LEZ HANDBALL 2",
-      "away": "ATHLETIC CLUB LODEVOIS HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-11 M DIVISION 4",
-      "competitionId": "202692",
-      "city": "PRADES LE LEZ",
       "sourceUrl": null
     },
     {
@@ -10151,6 +10138,19 @@
       "competition": "LOISIRS 72",
       "competitionId": "191465",
       "city": "LA FERTE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2702979",
+      "date": "2027-01-13T19:45:00.000Z",
+      "status": "a_jouer",
+      "home": "GATINE HANDBALL 1",
+      "away": "HANDBALL CHAMPDENIERS MAZIERES 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CALENDRIER LOISIR",
+      "competitionId": "194916",
+      "city": "SECONDIGNY",
       "sourceUrl": null
     },
     {
@@ -90907,17 +90907,17 @@
       "matchCount": 1
     },
     {
-      "id": "202692",
-      "name": "-11 M DIVISION 4",
-      "matchCount": 2
-    },
-    {
       "id": "202769",
       "name": "-11 M DIVISION 4",
       "matchCount": 2
     },
     {
       "id": "202691",
+      "name": "-11 M DIVISION 4",
+      "matchCount": 1
+    },
+    {
+      "id": "202692",
       "name": "-11 M DIVISION 4",
       "matchCount": 1
     },
@@ -93259,7 +93259,7 @@
     {
       "id": "194916",
       "name": "CALENDRIER LOISIR",
-      "matchCount": 1
+      "matchCount": 2
     },
     {
       "id": "196918",
