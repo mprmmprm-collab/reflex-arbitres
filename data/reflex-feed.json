@@ -2,121 +2,17 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-20T19:02:29.837713+00:00",
+  "updatedAt": "2026-12-21T01:46:38.953485+00:00",
   "window": {
-    "from": "2026-12-13",
-    "to": "2027-01-19"
+    "from": "2026-12-14",
+    "to": "2027-01-20"
   },
   "counts": {
     "matches": 5000,
     "clubs": 3608,
-    "competitions": 1496
+    "competitions": 1495
   },
   "matches": [
-    {
-      "id": "2802270",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MONTPELLIER HANDBALL CENTRE 1",
-      "away": "AGDE HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-13 M DIVISION 2",
-      "competitionId": "202698",
-      "city": "Montpellier",
-      "sourceUrl": null
-    },
-    {
-      "id": "2802239",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MONTPELLIER HANDBALL OUEST",
-      "away": "PRADES-LE-LEZ HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-13 M DIVISION 2",
-      "competitionId": "202697",
-      "city": "MONTPELLIER",
-      "sourceUrl": null
-    },
-    {
-      "id": "2765668",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CS VESULIEN HS",
-      "away": "DOUBS CENTRAL HB (A)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "M011 - U18M PROMOTION",
-      "competitionId": "199837",
-      "city": "VESOUL",
-      "sourceUrl": null
-    },
-    {
-      "id": "2754403",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "TORCY 2",
-      "away": "COULOMMIERS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
-      "competitionId": "199391",
-      "city": "TORCY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2661082",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "COULOMMIERS 2",
-      "away": "ENT. CESSON / LE MEE 1B",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "F+16 2EME DIVISION 77",
-      "competitionId": "190566",
-      "city": "COULOMMIERS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2632512",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ASPTT SAINT LO C",
-      "away": "AS QUERQUEVILLE HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 MASCULIN 1ERE DIVISION",
-      "competitionId": "190716",
-      "city": "ST LO",
-      "sourceUrl": null
-    },
-    {
-      "id": "2762970",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "A.S.A. VAUZELLES",
-      "away": "HB ST MARCEL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "M030 - U13M EXCELLENCE",
-      "competitionId": "199753",
-      "city": "VARENNES VAUZELLES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2801944",
-      "date": "2027-01-10T11:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC CLERMONT SALAGOU",
-      "away": "ASC BEZIERS HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-11 F DIVISION 2",
-      "competitionId": "202694",
-      "city": "CLERMONT L HERAULT",
-      "sourceUrl": null
-    },
     {
       "id": "2807114",
       "date": "2027-01-10T11:15:00.000Z",
@@ -65012,6 +64908,110 @@
       "competitionId": "190313",
       "city": "Chambray les Tours",
       "sourceUrl": null
+    },
+    {
+      "id": "2695269",
+      "date": "2027-01-19T19:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AJSC VOLGA PLAGE",
+      "away": "HBC PILOTIN",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT EXCELLENCE FEMININ",
+      "competitionId": "194449",
+      "city": "FORT DE FRANCE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695271",
+      "date": "2027-01-19T19:30:00.000Z",
+      "status": "a_jouer",
+      "home": "AS MORNE DES ESSES",
+      "away": "AIGLON DU LAMENTIN",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT EXCELLENCE FEMININ",
+      "competitionId": "194449",
+      "city": "STE MARIE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2724388",
+      "date": "2027-01-19T19:45:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC PONT DE BUIS",
+      "away": "L'HAND ABERIOU",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "LOISIRS BRETAGNE 2026-2027",
+      "competitionId": "196606",
+      "city": "PONT DE BUIS LES QUIMERCH",
+      "sourceUrl": null
+    },
+    {
+      "id": "2749627",
+      "date": "2027-01-19T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MEDOC HANDBALL",
+      "away": "US PAREMPUYRE HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "RENCONTRES LOISIR",
+      "competitionId": "199054",
+      "city": "LESPARRE MEDOC",
+      "sourceUrl": null
+    },
+    {
+      "id": "2713334",
+      "date": "2027-01-19T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "BALLON HANDBALL CLUB 2",
+      "away": "JCM HANDBALL 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "LOISIRS 72",
+      "competitionId": "191466",
+      "city": "BALLON",
+      "sourceUrl": null
+    },
+    {
+      "id": "2716269",
+      "date": "2027-01-19T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SOLINOIS HB",
+      "away": "SAINTES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "HAND PASSION",
+      "competitionId": "196021",
+      "city": "STE SOULLE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695137",
+      "date": "2027-01-19T20:30:00.000Z",
+      "status": "a_jouer",
+      "home": "AJSC VOLGA PLAGE",
+      "away": "HBC PILOTIN",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT EXCELLENCE MASCULIN",
+      "competitionId": "194450",
+      "city": "FORT DE FRANCE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2702988",
+      "date": "2027-01-19T20:30:00.000Z",
+      "status": "a_jouer",
+      "home": "HAND BALL MOTHAIS 2",
+      "away": "NIORT HB SOUCHEEN 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CALENDRIER LOISIR",
+      "competitionId": "194916",
+      "city": "LA MOTHE ST HERAY",
+      "sourceUrl": null
     }
   ],
   "clubs": [
@@ -90689,11 +90689,6 @@
       "matchCount": 1
     },
     {
-      "id": "190716",
-      "name": "+16 MASCULIN 1ERE DIVISION",
-      "matchCount": 1
-    },
-    {
       "id": "194709",
       "name": "+16 MASCULINS - CHAMPIONNAT 1ERE DIVISION",
       "matchCount": 2
@@ -90861,7 +90856,7 @@
     {
       "id": "202694",
       "name": "-11 F DIVISION 2",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "200341",
@@ -91216,12 +91211,12 @@
     {
       "id": "202698",
       "name": "-13 M DIVISION 2",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
       "id": "202697",
       "name": "-13 M DIVISION 2",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "202699",
@@ -93266,7 +93261,7 @@
     {
       "id": "194916",
       "name": "CALENDRIER LOISIR",
-      "matchCount": 2
+      "matchCount": 3
     },
     {
       "id": "196918",
@@ -93851,12 +93846,12 @@
     {
       "id": "194449",
       "name": "CHAMPIONNAT EXCELLENCE FEMININ",
-      "matchCount": 9
+      "matchCount": 11
     },
     {
       "id": "194450",
       "name": "CHAMPIONNAT EXCELLENCE MASCULIN",
-      "matchCount": 10
+      "matchCount": 11
     },
     {
       "id": "191454",
@@ -94821,7 +94816,7 @@
     {
       "id": "190566",
       "name": "F+16 2EME DIVISION 77",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "199409",
@@ -95101,7 +95096,7 @@
     {
       "id": "196021",
       "name": "HAND PASSION",
-      "matchCount": 6
+      "matchCount": 7
     },
     {
       "id": "195874",
@@ -95221,7 +95216,7 @@
     {
       "id": "191466",
       "name": "LOISIRS 72",
-      "matchCount": 3
+      "matchCount": 4
     },
     {
       "id": "191465",
@@ -95241,7 +95236,7 @@
     {
       "id": "196606",
       "name": "LOISIRS BRETAGNE 2026-2027",
-      "matchCount": 9
+      "matchCount": 10
     },
     {
       "id": "197976",
@@ -95339,11 +95334,6 @@
       "matchCount": 4
     },
     {
-      "id": "199391",
-      "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
-      "matchCount": 3
-    },
-    {
       "id": "199393",
       "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
       "matchCount": 4
@@ -95352,6 +95342,11 @@
       "id": "199392",
       "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
       "matchCount": 3
+    },
+    {
+      "id": "199391",
+      "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
+      "matchCount": 2
     },
     {
       "id": "199394",
@@ -95446,7 +95441,7 @@
     {
       "id": "199837",
       "name": "M011 - U18M PROMOTION",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "199843",
@@ -95514,12 +95509,12 @@
       "matchCount": 5
     },
     {
-      "id": "199753",
+      "id": "199751",
       "name": "M030 - U13M EXCELLENCE",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
-      "id": "199751",
+      "id": "199753",
       "name": "M030 - U13M EXCELLENCE",
       "matchCount": 4
     },
@@ -96016,7 +96011,7 @@
     {
       "id": "199054",
       "name": "RENCONTRES LOISIR",
-      "matchCount": 3
+      "matchCount": 4
     },
     {
       "id": "202487",
