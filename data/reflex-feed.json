@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-22T01:24:50.791180+00:00",
+  "updatedAt": "2026-12-22T07:28:57.323517+00:00",
   "window": {
     "from": "2026-12-15",
     "to": "2027-01-21"
@@ -37,97 +37,6 @@
       "competition": "F021 - U15F PROMOTION",
       "competitionId": "199797",
       "city": "CHAUSSIN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2790302",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ST SULPICE-BESSIERES-LAVAUR 2",
-      "away": "CASTANET RA HB 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-15 ANS F 3E DIVISION",
-      "competitionId": "201291",
-      "city": "LAVAUR",
-      "sourceUrl": null
-    },
-    {
-      "id": "2789964",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PAMIERS HBC 1",
-      "away": "RIVESALTES HBC 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-15 ANS F 2E DIVISION",
-      "competitionId": "201285",
-      "city": "Pamiers",
-      "sourceUrl": null
-    },
-    {
-      "id": "2789519",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LA SALVETAT HBC",
-      "away": "CASTELNAUDARY HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-15 ANS M 3E DIVISION",
-      "competitionId": "201269",
-      "city": "LA SALVETAT ST GILLES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2788425",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CASTANET RA HB",
-      "away": "ROC AVEYRON HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18 ANS F 1ERE DIVISION",
-      "competitionId": "201250",
-      "city": "CASTANET TOLOSAN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2636636",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "RIGNAC DV HB 1",
-      "away": "MARGUERITTES CS 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS M PRENATIONALE",
-      "competitionId": "190777",
-      "city": "ST CHRISTOPHE VALLON",
-      "sourceUrl": null
-    },
-    {
-      "id": "2633401",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "OHB STE GEMMES/LOIRE",
-      "away": "US LAVALLOISE HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HFPL ; HONNEUR FEMININE REGIONALE",
-      "competitionId": "190735",
-      "city": "STE GEMMES SUR",
-      "sourceUrl": null
-    },
-    {
-      "id": "2633160",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC NANTES",
-      "away": "HB CLISSON",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PNFPL; PRENATIONALE FEMININE REGIONALE",
-      "competitionId": "190503",
-      "city": "NANTES",
       "sourceUrl": null
     },
     {
@@ -8581,19 +8490,6 @@
       "sourceUrl": null
     },
     {
-      "id": "2739794",
-      "date": "2027-01-11T00:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MONTPON-MENESTEROL HANDBALL LOISIRS",
-      "away": "JEUNESSE SPORTIVE ASTERIENNE HANDBALL LOISIRS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "35 CHALLENGE LOISIRS 24",
-      "competitionId": "197905",
-      "city": "Montpon Menesterol",
-      "sourceUrl": null
-    },
-    {
       "id": "2739793",
       "date": "2027-01-11T00:00:00.000Z",
       "status": "a_jouer",
@@ -11633,6 +11529,97 @@
       "competition": "RENCONTRES LOISIR",
       "competitionId": "199057",
       "city": "CESTAS",
+      "sourceUrl": null
+    },
+    {
+      "id": "2785620",
+      "date": "2027-01-16T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASSOCIATION JEUNESSE SPORTIVE EDUCATIVE",
+      "away": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U15 MASCULIN",
+      "competitionId": "200888",
+      "city": "Cayenne",
+      "sourceUrl": null
+    },
+    {
+      "id": "2785619",
+      "date": "2027-01-16T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASC LE GELDAR DE KOUROU",
+      "away": "COSMA HAND",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U15 MASCULIN",
+      "competitionId": "200888",
+      "city": "Kourou",
+      "sourceUrl": null
+    },
+    {
+      "id": "2785618",
+      "date": "2027-01-16T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASC ARA DE MACOURIA",
+      "away": "ASSOCIATION REMIRE HAND BALL KING",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U15 MASCULIN",
+      "competitionId": "200888",
+      "city": "Macouria",
+      "sourceUrl": null
+    },
+    {
+      "id": "2785617",
+      "date": "2027-01-16T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASSOCIATION MONTABO ATHLETIC CLUB",
+      "away": "UNION SPORTIVE DE MATOURY",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U15 MASCULIN",
+      "competitionId": "200888",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2785564",
+      "date": "2027-01-16T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASSOCIATION JEUNESSE SPORTIVE EDUCATIVE",
+      "away": "UNION SPORTIVE ET LITTERAIRE DE MONTJOLY HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U15 FEMININS",
+      "competitionId": "200887",
+      "city": "Cayenne",
+      "sourceUrl": null
+    },
+    {
+      "id": "2785563",
+      "date": "2027-01-16T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASC LE GELDAR DE KOUROU",
+      "away": "COSMA HAND",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U15 FEMININS",
+      "competitionId": "200887",
+      "city": "Kourou",
+      "sourceUrl": null
+    },
+    {
+      "id": "2785562",
+      "date": "2027-01-16T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASC ARA DE MACOURIA",
+      "away": "ASSOCIATION REMIRE HAND BALL KING",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U15 FEMININS",
+      "competitionId": "200887",
+      "city": "Macouria",
       "sourceUrl": null
     },
     {
@@ -64676,6 +64663,19 @@
       "sourceUrl": null
     },
     {
+      "id": "2739794",
+      "date": "2027-01-19T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MONTPON-MENESTEROL HANDBALL LOISIRS",
+      "away": "JEUNESSE SPORTIVE ASTERIENNE HANDBALL LOISIRS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "35 CHALLENGE LOISIRS 24",
+      "competitionId": "197905",
+      "city": "MONTPON MENESTEROL",
+      "sourceUrl": null
+    },
+    {
       "id": "2713334",
       "date": "2027-01-19T20:00:00.000Z",
       "status": "a_jouer",
@@ -90549,14 +90549,14 @@
       "matchCount": 6
     },
     {
-      "id": "190777",
+      "id": "190776",
       "name": "+16 ANS M PRENATIONALE",
       "matchCount": 7
     },
     {
-      "id": "190776",
+      "id": "190777",
       "name": "+16 ANS M PRENATIONALE",
-      "matchCount": 7
+      "matchCount": 6
     },
     {
       "id": "190786",
@@ -91364,11 +91364,6 @@
       "matchCount": 4
     },
     {
-      "id": "201285",
-      "name": "-15 ANS F 2E DIVISION",
-      "matchCount": 5
-    },
-    {
       "id": "201283",
       "name": "-15 ANS F 2E DIVISION",
       "matchCount": 5
@@ -91384,8 +91379,8 @@
       "matchCount": 4
     },
     {
-      "id": "201291",
-      "name": "-15 ANS F 3E DIVISION",
+      "id": "201285",
+      "name": "-15 ANS F 2E DIVISION",
       "matchCount": 4
     },
     {
@@ -91415,6 +91410,11 @@
     },
     {
       "id": "201292",
+      "name": "-15 ANS F 3E DIVISION",
+      "matchCount": 3
+    },
+    {
+      "id": "201291",
       "name": "-15 ANS F 3E DIVISION",
       "matchCount": 3
     },
@@ -91464,11 +91464,6 @@
       "matchCount": 4
     },
     {
-      "id": "201269",
-      "name": "-15 ANS M 3E DIVISION",
-      "matchCount": 5
-    },
-    {
       "id": "201272",
       "name": "-15 ANS M 3E DIVISION",
       "matchCount": 4
@@ -91480,6 +91475,11 @@
     },
     {
       "id": "201270",
+      "name": "-15 ANS M 3E DIVISION",
+      "matchCount": 4
+    },
+    {
+      "id": "201269",
       "name": "-15 ANS M 3E DIVISION",
       "matchCount": 4
     },
@@ -91754,14 +91754,14 @@
       "matchCount": 4
     },
     {
-      "id": "201250",
+      "id": "201251",
       "name": "-18 ANS F 1ERE DIVISION",
       "matchCount": 5
     },
     {
-      "id": "201251",
+      "id": "201250",
       "name": "-18 ANS F 1ERE DIVISION",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "201255",
@@ -94244,6 +94244,16 @@
       "matchCount": 4
     },
     {
+      "id": "200887",
+      "name": "CHAMPIONNAT U15 FEMININS",
+      "matchCount": 3
+    },
+    {
+      "id": "200888",
+      "name": "CHAMPIONNAT U15 MASCULIN",
+      "matchCount": 4
+    },
+    {
       "id": "202162",
       "name": "CHAMPIONNAT U15F",
       "matchCount": 2
@@ -95099,11 +95109,6 @@
       "matchCount": 2
     },
     {
-      "id": "190735",
-      "name": "HFPL ; HONNEUR FEMININE REGIONALE",
-      "matchCount": 1
-    },
-    {
       "id": "190703",
       "name": "HMPL; HONNEUR MASCULINE REGIONALE",
       "matchCount": 3
@@ -95787,11 +95792,6 @@
       "id": "195597",
       "name": "PLUS DE 16 ANS GARCONS AISNE",
       "matchCount": 4
-    },
-    {
-      "id": "190503",
-      "name": "PNFPL; PRENATIONALE FEMININE REGIONALE",
-      "matchCount": 1
     },
     {
       "id": "190701",
