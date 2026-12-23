@@ -2,420 +2,17 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-22T19:11:52.081285+00:00",
+  "updatedAt": "2026-12-23T01:26:12.589148+00:00",
   "window": {
-    "from": "2026-12-15",
-    "to": "2027-01-21"
+    "from": "2026-12-16",
+    "to": "2027-01-22"
   },
   "counts": {
     "matches": 5000,
     "clubs": 3608,
-    "competitions": 1494
+    "competitions": 1477
   },
   "matches": [
-    {
-      "id": "2677454",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "U.S. CRAUROISE HANDBALL",
-      "away": "H.B.C.BRIGNOLAIS 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18 ANS MASCULINS",
-      "competitionId": "192788",
-      "city": "LA CRAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2763695",
-      "date": "2027-01-10T12:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CONV. DOLE/CHAUSSIN (A)",
-      "away": "PALENTE BESANCON HB (A)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "F021 - U15F PROMOTION",
-      "competitionId": "199797",
-      "city": "CHAUSSIN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2672974",
-      "date": "2027-01-10T12:15:00.000Z",
-      "status": "a_jouer",
-      "home": "A.S. GIBERVILLE HB 2",
-      "away": "MEZIDON VALLEE D'AUGE HANDBALL 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 2EME DIV MASCULINE",
-      "competitionId": "191126",
-      "city": "GIBERVILLE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2799198",
-      "date": "2027-01-10T12:15:00.000Z",
-      "status": "a_jouer",
-      "home": "MACON HB (1)",
-      "away": "HBC VAROIS-ARC (1)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U11 MASCULINS - HAND A 7 - S.2026-2027",
-      "competitionId": "202158",
-      "city": "MACON",
-      "sourceUrl": null
-    },
-    {
-      "id": "2786611",
-      "date": "2027-01-10T12:15:00.000Z",
-      "status": "a_jouer",
-      "home": "NORT AC HANDBALL",
-      "away": "LEGE HANDBALL CLUB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "COUPE U15F - 44",
-      "competitionId": "201017",
-      "city": "NORT SUR ERDRE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2800334",
-      "date": "2027-01-10T12:20:00.000Z",
-      "status": "a_jouer",
-      "home": "ST HILAIRE/ST JEAN",
-      "away": "HB SOLINOIS 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "RASSEMBLEMENT -11 ANS",
-      "competitionId": "202589",
-      "city": "ST JEAN D ANGELY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2806536",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "AS TRAINOU HANDBALL",
-      "away": "HAND BALL CLUB GIEN LOIRET 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD45 - U11M TERRITORIAL NIV 2 - 26/27",
-      "competitionId": "203085",
-      "city": "TRAINOU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2784512",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "LE CH DES ACHARDS",
-      "away": "HBC DOMPIERROIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U12M 85",
-      "competitionId": "200832",
-      "city": "LA CHAPELLE ACHARD",
-      "sourceUrl": null
-    },
-    {
-      "id": "2720072",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL CLUB ARLESIEN",
-      "away": "LANCON HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13 MASCULINS  DEPARTEMENTALE",
-      "competitionId": "196364",
-      "city": "ARLES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2800790",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "AS TRAINOU HANDBALL",
-      "away": "HAND BALL CLUB GIEN LOIRET 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD45 - U11M TERRITORIAL NIV 2 - 26/27",
-      "competitionId": "202642",
-      "city": "TRAINOU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2701495",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "HC DE M'TSAPERE",
-      "away": "DOUJANI HC",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNATS MOINS DE 14 ANS GARCONS 2026/2027",
-      "competitionId": "194817",
-      "city": "MTSAPERE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2788144",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "ALES CEVENNES HB",
-      "away": "BELLEGARDE HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18 ANS M 3E DIVISION",
-      "competitionId": "201245",
-      "city": "ALES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2787867",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "MONTARNAUD HBC",
-      "away": "PIGNAN FC HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18 ANS M 2E DIVISION",
-      "competitionId": "201240",
-      "city": "MONTARNAUD",
-      "sourceUrl": null
-    },
-    {
-      "id": "2632021",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "AAEEC PONTS DE CE",
-      "away": "AL CHATEAUBRIANT",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HMPL; HONNEUR MASCULINE REGIONALE",
-      "competitionId": "190703",
-      "city": "Les Ponts de Ce",
-      "sourceUrl": null
-    },
-    {
-      "id": "2621571",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "HB OCTEVILLE 2",
-      "away": "ROUEN HB 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16ANS FEMININE N3F",
-      "competitionId": "190047",
-      "city": "OCTEVILLE SUR MER",
-      "sourceUrl": null
-    },
-    {
-      "id": "2769284",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "CHB AUNEAU",
-      "away": "ENT BAZOCHES / TOURY",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD45 - CHAMPIONNAT U15M - 2026-2027",
-      "competitionId": "199739",
-      "city": "AUNEAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2777849",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "CHAMBRAY TOURAINE HANDBALL",
-      "away": "BLERE VAL DE CHER HANDBALL 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U11M TERRITORIAL NIVEAU 2",
-      "competitionId": "200135",
-      "city": "Chambray les Tours",
-      "sourceUrl": null
-    },
-    {
-      "id": "2724288",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "TARBES PYRENEES HANDBALL",
-      "away": "US RABASTENS DE BIGORRE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT DEPARTEMENTAL 65 -11G",
-      "competitionId": "196624",
-      "city": "TARBES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2716566",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "BVHC PEYROLLAIS",
-      "away": "HBC PLANAIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U17 FEMININE INTERDEP",
-      "competitionId": "196039",
-      "city": "PEYROLLES EN PROVENCE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2779911",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "AC ROMORANTIN / AS SALBRIS - U13 F - TN2",
-      "away": "UNION SPORTIVE VENDOMOISE HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13F TERRITORIAL NIVEAU 2",
-      "competitionId": "200402",
-      "city": "Romorantin Lanthenay",
-      "sourceUrl": null
-    },
-    {
-      "id": "2786550",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "HIRONDELLE ST YO HB",
-      "away": "RACC NANTES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "COUPE U19M - 44",
-      "competitionId": "200966",
-      "city": "St Julien de Concelles",
-      "sourceUrl": null
-    },
-    {
-      "id": "2761588",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "CHANTONNAY JAUDONNIERE VHB",
-      "away": "SL CHAVAGNES EN PAILLERS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13F 85",
-      "competitionId": "199581",
-      "city": "LA JAUDONNIERE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2746007",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL ORVAULT 1",
-      "away": "PHILBERT HANDBALL 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U12M-44",
-      "competitionId": "198601",
-      "city": "ORVAULT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2754942",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC LA THEROUANNE",
-      "away": "HANDBALL CLUB GUIGNES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "F-15 CHAMPIONNAT DEPARTEMENTAL 77",
-      "competitionId": "199397",
-      "city": "ST SOUPPLETS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2695488",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "ROSIERES ST-JULIEN HB 3",
-      "away": "ENT ROMILLY/NOGENT +16F",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "10-02 1ERE DIVISION TERRITORIALE FEMININE",
-      "competitionId": "194456",
-      "city": "ST JULIEN LES VILLAS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2635924",
-      "date": "2027-01-10T12:30:00.000Z",
-      "status": "a_jouer",
-      "home": "MERIGNAC GIRONDE HANDBALL",
-      "away": "GIRONDINS DE BORDEAUX BASTIDE HANDBALL CLUB 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "GIRONDE_+16 MASCULINS HONNEUR",
-      "competitionId": "190877",
-      "city": "MERIGNAC",
-      "sourceUrl": null
-    },
-    {
-      "id": "2779071",
-      "date": "2027-01-10T12:45:00.000Z",
-      "status": "a_jouer",
-      "home": "COLMAR CENTRE ALSACE",
-      "away": "SIERENTZ",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "68-35 CJDS U15F",
-      "competitionId": "191021",
-      "city": "COLMAR",
-      "sourceUrl": null
-    },
-    {
-      "id": "2649060",
-      "date": "2027-01-10T12:45:00.000Z",
-      "status": "a_jouer",
-      "home": "CLUB LAIQUE COLOMBELLES HANDBALL",
-      "away": "ST NAZAIRE HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "NATIONALE 2 FEMININE 2026-2027",
-      "competitionId": "191243",
-      "city": "COLOMBELLES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2769575",
-      "date": "2027-01-10T12:45:00.000Z",
-      "status": "a_jouer",
-      "home": "US LA FERTE HANDBALL",
-      "away": "AS TRAINOU HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD45 - CHAMPIONNAT U13M - 2026/2027",
-      "competitionId": "199999",
-      "city": "LA FERTE ST AUBIN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2786556",
-      "date": "2027-01-10T12:45:00.000Z",
-      "status": "a_jouer",
-      "home": "SAVENAY HB",
-      "away": "C - HBC SAUTRON * ES COUERON",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "COUPE U19M - 44",
-      "competitionId": "200968",
-      "city": "SAVENAY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2745951",
-      "date": "2027-01-10T12:45:00.000Z",
-      "status": "a_jouer",
-      "home": "UNION SPORTIVE GRANDE PRESQU'ILE HANDBALL 1",
-      "away": "HBC NANTES 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U12M-44",
-      "competitionId": "198600",
-      "city": "GUERANDE",
-      "sourceUrl": null
-    },
     {
       "id": "2807464",
       "date": "2027-01-10T13:00:00.000Z",
@@ -1285,1722 +882,6 @@
       "competition": "-18 ANS M 2E DIVISION",
       "competitionId": "201239",
       "city": "PINS JUSTARET",
-      "sourceUrl": null
-    },
-    {
-      "id": "2648114",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC CHATELLERAULT",
-      "away": "LOUDUN HB HAUT POITOU",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "EXCELLENCE REGIONALE FEMININE",
-      "competitionId": "190620",
-      "city": "CHATELLERAULT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2647326",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "VILLENAVE HBC 2",
-      "away": "US LALINDE HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HONNEUR REGIONALE MASCULINE",
-      "competitionId": "190769",
-      "city": "VILLENAVE D ORNON",
-      "sourceUrl": null
-    },
-    {
-      "id": "2647059",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CHATEAUNEUF HANDBALL",
-      "away": "ATHLETIC CLUB LA CIOTAT",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRE NATIONALE FEMININ",
-      "competitionId": "190945",
-      "city": "Chateauneuf les Martigues",
-      "sourceUrl": null
-    },
-    {
-      "id": "2643189",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "NARBONNE HB",
-      "away": "L'UNION AS HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-17 ANS M ELITE",
-      "competitionId": "190810",
-      "city": "NARBONNE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2643186",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "FENIX TOULOUSE HB",
-      "away": "TOURNEFEUILLE HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-17 ANS M ELITE",
-      "competitionId": "190810",
-      "city": "TOULOUSE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2634107",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HB ARBOIS POLIGNY (B)",
-      "away": "CS FONTAINE-LES-DIJON HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "F002 - PRENATIONALE FEMININE",
-      "competitionId": "190606",
-      "city": "POLIGNY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2633975",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LUXEUIL HB",
-      "away": "ASCAP PM HB (B)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "F002 - PRENATIONALE FEMININE",
-      "competitionId": "190605",
-      "city": "LUXEUIL LES BAINS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2630882",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CONV. BEEX VA/ BASEL (A)",
-      "away": "GBDH (B)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "M010 - U18M - EXCELLENCE",
-      "competitionId": "190581",
-      "city": "MONTBELIARD",
-      "sourceUrl": null
-    },
-    {
-      "id": "2781712",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC VATAN",
-      "away": "USM MONTARGIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "TERRITORIAL U15 FEMININ NIVEAU 1 26/27",
-      "competitionId": "200453",
-      "city": "VATAN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2781711",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "TU15F HB ACADEMIE ORLEANAISE 2",
-      "away": "TU15F TOURY/BAZOCHES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "TERRITORIAL U15 FEMININ NIVEAU 1 26/27",
-      "competitionId": "200453",
-      "city": "FLEURY LES AUBRAIS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2781543",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "TU15M ENTENTE DU CHER",
-      "away": "US ORLEANS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "TERRITORIAL U15 MASCULIN NIVEAU 1 26/27",
-      "competitionId": "200447",
-      "city": "BOURGES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2781486",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "US JOUE LES TOURS",
-      "away": "SARAN LOIRET",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "TERRITORIAL U15 MASCULIN NIVEAU 1 26/27",
-      "competitionId": "200438",
-      "city": "JOUE LES TOURS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2781240",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC TOURY",
-      "away": "TU18F BOURGES ENTENTE CHER 18",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "TERRITORIAL U18 FEMININ NIVEAU 1 26/27",
-      "competitionId": "200429",
-      "city": "TOURY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2780634",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "BLERE VAL DE CHER",
-      "away": "US JOUE LES TOURS 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "TERRITORIAL U18 MASCULIN NIVEAU 1 26/27",
-      "competitionId": "200414",
-      "city": "BLERE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2780580",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MAINVILLIERS-CHARTRES HB 2",
-      "away": "AST CHATEAUNEUF",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "TERRITORIAL U18 MASCULIN NIVEAU 1 26/27",
-      "competitionId": "200409",
-      "city": "MAINVILLIERS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2712130",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ST BERTHEVIN-LAVAL",
-      "away": "ES AUBANCE 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "D2FPL ; DIVISION 2 FEMININE TERRITORIALE",
-      "competitionId": "195727",
-      "city": "ST BERTHEVIN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2712129",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PAYS DE LOIRON",
-      "away": "OHB STE GEMMES/L",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "D2FPL ; DIVISION 2 FEMININE TERRITORIALE",
-      "competitionId": "195727",
-      "city": "PORT BRILLET",
-      "sourceUrl": null
-    },
-    {
-      "id": "2685479",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PERCHE SARTHE HB 3",
-      "away": "LE MANS JCM*ALLONNES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "D1FPL ; DIVISION 1 FEMININE TERRITORIALE",
-      "competitionId": "193570",
-      "city": "LA FERTE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2671023",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ERGUE QUIMPER HANDBALL 1",
-      "away": "HBC CAP SIZUN 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS 1ERE DIVISION TERRITORIALE FEMININE (P/8)",
-      "competitionId": "190468",
-      "city": "ERGUE GABERIC",
-      "sourceUrl": null
-    },
-    {
-      "id": "2647855",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "SARLAT HANDBALL PERIGORD NOIR",
-      "away": "AL AGEN HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "EXCELLENCE REGIONALE FEMININE",
-      "competitionId": "190618",
-      "city": "SARLAT LA CANEDA",
-      "sourceUrl": null
-    },
-    {
-      "id": "2647854",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ES BLANQUEFORTAISE HBC 2",
-      "away": "MEDOC HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "EXCELLENCE REGIONALE FEMININE",
-      "competitionId": "190618",
-      "city": "BLANQUEFORT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2645280",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MONCOUTANT SAM 2",
-      "away": "PERIGUEUX HANDBALL 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRENATIONALE FEMININE",
-      "competitionId": "190579",
-      "city": "MONCOUTANT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2632370",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PERCHE SARTHE HB",
-      "away": "ANGERS HBC",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U15MPL ; U15 MASCULINE REGIONALE",
-      "competitionId": "190709",
-      "city": "Connerre",
-      "sourceUrl": null
-    },
-    {
-      "id": "2632369",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LE MANS SH72*...",
-      "away": "ES BONCHAMP",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U15MPL ; U15 MASCULINE REGIONALE",
-      "competitionId": "190709",
-      "city": "LE MANS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2632019",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HB STE LUCE SUR LOIRE",
-      "away": "ES AUBANCE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HMPL; HONNEUR MASCULINE REGIONALE",
-      "competitionId": "190703",
-      "city": "STE LUCE SUR LOIRE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2624515",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "AZAY VERETZ",
-      "away": "SAINT AVERTIN S",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRENATIONALE FEMININE 26/27",
-      "competitionId": "190404",
-      "city": "VERETZ",
-      "sourceUrl": null
-    },
-    {
-      "id": "2624513",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HC BLAISOIS",
-      "away": "ESCALE ORLEANS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRENATIONALE FEMININE 26/27",
-      "competitionId": "190404",
-      "city": "BLOIS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2624381",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LA RICHE HB",
-      "away": "USAD",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HONNEUR REGIONAL MASCULIN 26/27",
-      "competitionId": "190398",
-      "city": "LA RICHE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2623494",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ATLANTIQUE REZE HB 1",
-      "away": "SAUMUR DOUE 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "N3F CENTRE-PAYS DE LA LOIRE 26/27",
-      "competitionId": "190312",
-      "city": "REZE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2622841",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC ROUMOIS 2",
-      "away": "STADE VALERIQUAIS HB 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16ANS MASCULIN HONNEUR",
-      "competitionId": "190297",
-      "city": "Bourgtheroulde Infreville",
-      "sourceUrl": null
-    },
-    {
-      "id": "2622202",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC EU 2",
-      "away": "HBC YVETOTAIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16ANS MASCULIN EXCELLENCE",
-      "competitionId": "190290",
-      "city": "EU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2622071",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PL GRANVILLE HB",
-      "away": "JS CHERBOURGEOISE  HB 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16ANS MASCULIN EXCELLENCE",
-      "competitionId": "190289",
-      "city": "GRANVILLE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2793697",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "VAL D'YERRES HB",
-      "away": "STE GENEVIEVE SPORTS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18M COUPE ET CHALLENGE ESSONNE",
-      "competitionId": "200226",
-      "city": "BOUSSY ST ANTOINE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2777409",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LEHON DINAN'COM HB 2",
-      "away": "L'HANDBALLE CLUB 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U15 MASCULIN TERRITORIALE",
-      "competitionId": "199949",
-      "city": "LEHON",
-      "sourceUrl": null
-    },
-    {
-      "id": "2776993",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ELORN HB 3",
-      "away": "LOCMARIA HB 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U15 MASCULIN TERRITORIALE",
-      "competitionId": "199658",
-      "city": "LANDERNEAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2775217",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HB JANZÉ",
-      "away": "CADETS DE BRETAGNE 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13 MASCULIN TERRITORIALE",
-      "competitionId": "200079",
-      "city": "JANZE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2695566",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "STAV-JSB (U15)",
-      "away": "HBCB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT U15 ANS MASCULINS",
-      "competitionId": "194457",
-      "city": "SARTENE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2623989",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "H.B.C.BRIGNOLAIS",
-      "away": "HANDBALL DES COLLINES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HONNEUR TERRITORIAL MASCULIN",
-      "competitionId": "190056",
-      "city": "BRIGNOLES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2623727",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LA SEYNE VAR HANDBALL",
-      "away": "VENCE HB SPORT",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "EXCELLENCE TERRITORIAL MASCULIN",
-      "competitionId": "190054",
-      "city": "LA SEYNE SUR",
-      "sourceUrl": null
-    },
-    {
-      "id": "2621941",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ASPTT SAINT LO HB",
-      "away": "LA BUTTE HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16ANS MASCULIN PRENATIONALE",
-      "competitionId": "190288",
-      "city": "ST LO",
-      "sourceUrl": null
-    },
-    {
-      "id": "2621749",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "E DE LA BAIE (PL AVRANCHES) >16F",
-      "away": "CL TOURLAVILLE 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16ANS FEMININE EXCELLENCE",
-      "competitionId": "190258",
-      "city": "ST MARTIN DES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2620257",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "VITROLLES HANDBALL",
-      "away": "PROVENCE AIX UNIVERSITE CLUB HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRE NATIONALE MASCULIN",
-      "competitionId": "190040",
-      "city": "VITROLLES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2620125",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CAVIGAL NICE SPORTS HANDBALL",
-      "away": "E.S.CROS DE CAGNES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRE NATIONALE MASCULIN",
-      "competitionId": "190035",
-      "city": "Nice",
-      "sourceUrl": null
-    },
-    {
-      "id": "2793312",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "A.S.L.CHEMIN VERT 4",
-      "away": "AJS OUISTREHAM HANDBALL 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 3EME DIV MASCULINE",
-      "competitionId": "201370",
-      "city": "CAEN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2794293",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CSIT GENLIS",
-      "away": "HB SAINT MARCEL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U11 FEMININES  - HAND A 7 -  S.2026-2027",
-      "competitionId": "202204",
-      "city": "GENLIS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2796097",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "US ALFORTVILLE HB",
-      "away": "ENTENTE ST MAUR / JOINVILLE -13F 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT -13 ANS FEMININS",
-      "competitionId": "202347",
-      "city": "ALFORTVILLE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2793423",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HB CAEN VENOIX 3",
-      "away": "E. COTE DE NACRE HB (DOUVRES)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 2EME DIV FEMININE",
-      "competitionId": "201339",
-      "city": "CAEN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2795790",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CSA KREMLIN-BICETRE",
-      "away": "CA L'HAY-LES-ROSES HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT -18 ANS FEMININS",
-      "competitionId": "202330",
-      "city": "LE KREMLIN BICETRE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2795789",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ENT. SUCY / BONNEUIL U18F",
-      "away": "ENT. SUD 94 U18F",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT -18 ANS FEMININS",
-      "competitionId": "202330",
-      "city": "SUCY EN BRIE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2795045",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MAROLLES HB",
-      "away": "STELLA SAINT-MAUR HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT -15 ANS MASCULINS",
-      "competitionId": "202208",
-      "city": "MAROLLES EN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2794955",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "JOINVILLE HB AS",
-      "away": "MAROLLES HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT -18 ANS MASCULINS",
-      "competitionId": "202189",
-      "city": "JOINVILLE LE PONT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2794800",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "E.S. FALAISIENNE HB",
-      "away": "STADE SOTTEVILLAIS CC",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18ANS MASCULIN COUPE DE FRANCE",
-      "competitionId": "202325",
-      "city": "FALAISE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2793696",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "SAVIGNY HB 91",
-      "away": "AS MARCOUSSIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18M COUPE ET CHALLENGE ESSONNE",
-      "competitionId": "200226",
-      "city": "SAVIGNY SUR",
-      "sourceUrl": null
-    },
-    {
-      "id": "2771140",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "AGL FOUGERES 1",
-      "away": "CHATEAUGIRON COMMUNAUTE HANDBALL CLUB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18 FEMININE TERRITORIALE",
-      "competitionId": "199802",
-      "city": "FOUGERES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2771679",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CO PACE 2",
-      "away": "U18M REG ENTENTE BREAL BRUZ GUICHEN MORDELLES HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18 MASCULIN TERRITORIALE",
-      "competitionId": "199773",
-      "city": "PACE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2771567",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "COTE DES LEGENDES HB 2",
-      "away": "PL CB BREST",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18 MASCULIN TERRITORIALE",
-      "competitionId": "199770",
-      "city": "KERLOUAN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2771366",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "BREST BRETAGNE HB 1",
-      "away": "ENTENTE DES ABERS 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18M EXCELLENCE REGIONALE",
-      "competitionId": "198798",
-      "city": "BREST",
-      "sourceUrl": null
-    },
-    {
-      "id": "2770955",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ES PLESCOP 2",
-      "away": "HBC NOYAL-MUZILLAC",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18 FEMININE TERRITORIALE",
-      "competitionId": "199795",
-      "city": "PLESCOP",
-      "sourceUrl": null
-    },
-    {
-      "id": "2680693",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CMG SUR ILLE 02",
-      "away": "+16F TER EMERAUDE 2 DOL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS 2EME DIVISION TERRITORIALE FEMININE (P/12)",
-      "competitionId": "192946",
-      "city": "MONTGERMONT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2627722",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HENNEBONT-LOCHRIST HB 1",
-      "away": "U18M REG PIRATES DE GVA 1 (PNT)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18M PRENATIONALE",
-      "competitionId": "190213",
-      "city": "HENNEBONT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2627454",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "Pays de pontivy handball 2",
-      "away": "+16M TER ENTENTE LOUDEAC LA MOTTE (D1)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
-      "competitionId": "190427",
-      "city": "PONTIVY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2627319",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "USLIFFRE 2",
-      "away": "AS CHANTEPIE 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
-      "competitionId": "190426",
-      "city": "LIFFRE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2627056",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "SAINT-RENAN GUILERS HB 4",
-      "away": "PLOUVORN HB 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
-      "competitionId": "190423",
-      "city": "ST RENAN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2626185",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ENTENTE BRO LEON 1",
-      "away": "BREST BRETAGNE HB 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18F PRENATIONALE",
-      "competitionId": "190211",
-      "city": "LANDIVISIAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2626182",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "U18F REG QUEVEN GUIDEL PLOEMEUR 1 (PNT)",
-      "away": "GOUESNOU HB 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18F PRENATIONALE",
-      "competitionId": "190211",
-      "city": "QUEVEN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2770228",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "US PALAISEAU 1C",
-      "away": "MORSANG-FLEURY HB  2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-11MIXTE ESSONNE",
-      "competitionId": "199330",
-      "city": "PALAISEAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2793708",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC LISSES",
-      "away": "HBC LIMOURS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18M COUPE ET CHALLENGE ESSONNE",
-      "competitionId": "200228",
-      "city": "LISSES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2793663",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ES MONTGERON U18M COUPE",
-      "away": "GIF HBC",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "-18M COUPE ET CHALLENGE ESSONNE",
-      "competitionId": "200219",
-      "city": "MONTGERON",
-      "sourceUrl": null
-    },
-    {
-      "id": "2793368",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL CORMELLES LE ROYAL",
-      "away": "AVANT GARDE DEAUVILLAISE 3",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 3EME DIV MASCULINE",
-      "competitionId": "201525",
-      "city": "CORMELLES LE ROYAL",
-      "sourceUrl": null
-    },
-    {
-      "id": "2728448",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MONTELIMAR CLUB HANDBALL 2",
-      "away": "P16F DIV - BOURG-SAINT-MARCEL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "1ERE DIVISION FEMININE P16 AURA",
-      "competitionId": "196367",
-      "city": "MONTELIMAR",
-      "sourceUrl": null
-    },
-    {
-      "id": "2728389",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LIVRON HANDBALL 2",
-      "away": "LE POUZIN HB 07",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "1ERE DIVISION FEMININE P16 AURA",
-      "competitionId": "196365",
-      "city": "LIVRON SUR DROME",
-      "sourceUrl": null
-    },
-    {
-      "id": "2727777",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL VEYRE MONTON",
-      "away": "P16F DIV - ENTENTE LIMAGNE ET VOLCANS HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "1ERE DIVISION FEMININE P16 AURA",
-      "competitionId": "196340",
-      "city": "VEYRE MONTON",
-      "sourceUrl": null
-    },
-    {
-      "id": "2727546",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HB PAYS ROCHOIS",
-      "away": "ANNEMASSE HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "2EME DIVISION MASCULINE P16 AURA",
-      "competitionId": "196329",
-      "city": "ST PIERRE EN FAUCIGNY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2727350",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CSL TARARE HANDBALL",
-      "away": "HBC ST LAURENT DE CHAMOUSSET B",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "2EME DIVISION MASCULINE P16 AURA",
-      "competitionId": "196320",
-      "city": "TARARE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2677068",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "USAM NIMES GARD",
-      "away": "ST CHAMOND HANDBALL PAYS DU GIER",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "NATIONALE 2 FEMININE 2026-2027",
-      "competitionId": "192778",
-      "city": "NIMES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2655507",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MIONS HANDBALL",
-      "away": "HANDBALL GLEIZE SAINT JULIEN DENICE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "1ERE DIVISION MASCULINE P16 AURA",
-      "competitionId": "190234",
-      "city": "MIONS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2655240",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL CLUB COURNON D'AUVERGNE",
-      "away": "HAND BALL YZEURE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "1ERE DIVISION MASCULINE P16 AURA",
-      "competitionId": "190197",
-      "city": "COURNON D AU-",
-      "sourceUrl": null
-    },
-    {
-      "id": "2654715",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "SAINT-FLOUR HANDBALL",
-      "away": "ST LAURENT DE CHAMOUSSET HBC",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HONNEUR MASCULIN AURA",
-      "competitionId": "190162",
-      "city": "ST FLOUR",
-      "sourceUrl": null
-    },
-    {
-      "id": "2652037",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "BEAUJOLAIS VAL DE SAONE HANDBALL",
-      "away": "UODL HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "EXCELLENCE MASCULIN AURA",
-      "competitionId": "190161",
-      "city": "BELLEVILLE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2651434",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "TILLEUL HANDBALL CLUB",
-      "away": "P16F PNF - ALPINES GRENOBLE METROPOLE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRENATIONALE FEMININE AURA",
-      "competitionId": "190157",
-      "city": "Le Teil",
-      "sourceUrl": null
-    },
-    {
-      "id": "2651154",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "STADE CLERMONTOIS HANDBALL",
-      "away": "HB CHAMALIERES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRENATIONALE FEMININE AURA",
-      "competitionId": "190152",
-      "city": "CLERMONT FERRAND",
-      "sourceUrl": null
-    },
-    {
-      "id": "2651040",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MONTMELI'HAND",
-      "away": "US ST-EGREVE HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "NATIONALE 3 FEMININE AURA",
-      "competitionId": "190150",
-      "city": "MONTMELIAN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2626525",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CADETS DE BRETAGNE 1",
-      "away": "HBC ARLEQUIN ST AUBIN 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS EXCELLENCE MASCULINE BRETAGNE",
-      "competitionId": "190084",
-      "city": "RENNES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2625865",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "+16F REG PAYS DE CHATEAULIN HB 2 (EXC)",
-      "away": "+16F REG ENTENTE COTE DE GRANIT ROSE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS EXCELLENCE FEMININE BRETAGNE",
-      "competitionId": "190094",
-      "city": "CHATEAULIN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2625471",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "Taule carantec handball 1",
-      "away": "CSAL PAIMPOL HB1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS NATIONALE 3 FEMININE BRETAGNE",
-      "competitionId": "190090",
-      "city": "MORLAIX",
-      "sourceUrl": null
-    },
-    {
-      "id": "2770528",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "AVENIR CLUB ISSOLDUNOIS HANDBALL",
-      "away": "EGLANTINE VIERZON-MEHUN",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD36 - CHAMPIONNAT U15M - 2026/2027",
-      "competitionId": "200165",
-      "city": "ISSOUDUN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2769952",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "J3 AMILLY HANDBALL",
-      "away": "SMOC ST JEAN DE BRAYE HANDBALL 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD45 - CHAMPIONNAT U11M - 2026/2027",
-      "competitionId": "200123",
-      "city": "AMILLY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2769226",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "JARGEAU SPORT HANDBALL",
-      "away": "TU15M - NLHB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD45 - CHAMPIONNAT U15M - 2026-2027",
-      "competitionId": "199730",
-      "city": "JARGEAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2768564",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "US ARGENTON HANDBALL",
-      "away": "ISSOUDUN",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CD36 - CHAMPIONNAT U15F - 2026/2027",
-      "competitionId": "199939",
-      "city": "ARGENTON SUR CREUSE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2753541",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL CLUB CARCASSONNAIS",
-      "away": "PERPIGNAN ROUSSILLON HANDBALL 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT 13M BIDEP",
-      "competitionId": "199377",
-      "city": "CARCASSONNE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2745676",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "RAMBERVILLERS SPORTS ET LOISIRS RAMBUVETAIS 2 U13M",
-      "away": "ENT CONTREX/ NEUFCHATEAU U13M",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "88-04 CHPT U13M INTERDEP",
-      "competitionId": "198593",
-      "city": "RAMBERVILLERS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2738576",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "POINTE HAGUE HB",
-      "away": "PL OCTEVILLE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16M 2EME DIVISION NORD ET CENTRE",
-      "competitionId": "197762",
-      "city": "BEAUMONT HAGUE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2782255",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ATHEE/BLERE",
-      "away": "AZAY VERETZ – SAINT AVERTIN HANDBALL - U11F - TN2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U11F TERRITORIAL NIVEAU 2",
-      "competitionId": "200363",
-      "city": "ATHEE SUR CHER",
-      "sourceUrl": null
-    },
-    {
-      "id": "2777908",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL SAINTE MAURE 2",
-      "away": "UNION SPORTIVE ELECTRIQUE AVOINE BEAUMONT",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U11M TERRITORIAL NIVEAU 2",
-      "competitionId": "200140",
-      "city": "STE MAURE DE TOURAINE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2759340",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HB COUZEIX / CT-2",
-      "away": "E. BARBAR'ISLE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 M",
-      "competitionId": "199607",
-      "city": "COUZEIX",
-      "sourceUrl": null
-    },
-    {
-      "id": "2737149",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC MONTECHOIS",
-      "away": "HANDBALL BASSE VALLEE DU LOT",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13 FEMININ",
-      "competitionId": "197554",
-      "city": "MONTECH",
-      "sourceUrl": null
-    },
-    {
-      "id": "2715631",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PONS-GEMOZAC 3",
-      "away": "MONTGUYON",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "EDM",
-      "competitionId": "196003",
-      "city": "GEMOZAC",
-      "sourceUrl": null
-    },
-    {
-      "id": "2784169",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "UNION SPORTIVE DREUX VERNOUILLET HANDBALL 1",
-      "away": "HANDBALL CLUB VALLEE D'AVRE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U11M TERRITORIAL NIVEAU 2",
-      "competitionId": "200824",
-      "city": "VERNOUILLET",
-      "sourceUrl": null
-    },
-    {
-      "id": "2779878",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CAMBRONNE SPORTING CLUB HANDBALL",
-      "away": "CLUB SPORTIF MUNICIPAL MESNILOIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U11 FEMININ",
-      "competitionId": "200380",
-      "city": "CAMBRONNE LES RIBECOURT",
-      "sourceUrl": null
-    },
-    {
-      "id": "2778271",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "SAINT AVERTIN SPORTS",
-      "away": "LANGEAIS CINQ MARS HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18M TERRITORIAL NIVEAU 2",
-      "competitionId": "199704",
-      "city": "ST AVERTIN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2777999",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ATHEE – SAINT MARTIN",
-      "away": "SAINT AVERTIN SPORTS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13M TERRITORIAL NIVEAU 2",
-      "competitionId": "199725",
-      "city": "ST MARTIN LE BEAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2753094",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "VILLENEUVE LOUBET HANDBALL 2",
-      "away": "HANDBALL LA COLLE ST PAUL 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT U11 ANS MASCULIN",
-      "competitionId": "199296",
-      "city": "Villeneuve Loubet",
-      "sourceUrl": null
-    },
-    {
-      "id": "2741583",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "BEAUCOUZE HB 2",
-      "away": "HBC DURTAL 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "D3 MASC 49",
-      "competitionId": "198043",
-      "city": "BEAUCOUZE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2741443",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ENTENTE PANTIN/NOISY-LE-SEC",
-      "away": "HANDBALL CLUB ROMAINVILLOIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18F",
-      "competitionId": "197136",
-      "city": "ROMAINVILLE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2714258",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CARROS H.B.C.",
-      "away": "O. ANTIBES JUAN LES PINS HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT U17 ANS FEMININE",
-      "competitionId": "195883",
-      "city": "Carros",
-      "sourceUrl": null
-    },
-    {
-      "id": "2705667",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "OGC NICE COTE D'AZUR HANDBALL 2",
-      "away": "HB MOUGINS MOUANS-SARTOUX",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "1ERE DIVISION TERRITORIALE FEMININE",
-      "competitionId": "195093",
-      "city": "Nice",
-      "sourceUrl": null
-    },
-    {
-      "id": "2695696",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "SAINTE MAXIME HANDBALL CLUB DU GOLFE",
-      "away": "LE MUY SPORT HANDBALL",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U17 ANS FEMININES",
-      "competitionId": "194460",
-      "city": "STE MAXIME",
-      "sourceUrl": null
-    },
-    {
-      "id": "2695695",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ENTENTE CUERS PIERREFEU HANDBALL",
-      "away": "CONV COUDON LA CRAU (U17 F SECTEUR 83)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U17 ANS FEMININES",
-      "competitionId": "194460",
-      "city": "CUERS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2786581",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LAETITIA NANTES HB",
-      "away": "RACC NANTES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "COUPE U16M - 44",
-      "competitionId": "200977",
-      "city": "NANTES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2784101",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "US  DEUIL-ENGHIEN-MONTMORENCY",
-      "away": "SAINT-DENIS HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "COUPE LIGUE MASCULINE",
-      "competitionId": "200822",
-      "city": "DEUIL LA BARRE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2784077",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "AULNAY HB 1B",
-      "away": "CERGY HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "COUPE LIGUE FEMININE",
-      "competitionId": "200819",
-      "city": "AULNAY SOUS BOIS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2777689",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "AGGLOMERATION DU BEAUVAISIS  (F13)",
-      "away": "HBC CREPY EN VALOIS",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13 FEMININE",
-      "competitionId": "200293",
-      "city": "ALLONNE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2754580",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CS QUINCY-VOISINS",
-      "away": "ENTENTE VILLEPARISIS/COURTRY",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
-      "competitionId": "199393",
-      "city": "QUINCY VOISINS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2709727",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "US WITTENHEIM/ENSISHEIM 4 (+2)",
-      "away": "ENTENTE MULHOUSE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "68-31 CCM SENIOR F",
-      "competitionId": "189191",
-      "city": "WITTENHEIM",
-      "sourceUrl": null
-    },
-    {
-      "id": "2703155",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "LA GRANDE PAROISSE 3",
-      "away": "SENART 4",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "M+16 4EME DIVISION 77",
-      "competitionId": "194943",
-      "city": "LA GRANDE PAROISSE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2678791",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "PAYS DU CLERMONTOIS HANDBALL 3",
-      "away": "HANDBALL CLUB DE MAIGNELAY MONTIGNY",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "HONNEUR MASCULIN DEPARTEMENTALE",
-      "competitionId": "193086",
-      "city": "BREUIL LE SEC",
-      "sourceUrl": null
-    },
-    {
-      "id": "2676139",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL MOTHAIS 4",
-      "away": "COURLAY2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "EXCELLENCE MASCULINE",
-      "competitionId": "192676",
-      "city": "LA MOTHE ST HERAY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2676004",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HANDBALL MOTHAIS 2",
-      "away": "HANDBALL SUD DEUX-SÈVRES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "PRE-REGION MASCULINE",
-      "competitionId": "192670",
-      "city": "LA MOTHE ST HERAY",
-      "sourceUrl": null
-    },
-    {
-      "id": "2650298",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ELANCOURT-MAUREPAS HB",
-      "away": "AS POISSY HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
-      "competitionId": "191190",
-      "city": "MAUREPAS",
-      "sourceUrl": null
-    },
-    {
-      "id": "2636057",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CLUB ATHLETIQUE BEGLAIS 4",
-      "away": "CANEJAN HBC 1",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "GIRONDE_+16 FEMININES PRE-REGIONALE",
-      "competitionId": "190878",
-      "city": "BEGLES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2636055",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CARBON BLANC HB 2",
-      "away": "HBC BELIN-BELIET",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "GIRONDE_+16 FEMININES PRE-REGIONALE",
-      "competitionId": "190878",
-      "city": "CARBON BLANC",
-      "sourceUrl": null
-    },
-    {
-      "id": "2738801",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MARINES HB 1",
-      "away": "EAUBONNE HB 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "CHAMPIONNAT U13M",
-      "competitionId": "197785",
-      "city": "MARINES",
-      "sourceUrl": null
-    },
-    {
-      "id": "2762010",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "TRIEL CHANTELOUP VERNOUILLET VERNEUIL HB (2)",
-      "away": "CLOC ACHERES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U13 FEMININS",
-      "competitionId": "199689",
-      "city": "VERNEUIL SUR SEINE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2754940",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "ENT. JEUNESSE HB MONTEREAU / CANNES-ECLUSE F-15 2",
-      "away": "ASM JOUARRE",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "F-15 CHAMPIONNAT DEPARTEMENTAL 77",
-      "competitionId": "199397",
-      "city": "MONTEREAU FAULT YONNE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2673145",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "SUISSE NORMANDE HANDBALL CLUB 2",
-      "away": "LA BUTTE HANDBALL 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 1ERE DIV FEMININE",
-      "competitionId": "191155",
-      "city": "ST SYLVAIN",
-      "sourceUrl": null
-    },
-    {
-      "id": "2672971",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "AMICALE HAND BALL DE VERSON 2",
-      "away": "AVANT GARDE DEAUVILLAISE 2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 2EME DIV MASCULINE",
-      "competitionId": "191126",
-      "city": "VERSON",
-      "sourceUrl": null
-    },
-    {
-      "id": "2660364",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "INGWILLER BOUXWILLER SF2",
-      "away": "VAL DE MODER SF2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "67-13 2E DIVISION TERRITORIALE FEMININES",
-      "competitionId": "191198",
-      "city": "INGWILLER",
-      "sourceUrl": null
-    },
-    {
-      "id": "2659866",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "RHINAU SM2",
-      "away": "LINGOLSHEIM SM5",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "67-04 4E DIVISION TERRITORIALE MASCULINS",
-      "competitionId": "191195",
-      "city": "RHINAU",
-      "sourceUrl": null
-    },
-    {
-      "id": "2659069",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HBC RHENAN SM2",
-      "away": "HOCHFELDEN DETTWILLER SM2",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "67-02 2E DIVISION TERRITORIALE MASCULINS",
-      "competitionId": "191123",
-      "city": "HERRLISHEIM",
-      "sourceUrl": null
-    },
-    {
-      "id": "2644329",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "COM BAGNEUX",
-      "away": "PARIS SC 1C",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "+16 ANS FEMININES - DIVISION 1 TERRITORIALE 92-75",
-      "competitionId": "191104",
-      "city": "BAGNEUX",
-      "sourceUrl": null
-    },
-    {
-      "id": "2677455",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "HB GARDEEN",
-      "away": "TOULON HANDBALL MASCULIN",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "U18 ANS MASCULINS",
-      "competitionId": "192788",
-      "city": "LA GARDE",
-      "sourceUrl": null
-    },
-    {
-      "id": "2711130",
-      "date": "2027-01-10T13:00:00.000Z",
-      "status": "a_jouer",
-      "home": "MASEVAUX",
-      "away": "ALTKIRCH (FG)",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "68-06 U17 EDM",
-      "competitionId": "195580",
-      "city": "MASEVAUX",
       "sourceUrl": null
     },
     {
@@ -65012,6 +62893,2125 @@
       "competitionId": "194916",
       "city": "CHAMPDENIERS ST DENIS",
       "sourceUrl": null
+    },
+    {
+      "id": "2780159",
+      "date": "2027-01-21T18:15:00.000Z",
+      "status": "a_jouer",
+      "home": "GIF HBC",
+      "away": "AL BRETIGNY 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "-13F COUPE ET CHALLENGE ESSONNE",
+      "competitionId": "200238",
+      "city": "GIF SUR YVETTE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2673440",
+      "date": "2027-01-21T18:30:00.000Z",
+      "status": "a_jouer",
+      "home": "ASC LE GELDAR DE KOUROU",
+      "away": "ASC ARA DE MACOURIA",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT PRENATIONALE FEMININ",
+      "competitionId": "190472",
+      "city": "KOUROU",
+      "sourceUrl": null
+    },
+    {
+      "id": "2706419",
+      "date": "2027-01-21T19:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MONTBRON",
+      "away": "MANSLE HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "HAND LOISIRS",
+      "competitionId": "195178",
+      "city": "MONTBRON",
+      "sourceUrl": null
+    },
+    {
+      "id": "2724521",
+      "date": "2027-01-21T19:30:00.000Z",
+      "status": "a_jouer",
+      "home": "PLOUDIRY/SIZUN HANDBALL",
+      "away": "HERMINE KERNIC HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "LOISIRS BRETAGNE 2026-2027",
+      "competitionId": "196633",
+      "city": "PLOUDIRY",
+      "sourceUrl": null
+    },
+    {
+      "id": "2724518",
+      "date": "2027-01-21T19:30:00.000Z",
+      "status": "a_jouer",
+      "home": "COTE DES LEGENDES HB",
+      "away": "PAYS DE LESNEVEN HB 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "LOISIRS BRETAGNE 2026-2027",
+      "competitionId": "196633",
+      "city": "PLOUNEOUR TREZ",
+      "sourceUrl": null
+    },
+    {
+      "id": "2724517",
+      "date": "2027-01-21T19:30:00.000Z",
+      "status": "a_jouer",
+      "home": "GARS DU REUN HANDBALL/GUIPAVAS 1",
+      "away": "TAULE CARANTEC HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "LOISIRS BRETAGNE 2026-2027",
+      "competitionId": "196633",
+      "city": "GUIPAVAS",
+      "sourceUrl": null
+    },
+    {
+      "id": "2713330",
+      "date": "2027-01-21T19:30:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC LOUE 1",
+      "away": "JCM HANDBALL 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "LOISIRS 72",
+      "competitionId": "191466",
+      "city": "LOUE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2670619",
+      "date": "2027-01-21T19:45:00.000Z",
+      "status": "a_jouer",
+      "home": "ASPTT BAR LE DUC HANDBALL",
+      "away": "SAINT DIZIER HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-03 CHALLENGE LOISIR",
+      "competitionId": "192160",
+      "city": "BAR LE DUC",
+      "sourceUrl": null
+    },
+    {
+      "id": "2670511",
+      "date": "2027-01-21T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASSOCIATION MONTABO ATHLETIC CLUB",
+      "away": "ASSOCIATION JEUNESSE SPORTIVE EDUCATIVE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT PRENATIONALE MASCULIN",
+      "competitionId": "191451",
+      "city": "CAYENNE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2670510",
+      "date": "2027-01-21T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASC LE GELDAR DE KOUROU",
+      "away": "ASC ARA DE MACOURIA",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT PRENATIONALE MASCULIN",
+      "competitionId": "191451",
+      "city": "KOUROU",
+      "sourceUrl": null
+    },
+    {
+      "id": "2724021",
+      "date": "2027-01-21T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "LOISIRS BUXEROLLES HANDBALL - 1",
+      "away": "MONTAMISE HAND-BALL LOISIRS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "LOISIRS VIENNE 2026-2027",
+      "competitionId": "196362",
+      "city": "BUXEROLLES",
+      "sourceUrl": null
+    },
+    {
+      "id": "2702985",
+      "date": "2027-01-21T20:00:00.000Z",
+      "status": "a_jouer",
+      "home": "PRAHECQ HBC 1",
+      "away": "ENTENTE CHAURAY LA CRECHE HANDBALL 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CALENDRIER LOISIR",
+      "competitionId": "194916",
+      "city": "PRAHECQ",
+      "sourceUrl": null
+    },
+    {
+      "id": "2737450",
+      "date": "2027-01-21T20:15:00.000Z",
+      "status": "a_jouer",
+      "home": "RIEUX VOLVESTRE HB 2",
+      "away": "COLOMIERS US HB 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 ANS F AUTAN",
+      "competitionId": "197575",
+      "city": "RIEUX",
+      "sourceUrl": null
+    },
+    {
+      "id": "2737422",
+      "date": "2027-01-21T20:15:00.000Z",
+      "status": "a_jouer",
+      "home": "ST SULPICE-BESSIERES 2",
+      "away": "LOMBEZ SAMATAN HBC 3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 ANS F AUTAN",
+      "competitionId": "197574",
+      "city": "BESSIERES",
+      "sourceUrl": null
+    },
+    {
+      "id": "2716270",
+      "date": "2027-01-21T20:15:00.000Z",
+      "status": "a_jouer",
+      "home": "AUNIS",
+      "away": "DOMPIERRE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "HAND PASSION",
+      "competitionId": "196021",
+      "city": "PERIGNY",
+      "sourceUrl": null
+    },
+    {
+      "id": "2807065",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SELESTAT -15M3",
+      "away": "ERSTEIN -15M2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203046",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2807064",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENTZHEIM -15M1",
+      "away": "STRASBOURG SCHILTIGHEIM -15M4",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203046",
+      "city": "Entzheim",
+      "sourceUrl": null
+    },
+    {
+      "id": "2807063",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HILSENHEIM -15M1",
+      "away": "VAL D ARGENT -15M1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203046",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2807062",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENT STBG ASPTT ECKBOLSHEIM -15M1",
+      "away": "ENT PIEMONT -15M1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203046",
+      "city": "Strasbourg",
+      "sourceUrl": null
+    },
+    {
+      "id": "2807009",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HOCHFELDEN DETTWILLER -15M1",
+      "away": "INGWILLER BOUXWILLER -15M1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203044",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2807008",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VOSGES DU NORD -15M1",
+      "away": "AVENIR DURSTEL -15M1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203044",
+      "city": "Niederbronn les Bains",
+      "sourceUrl": null
+    },
+    {
+      "id": "2807007",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HAGUENAU -15M2",
+      "away": "STRASBOURG UC -15M1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203044",
+      "city": "Haguenau",
+      "sourceUrl": null
+    },
+    {
+      "id": "2807006",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SOULTZ KUTZENHAUSEN -15M1",
+      "away": "HOENHEIM -15M2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-08 -15 ANS TERRITORIALE MASCULINS",
+      "competitionId": "203044",
+      "city": "Soultz Sous Forets",
+      "sourceUrl": null
+    },
+    {
+      "id": "2707642",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AST CHATEAUNEUF EN THYMERAIS",
+      "away": "UNION SPORTIVE DREUX VERNOUILLET HANDBALL 3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION TERRITORIALE +16 FEMININE",
+      "competitionId": "193943",
+      "city": "Chateauneuf En Thymerais",
+      "sourceUrl": null
+    },
+    {
+      "id": "2700123",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "UNION SPORTIVE DE JOUE LES TOURS HANDBALL",
+      "away": "LANGEAIS CINQ MARS HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION TERRITORIALE +16 FEMININE",
+      "competitionId": "194081",
+      "city": "Joue les Tours",
+      "sourceUrl": null
+    },
+    {
+      "id": "2696228",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "LA RICHE HANDBALL",
+      "away": "BLERE VAL DE CHER HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION TERRITORIALE +16 MASCULIN",
+      "competitionId": "194044",
+      "city": "LA RICHE",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805606",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "STBG ACHENHEIM TRUCHTERSHEIM -11F2",
+      "away": "ENT RHINAU GERSTHEIM -11F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "competitionId": "203004",
+      "city": "Truchtersheim",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805577",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "WINGEN SUR MODER -11F1",
+      "away": "INGWILLER BOUXWILLER -11F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "competitionId": "203003",
+      "city": "Wingen Sur Moder",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805576",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "BETSCHDORF -11F1",
+      "away": "WISSEMBOURG -11F2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "competitionId": "203003",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2805471",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENT HB ACADEMIE RHIN ZORN -11F1",
+      "away": "DAMBACH LA VILLE -11F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "competitionId": "203001",
+      "city": "Hoerdt",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805470",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SELTZ -11F1",
+      "away": "STRASBOURG SCHILTIGHEIM  -11F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "competitionId": "203001",
+      "city": "Seltz",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805469",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ERSTEIN -11F1",
+      "away": "STRASBOURG ASPTT  -11F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "competitionId": "203001",
+      "city": "Erstein",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805468",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VAL DE MODER -11F1",
+      "away": "STBG ACHENHEIM TRUCHTERSHEIM -11F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "competitionId": "203001",
+      "city": "La Walck",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805303",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENT VAL DE SARRE -13F1",
+      "away": "WISSEMBOURG -13F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-19 -13 TERRITORIALE FEMININES DEP",
+      "competitionId": "203006",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2805302",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HAGUENAU -13F1",
+      "away": "SELTZ -13F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-19 -13 TERRITORIALE FEMININES DEP",
+      "competitionId": "203006",
+      "city": "Haguenau",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805300",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VAL DE MODER -13F2",
+      "away": "WISSEMBOURG -13F2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-19 -13 TERRITORIALE FEMININES DEP",
+      "competitionId": "203006",
+      "city": "La Walck",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805182",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VAL DE MODER -15F2",
+      "away": "REICHSTETT -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-18 -15 TERRITORIALE FEMININES DEP",
+      "competitionId": "203010",
+      "city": "La Walck",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805152",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENT STRASBOURG ASPTT ECKBOLSHEIM -15F",
+      "away": "HILSENHEIM -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-18 -15 TERRITORIALE FEMININES DEP",
+      "competitionId": "203009",
+      "city": "Strasbourg",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805151",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "WINGEN SUR MODER -15F1",
+      "away": "INGWILLER BOUXWILLER -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-18 -15 TERRITORIALE FEMININES DEP",
+      "competitionId": "203009",
+      "city": "Wingen Sur Moder",
+      "sourceUrl": null
+    },
+    {
+      "id": "2805150",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "STBG ACHENHEIM TRUCHTERSHEIM -15F3",
+      "away": "ERSTEIN -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-18 -15 TERRITORIALE FEMININES DEP",
+      "competitionId": "203009",
+      "city": "Truchtersheim",
+      "sourceUrl": null
+    },
+    {
+      "id": "2804989",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ILLKIRCH GRAFFENSTADEN -17F1",
+      "away": "ENT WITTENHEIM / THANN / SAUSHEIM -17F2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-15 -17 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "203012",
+      "city": "Illkirch Graffenstaden",
+      "sourceUrl": null
+    },
+    {
+      "id": "2804988",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "DAMBACH LA VILLE -17F2",
+      "away": "HILSENHEIM -17F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-15 -17 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "203012",
+      "city": "Dambach la Ville",
+      "sourceUrl": null
+    },
+    {
+      "id": "2804986",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MASEVAUX -17F1",
+      "away": "STBG ACHENHEIM TRUCHTERSHEIM -17F2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-15 -17 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "203012",
+      "city": "Masevaux",
+      "sourceUrl": null
+    },
+    {
+      "id": "2713787",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MAJICAVO KOROPA HC",
+      "away": "HCE KOUNGOU",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/EXCELLENCES MASCULINS 2026/2027",
+      "competitionId": "195755",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2713786",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AC DE CHICONI",
+      "away": "ALAKARABU HAND",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/EXCELLENCES MASCULINS 2026/2027",
+      "competitionId": "195755",
+      "city": "Chiconi",
+      "sourceUrl": null
+    },
+    {
+      "id": "2713784",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "TSINGONI HANDBALL",
+      "away": "PC BOUENI",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/EXCELLENCES MASCULINS 2026/2027",
+      "competitionId": "195755",
+      "city": "Tsingoni",
+      "sourceUrl": null
+    },
+    {
+      "id": "2713783",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "WENKA HC",
+      "away": "MOINATRINDRI HC",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/EXCELLENCES MASCULINS 2026/2027",
+      "competitionId": "195755",
+      "city": "Mamoudzou",
+      "sourceUrl": null
+    },
+    {
+      "id": "2713586",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HC DE DEMBENI",
+      "away": "C H COMBANI",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/PRENATIONALE FEMININS 2026/2027",
+      "competitionId": "195751",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2690518",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HAIMA SADA",
+      "away": "A J H TSIMKOURA",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/EXCELLENCES  FEMININS 2026/2027",
+      "competitionId": "193910",
+      "city": "SADA",
+      "sourceUrl": null
+    },
+    {
+      "id": "2690255",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HC DE M'TSAPERE",
+      "away": "MOIDROU SPORT DE MTSANGADOUA",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/EXCELLENCES  FEMININS 2026/2027",
+      "competitionId": "193878",
+      "city": "Mtsapere",
+      "sourceUrl": null
+    },
+    {
+      "id": "2690254",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "BANDRABOUA HC",
+      "away": "HC SELECT. 976",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMP/EXCELLENCES  FEMININS 2026/2027",
+      "competitionId": "193878",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2689296",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AVENIR SPORTIF ANTILLAIS",
+      "away": "JEUNESSE SPORTIVE ABYMIENNE HBC (J.S.A. HBC)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U18 MASCULINS 2026/2027",
+      "competitionId": "193810",
+      "city": "Pointe A Pitre",
+      "sourceUrl": null
+    },
+    {
+      "id": "2689295",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ZAYEN LA HBM",
+      "away": "JEUNESSE DE TROIS RIVIERES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U18 MASCULINS 2026/2027",
+      "competitionId": "193810",
+      "city": "Petit Canal",
+      "sourceUrl": null
+    },
+    {
+      "id": "2689293",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "KAP'S HAND",
+      "away": "CLUB SPORT DE SAINT FRANCOIS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U18 MASCULINS 2026/2027",
+      "competitionId": "193810",
+      "city": "Capesterre Belle Eau",
+      "sourceUrl": null
+    },
+    {
+      "id": "2689291",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CYGNE NOIR",
+      "away": "ATHLETIC CLUB DE BOUILLANTE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U18 MASCULINS 2026/2027",
+      "competitionId": "193810",
+      "city": "Baillif",
+      "sourceUrl": null
+    },
+    {
+      "id": "2689114",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AVENIR SPORTIF ANTILLAIS",
+      "away": "JEUNESSE SPORTIVE ABYMIENNE HBC (J.S.A. HBC)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U18 FEMININS 2026/2027",
+      "competitionId": "193809",
+      "city": "Pointe A Pitre",
+      "sourceUrl": null
+    },
+    {
+      "id": "2689110",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "RAPPORCHEMENT : INTREPIDE HBC/CLUB-SPORT (U18F)",
+      "away": "LA GAULOISE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U18 FEMININS 2026/2027",
+      "competitionId": "193809",
+      "city": "Ste Anne",
+      "sourceUrl": null
+    },
+    {
+      "id": "2689109",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "EXEMPT",
+      "away": "ATHLETIC CLUB DE BOUILLANTE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT U18 FEMININS 2026/2027",
+      "competitionId": "193809",
+      "city": "Basse Terre",
+      "sourceUrl": null
+    },
+    {
+      "id": "2688932",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AVENIR SPORTIF ANTILLAIS",
+      "away": "JEUNESSE SPORTIVE ABYMIENNE HBC (J.S.A. HBC)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT +16 ANS EXCELLENCE FEMININE 2026/2027",
+      "competitionId": "193808",
+      "city": "Pointe A Pitre",
+      "sourceUrl": null
+    },
+    {
+      "id": "2688931",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ZAYEN LA HBF",
+      "away": "JEUNESSE DE TROIS RIVIERES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT +16 ANS EXCELLENCE FEMININE 2026/2027",
+      "competitionId": "193808",
+      "city": "Petit Canal",
+      "sourceUrl": null
+    },
+    {
+      "id": "2688929",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "KAP'S HAND",
+      "away": "CLUB SPORT DE SAINT FRANCOIS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT +16 ANS EXCELLENCE FEMININE 2026/2027",
+      "competitionId": "193808",
+      "city": "Capesterre Belle Eau",
+      "sourceUrl": null
+    },
+    {
+      "id": "2688928",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "RAPPORCHEMENT : INTREPIDE HBC/CLUB-SPORT (+16EF)",
+      "away": "LA GAULOISE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT +16 ANS EXCELLENCE FEMININE 2026/2027",
+      "competitionId": "193808",
+      "city": "Ste Anne",
+      "sourceUrl": null
+    },
+    {
+      "id": "2688927",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CYGNE-NOIR HANDBALL FILLES",
+      "away": "ATHLETIC CLUB DE BOUILLANTE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT +16 ANS EXCELLENCE FEMININE 2026/2027",
+      "competitionId": "193808",
+      "city": "Basse Terre",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759459",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC GUERETOIS",
+      "away": "SAINT VAURY HBC",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199609",
+      "city": "Gueret",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759457",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASSJ/ROC HB 87-2",
+      "away": "CAPO LIMOGES HB-2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199609",
+      "city": "St Junien",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759456",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ORADOUR SUR G. HB",
+      "away": "UZERCHE HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199609",
+      "city": "Oradour Sur Glane",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759403",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "E. +16 M_BESSINES/LA SOUTERRAINE",
+      "away": "HBCOUZEIX / CT-3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199608",
+      "city": "Bessines Sur Gartempe",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759401",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC BOISSEUIL-2",
+      "away": "HBC AMBAZAC-2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199608",
+      "city": "Boisseuil",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759400",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC ALLASSAC-D",
+      "away": "ES CHATEAUNEUF LA F.",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199608",
+      "city": "Allassac",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759347",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HB EGLETONS CORREZE",
+      "away": "SAINT VAURY HBC",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199607",
+      "city": "Egletons",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759345",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ABC HAND 87-2",
+      "away": "E. BARBAR'ISLE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199607",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2759344",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "E. EBCH (TULLE-OBJAT)",
+      "away": "HB COUZEIX / CT-2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M",
+      "competitionId": "199607",
+      "city": "Tulle",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759291",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC GUERETOIS",
+      "away": "HBC AMBAZAC",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 F",
+      "competitionId": "199612",
+      "city": "Gueret",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759290",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CHARM MEYSSAC",
+      "away": "CA BRIVE CORREZE HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 F",
+      "competitionId": "199612",
+      "city": "Meyssac",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759289",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "E. +16 F_ABC/ISLE",
+      "away": "HBC BOISSEUIL-2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 F",
+      "competitionId": "199612",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2759288",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HAND SUD 87",
+      "away": "HB COUZEIX / CT-2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 F",
+      "competitionId": "199612",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2759217",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "PANA LOISIRS",
+      "away": "HBC OBJAT CORREZE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 F",
+      "competitionId": "199611",
+      "city": "Panazol",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759215",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "E. +16 F_TNL_(BESSINES/LA SOUT)",
+      "away": "HBC ALLASSAC-D.",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 F",
+      "competitionId": "199611",
+      "city": "Bessines Sur Gartempe",
+      "sourceUrl": null
+    },
+    {
+      "id": "2759214",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HB COUZEIX / CT-1",
+      "away": "CA MEYMACOIS HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 F",
+      "competitionId": "199611",
+      "city": "Couzeix",
+      "sourceUrl": null
+    },
+    {
+      "id": "2716011",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "TONNAY-CHARENTE",
+      "away": "ROCHEFORT 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "PRDF",
+      "competitionId": "196008",
+      "city": "Tonnay Charente",
+      "sourceUrl": null
+    },
+    {
+      "id": "2716009",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ST HILAIRE/ST JEAN 2",
+      "away": "HAUTE SAINTONGE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "PRDF",
+      "competitionId": "196008",
+      "city": "St Hilaire de Villefranche",
+      "sourceUrl": null
+    },
+    {
+      "id": "2716008",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MATHA",
+      "away": "SURGERES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "PRDF",
+      "competitionId": "196008",
+      "city": "Matha",
+      "sourceUrl": null
+    },
+    {
+      "id": "2716007",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SAINTES",
+      "away": "PONS-GEMOZAC",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "PRDF",
+      "competitionId": "196008",
+      "city": "Saintes",
+      "sourceUrl": null
+    },
+    {
+      "id": "2716006",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AULNAY",
+      "away": "ROYAN ST-GEORGES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "PRDF",
+      "competitionId": "196008",
+      "city": "Aulnay",
+      "sourceUrl": null
+    },
+    {
+      "id": "2715648",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "PONS-GEMOZAC 2",
+      "away": "RE HANDBALL CLUB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "EDM",
+      "competitionId": "196003",
+      "city": "Pons",
+      "sourceUrl": null
+    },
+    {
+      "id": "2715646",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "TM COURCON : EDM",
+      "away": "TONNAY-CHARENTE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "EDM",
+      "competitionId": "196003",
+      "city": "Courcon",
+      "sourceUrl": null
+    },
+    {
+      "id": "2715645",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MATHA",
+      "away": "PONS-GEMOZAC 3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "EDM",
+      "competitionId": "196003",
+      "city": "Matha",
+      "sourceUrl": null
+    },
+    {
+      "id": "2715644",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HAUTE SAINTONGE 2",
+      "away": "SAINT XANDRE 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "EDM",
+      "competitionId": "196003",
+      "city": "Archiac",
+      "sourceUrl": null
+    },
+    {
+      "id": "2700213",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "UNION SPORTIVE DE JOUE LES TOURS HANDBALL",
+      "away": "TOURS HANDBALL 37",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "2EME DIVISION TERRITORIALE +16 MASCULIN",
+      "competitionId": "194114",
+      "city": "Joue les Tours",
+      "sourceUrl": null
+    },
+    {
+      "id": "2700212",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SAINT AVERTIN SPORTS",
+      "away": "EVEIL SPORTIF DU VAL DE L'INDRE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "2EME DIVISION TERRITORIALE +16 MASCULIN",
+      "competitionId": "194114",
+      "city": "ST AVERTIN",
+      "sourceUrl": null
+    },
+    {
+      "id": "2700211",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CHATEAU LA VALLIERE HANDBALL",
+      "away": "HANDBALL SAINTE MAURE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "2EME DIVISION TERRITORIALE +16 MASCULIN",
+      "competitionId": "194114",
+      "city": "Chateau la Valliere",
+      "sourceUrl": null
+    },
+    {
+      "id": "2698007",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ESPOIR BLEU ARDENTES",
+      "away": "HANDBALL CLUB VATAN",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION TERRITORIALE +16 FEMININE",
+      "competitionId": "194554",
+      "city": "Ardentes",
+      "sourceUrl": null
+    },
+    {
+      "id": "2698006",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SAM'HANDBALL 18",
+      "away": "AC ROMORANTIN / HB SOLOGNE DES ETANGS - 1°DIV F - TN2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION TERRITORIALE +16 FEMININE",
+      "competitionId": "194554",
+      "city": "St Amand Montrond",
+      "sourceUrl": null
+    },
+    {
+      "id": "2698005",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SF - MEHUN ENTENTE CHER 18 2",
+      "away": "ASSOCIATION SPORTIVE HANDBALL DE VALENCAY",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION TERRITORIALE +16 FEMININE",
+      "competitionId": "194554",
+      "city": "Mehun Sur Yevre",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693678",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASHB CARVIN",
+      "away": "SO CALAIS HB 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT1 FEMININE",
+      "competitionId": "194298",
+      "city": "Carvin",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693677",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HANDBALL BIACHE VALLEE SCARPE 2",
+      "away": "HANDBALL CLUB GIVENCHY EN GOHELLE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT1 FEMININE",
+      "competitionId": "194298",
+      "city": "Biache St Vaast",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693676",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENTENTE LIBERCOURT NOYELLES",
+      "away": "SBBL HANDBALL BETHUNE 3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT1 FEMININE",
+      "competitionId": "194298",
+      "city": "Libercourt",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693675",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CLUB DES HANDBALLEURS AUCHELLOIS 2",
+      "away": "HANDBALL LONGUENESSE MAILLEBOIS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT1 FEMININE",
+      "competitionId": "194298",
+      "city": "Auchel",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693673",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MEG'HANDBALL",
+      "away": "RC D'ARRAS HB 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT1 FEMININE",
+      "competitionId": "194298",
+      "city": "Montigny En Gohelle",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693412",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "TEAM LENSOISE DE HANDBALL",
+      "away": "AMS HANDBALL ACHICOURT 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT2 MASCULINE",
+      "competitionId": "194033",
+      "city": "Lens",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693411",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "LIBERCOURT HANDBALL CLUB 3",
+      "away": "HANDBALL CLUB DE NOEUX LES MINES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT2 MASCULINE",
+      "competitionId": "194033",
+      "city": "Libercourt",
+      "sourceUrl": null
+    },
+    {
+      "id": "2693409",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MEG'HANDBALL (MONTIGNY EN GOHELLE)",
+      "away": "HANDBALL CLUB DE ROUVROY 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "DT2 MASCULINE",
+      "competitionId": "194033",
+      "city": "Montigny En Gohelle",
+      "sourceUrl": null
+    },
+    {
+      "id": "2692510",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "UNION SPORTIVE DE MONTIERCHAUME",
+      "away": "SM - ALLIANCE ST FLORENT/BOURGES HB 18",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "CHAMPIONNAT SENIORS M 26/27",
+      "competitionId": "194038",
+      "city": "Montierchaume",
+      "sourceUrl": null
+    },
+    {
+      "id": "2712479",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ABC H 87-1",
+      "away": "VERNEUIL ST G. HBC",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M PRE-REG",
+      "competitionId": "193382",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2712478",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC BOISSEUIL-1",
+      "away": "AL  PALAIS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M PRE-REG",
+      "competitionId": "193382",
+      "city": "Boisseuil",
+      "sourceUrl": null
+    },
+    {
+      "id": "2712477",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CA BRIVE CORREZE HB",
+      "away": "HAND SUD 87-1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M PRE-REG",
+      "competitionId": "193382",
+      "city": "Brive la Gaillarde",
+      "sourceUrl": null
+    },
+    {
+      "id": "2712476",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CAPO LIMOGES HB-1",
+      "away": "HBC AMBAZAC-1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M PRE-REG",
+      "competitionId": "193382",
+      "city": "Limoges",
+      "sourceUrl": null
+    },
+    {
+      "id": "2712475",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HB COUZEIX / CT-1",
+      "away": "ASSJ/ROC HB 87",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 M PRE-REG",
+      "competitionId": "193382",
+      "city": "Couzeix",
+      "sourceUrl": null
+    },
+    {
+      "id": "2701735",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "LAS VOID-VACON HANDBALL 4",
+      "away": "LAS VOID-VACON HANDBALL 3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194829",
+      "city": "Void Vacon",
+      "sourceUrl": null
+    },
+    {
+      "id": "2701734",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ETAIN RAYON ARTISTIQUE SPORTIF STAINOIS 2",
+      "away": "VERDUN AGGLOMERATION HANDBALL 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194829",
+      "city": "Etain",
+      "sourceUrl": null
+    },
+    {
+      "id": "2701733",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "UNION SPORTIVE ARGONNE MEUSE 2",
+      "away": "VAUBECOURT MAISON DES JEUNES 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194829",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2701732",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ASPTT BAR LE DUC HANDBALL 2",
+      "away": "REVIGNY ORNAIN -CLUB DES JEUNES 2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194829",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2701679",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "DAMVILLERS 2",
+      "away": "VAUBECOURT MAISON DES JEUNES 3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194820",
+      "city": "Damvillers",
+      "sourceUrl": null
+    },
+    {
+      "id": "2701678",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VIGNEULLES HANDBALL AS 2",
+      "away": "VERDUN AGGLOMERATION HANDBALL 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194820",
+      "city": "Vigneulles les Hattonchatel",
+      "sourceUrl": null
+    },
+    {
+      "id": "2701677",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HANDBALL CLUB COMMERCY",
+      "away": "ST MIHIEL HBC 1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194820",
+      "city": "Commercy",
+      "sourceUrl": null
+    },
+    {
+      "id": "2701676",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "LAS VOID-VACON HANDBALL 2",
+      "away": "CS EUVILLE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "competitionId": "194820",
+      "city": "Void Vacon",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695964",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HB BOIS-D'ARCY",
+      "away": "US HOUDAN HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 2EME DIVISION TERRITORIALE",
+      "competitionId": "194485",
+      "city": "Bois D Arcy",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695963",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "GUYANCOURT HB",
+      "away": "CLOC ACHERES (2)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 2EME DIVISION TERRITORIALE",
+      "competitionId": "194485",
+      "city": "Guyancourt",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695962",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SUD YVELINES HB LE PERRAY RAMBOUILLET (+16F2)",
+      "away": "GARGENVILLE / LIMAY (+16F)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 2EME DIVISION TERRITORIALE",
+      "competitionId": "194485",
+      "city": "Le Perray En Yvelines",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695961",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AS SARTROUVILLE HB",
+      "away": "TRIEL CHANTELOUP VERNOUILLET VERNEUIL HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 2EME DIVISION TERRITORIALE",
+      "competitionId": "194485",
+      "city": "Sartrouville",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695960",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AS POISSY HB",
+      "away": "AS POISSY HB (2)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 2EME DIVISION TERRITORIALE",
+      "competitionId": "194485",
+      "city": "Poissy",
+      "sourceUrl": null
+    },
+    {
+      "id": "2695959",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "US LE PECQ",
+      "away": "SUD YVELINES HB RAMBOUILLET LE PERRAY (+16F3)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 2EME DIVISION TERRITORIALE",
+      "competitionId": "194485",
+      "city": "Le Pecq",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660776",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "STRASBOURG SCHILTIGHEIM -15F1",
+      "away": "SELESTAT -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-17 -15 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "191357",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2660775",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "BISCHWILLER -15F1",
+      "away": "VAL DE MODER -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-17 -15 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "191357",
+      "city": "Bischwiller",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660774",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "STBG ACHENHEIM TRUCHTERSHEIM -15F2",
+      "away": "ILLKIRCH GRAFFENSTADEN -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-17 -15 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "191357",
+      "city": "Truchtersheim",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660773",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HOCHFELDEN DETTWILLER -15F1",
+      "away": "ST LOUIS -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-17 -15 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "191357",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2660772",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "THANN/STEINBACH  -15F1",
+      "away": "DAMBACH LA VILLE -15F2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-17 -15 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "191357",
+      "city": "Thann",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660771",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HABSHEIM -15F1",
+      "away": "ENT ALLIANCE RHIN HB -15F1",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-17 -15 TERRITORIALE FEMININES ID CEA",
+      "competitionId": "191357",
+      "city": "Habsheim",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660371",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VAL DE MODER SF2",
+      "away": "HOERDT SF2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-13 2E DIVISION TERRITORIALE FEMININES",
+      "competitionId": "191198",
+      "city": "La Walck",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660370",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VENDENHEIM MUNDOLSHEIM SF1",
+      "away": "STRASBOURG SCHILTIGHEIM SF2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-13 2E DIVISION TERRITORIALE FEMININES",
+      "competitionId": "191198",
+      "city": "Vendenheim",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660369",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "REICHSTETT SF3",
+      "away": "INGWILLER BOUXWILLER SF2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-13 2E DIVISION TERRITORIALE FEMININES",
+      "competitionId": "191198",
+      "city": "Reichstett",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660368",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SELTZ SF2",
+      "away": "HOCHFELDEN DETTWILLER SF2",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-13 2E DIVISION TERRITORIALE FEMININES",
+      "competitionId": "191198",
+      "city": "Seltz",
+      "sourceUrl": null
+    },
+    {
+      "id": "2660367",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENT VAL DE SARRE SF2",
+      "away": "HOENHEIM SF3",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "67-13 2E DIVISION TERRITORIALE FEMININES",
+      "competitionId": "191198",
+      "city": "Drulingen",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650444",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "US HOUDAN HB",
+      "away": "TRIEL CHANTELOUP VERNOUILLET VERNEUIL HB (2)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 2EME DIVISION TERRITORIALE",
+      "competitionId": "191192",
+      "city": "Houdan",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650443",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "RAMBOUILLET HB",
+      "away": "HB BOIS-D'ARCY",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 2EME DIVISION TERRITORIALE",
+      "competitionId": "191192",
+      "city": "Rambouillet",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650442",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "US LE PECQ",
+      "away": "LE CHESNAY 78 HB (3)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 2EME DIVISION TERRITORIALE",
+      "competitionId": "191192",
+      "city": "Le Pecq",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650441",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AS SARTROUVILLE HB",
+      "away": "VERSAILLES HBC (2)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 2EME DIVISION TERRITORIALE",
+      "competitionId": "191192",
+      "city": "Sartrouville",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650440",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC LES LIONS DE LA MAULDRE (2)",
+      "away": "LIMAY HBC 78*",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 2EME DIVISION TERRITORIALE",
+      "competitionId": "191192",
+      "city": "Beynes",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650439",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "CO GARGENVILLE",
+      "away": "SQY HB MONTIGNY TRAPPES (+16M2)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 2EME DIVISION TERRITORIALE",
+      "competitionId": "191192",
+      "city": "Gargenville",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650362",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AS MANTAISE (2)",
+      "away": "TS VICINOIS 88 HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191191",
+      "city": "Mantes la Jolie",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650361",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AS HB LES MUREAUX",
+      "away": "TRIEL CHANTELOUP VERNOUILLET VERNEUIL HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191191",
+      "city": "Les Mureaux",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650360",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "PLAISIR - LES CLAYES HB (2)",
+      "away": "HBC LES LIONS DE LA MAULDRE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191191",
+      "city": "Plaisir",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650359",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC CONFLANS (2)",
+      "away": "ENT. CELLOIS / LOUVECIENNES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191191",
+      "city": "Conflans Ste Honorine",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650306",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "USC MAISONS-LAFFITTE HB (2)",
+      "away": "BUC / GUYANCOURT (+16M1)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191190",
+      "city": "Maisons Laffitte",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650305",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ELANCOURT-MAUREPAS HB",
+      "away": "SQY HB TRAPPES MONTIGNY (+16M1)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191190",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2650304",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HB BOUCLE DE SEINE 78 (2)",
+      "away": "AS POISSY HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191190",
+      "city": "Montesson",
+      "sourceUrl": null
+    },
+    {
+      "id": "2650303",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "VERSAILLES HBC",
+      "away": "HBC VELIZY",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191190",
+      "city": "Versailles",
+      "sourceUrl": null
+    },
+    {
+      "id": "2645438",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AS ST-CYR/FONTENAY HANDBALL 78",
+      "away": "CLOC ACHERES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191182",
+      "city": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2645437",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "TS VICINOIS 88 HB",
+      "away": "SQY HB TRAPPES MONTIGNY (+16F2)",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191182",
+      "city": "Voisins le Bretonneux",
+      "sourceUrl": null
+    },
+    {
+      "id": "2645436",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "AS HB LES MUREAUX",
+      "away": "CELLOIS HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191182",
+      "city": "Les Mureaux",
+      "sourceUrl": null
+    },
+    {
+      "id": "2645435",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HB BOUCLE DE SEINE 78 (2)",
+      "away": "ELANCOURT-MAUREPAS HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191182",
+      "city": "Montesson",
+      "sourceUrl": null
+    },
+    {
+      "id": "2645434",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC CONFLANS (2)",
+      "away": "HB BOUGIVAL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191182",
+      "city": "Conflans Ste Honorine",
+      "sourceUrl": null
+    },
+    {
+      "id": "2645433",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HBC LES LIONS DE LA MAULDRE",
+      "away": "USC MAISONS-LAFFITTE HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "+16 FEMININS 1ERE DIVISION TERRITORIALE",
+      "competitionId": "191182",
+      "city": "Beynes",
+      "sourceUrl": null
+    },
+    {
+      "id": "2637902",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "HANDBALL CLUB FOSSEEN",
+      "away": "SALON HANDBALL CLUB PROVENCE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "2EME DIVISION MASCULINE TERRITORIALE",
+      "competitionId": "190939",
+      "city": "Fos Sur Mer",
+      "sourceUrl": null
+    },
+    {
+      "id": "2637075",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MARSEILLE NORD HANDBALL",
+      "away": "SUD ACTION MARSEILLE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION MASCULINE TERRITORIALE",
+      "competitionId": "190936",
+      "city": "Marseille 14e",
+      "sourceUrl": null
+    },
+    {
+      "id": "2637074",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MARIGNANE HANDBALL 96 -1",
+      "away": "EP MANOSQUE 04 HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION MASCULINE TERRITORIALE",
+      "competitionId": "190936",
+      "city": "Marignane",
+      "sourceUrl": null
+    },
+    {
+      "id": "2637073",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ATHLETIC CLUB LA CIOTAT",
+      "away": "MALLEMORT DURANCE PROVENCE HB",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION MASCULINE TERRITORIALE",
+      "competitionId": "190936",
+      "city": "La Ciotat",
+      "sourceUrl": null
+    },
+    {
+      "id": "2636964",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "SMUC HANDBALL",
+      "away": "HANDBALL CLUB LA FARE",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION MASCULINE TERRITORIALE",
+      "competitionId": "190934",
+      "city": "Marseille 8e",
+      "sourceUrl": null
+    },
+    {
+      "id": "2636962",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "APHB EYGUIERES CLUB",
+      "away": "EGUILLES CLUB OMNISPORTS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION MASCULINE TERRITORIALE",
+      "competitionId": "190934",
+      "city": "Eyguieres",
+      "sourceUrl": null
+    },
+    {
+      "id": "2636961",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ROGNAC VELAUX COUDOUX HANDBALL",
+      "away": "SAINT MITRE HANDBALL",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION MASCULINE TERRITORIALE",
+      "competitionId": "190934",
+      "city": "Velaux",
+      "sourceUrl": null
+    },
+    {
+      "id": "2636805",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "MALLEMORT DURANCE PROVENCE HB",
+      "away": "HANDBALL SAINT MARTINOIS",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION FEMININE TERRITORIALE",
+      "competitionId": "190932",
+      "city": "Mallemort",
+      "sourceUrl": null
+    },
+    {
+      "id": "2636804",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ROGNAC VELAUX COUDOUX HANDBALL 1",
+      "away": "HANDBALL PLAN DE CUQUES",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION FEMININE TERRITORIALE",
+      "competitionId": "190932",
+      "city": "Velaux",
+      "sourceUrl": null
+    },
+    {
+      "id": "2636803",
+      "date": "2027-01-22T00:00:00.000Z",
+      "status": "a_jouer",
+      "home": "BVHC PEYROLLAIS",
+      "away": "ENTENTE SENIORS MISTRAL DIGNE VDO 04",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "1ERE DIVISION FEMININE TERRITORIALE",
+      "competitionId": "190932",
+      "city": "Peyrolles En Provence",
+      "sourceUrl": null
     }
   ],
   "clubs": [
@@ -90281,7 +90281,7 @@
     {
       "id": "191155",
       "name": "+16 1ERE DIV FEMININE",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "193958",
@@ -90294,19 +90294,9 @@
       "matchCount": 1
     },
     {
-      "id": "201339",
-      "name": "+16 2EME DIV FEMININE",
-      "matchCount": 1
-    },
-    {
       "id": "201524",
       "name": "+16 2EME DIV FEMININE",
       "matchCount": 1
-    },
-    {
-      "id": "191126",
-      "name": "+16 2EME DIV MASCULINE",
-      "matchCount": 2
     },
     {
       "id": "189572",
@@ -90315,11 +90305,6 @@
     },
     {
       "id": "201370",
-      "name": "+16 3EME DIV MASCULINE",
-      "matchCount": 2
-    },
-    {
-      "id": "201525",
       "name": "+16 3EME DIV MASCULINE",
       "matchCount": 1
     },
@@ -90349,29 +90334,14 @@
       "matchCount": 7
     },
     {
-      "id": "190468",
-      "name": "+16 ANS 1ERE DIVISION TERRITORIALE FEMININE (P/8)",
-      "matchCount": 5
-    },
-    {
       "id": "190469",
       "name": "+16 ANS 1ERE DIVISION TERRITORIALE FEMININE (P/8)",
       "matchCount": 4
     },
     {
-      "id": "190427",
-      "name": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
-      "matchCount": 6
-    },
-    {
-      "id": "190426",
-      "name": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
-      "matchCount": 8
-    },
-    {
-      "id": "190423",
-      "name": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
-      "matchCount": 7
+      "id": "190468",
+      "name": "+16 ANS 1ERE DIVISION TERRITORIALE FEMININE (P/8)",
+      "matchCount": 4
     },
     {
       "id": "190428",
@@ -90379,7 +90349,22 @@
       "matchCount": 6
     },
     {
+      "id": "190426",
+      "name": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
+      "matchCount": 7
+    },
+    {
+      "id": "190427",
+      "name": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
+      "matchCount": 5
+    },
+    {
       "id": "190425",
+      "name": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
+      "matchCount": 6
+    },
+    {
+      "id": "190423",
       "name": "+16 ANS 1ERE DIVISION TERRITORIALE MASCULINE",
       "matchCount": 6
     },
@@ -90389,14 +90374,14 @@
       "matchCount": 3
     },
     {
-      "id": "192946",
+      "id": "192949",
       "name": "+16 ANS 2EME DIVISION TERRITORIALE FEMININE (P/12)",
       "matchCount": 6
     },
     {
-      "id": "192949",
+      "id": "192946",
       "name": "+16 ANS 2EME DIVISION TERRITORIALE FEMININE (P/12)",
-      "matchCount": 6
+      "matchCount": 5
     },
     {
       "id": "192945",
@@ -90456,16 +90441,11 @@
     {
       "id": "190094",
       "name": "+16 ANS EXCELLENCE FEMININE BRETAGNE",
-      "matchCount": 8
+      "matchCount": 7
     },
     {
       "id": "190093",
       "name": "+16 ANS EXCELLENCE FEMININE BRETAGNE",
-      "matchCount": 7
-    },
-    {
-      "id": "190084",
-      "name": "+16 ANS EXCELLENCE MASCULINE BRETAGNE",
       "matchCount": 7
     },
     {
@@ -90474,14 +90454,19 @@
       "matchCount": 6
     },
     {
+      "id": "190084",
+      "name": "+16 ANS EXCELLENCE MASCULINE BRETAGNE",
+      "matchCount": 6
+    },
+    {
       "id": "197574",
       "name": "+16 ANS F AUTAN",
-      "matchCount": 2
+      "matchCount": 3
     },
     {
       "id": "197575",
       "name": "+16 ANS F AUTAN",
-      "matchCount": 3
+      "matchCount": 4
     },
     {
       "id": "197576",
@@ -90497,11 +90482,6 @@
       "id": "190823",
       "name": "+16 ANS F NATIONALE 3",
       "matchCount": 4
-    },
-    {
-      "id": "191104",
-      "name": "+16 ANS FEMININES - DIVISION 1 TERRITORIALE 92-75",
-      "matchCount": 1
     },
     {
       "id": "191106",
@@ -90626,7 +90606,7 @@
     {
       "id": "190090",
       "name": "+16 ANS NATIONALE 3 FEMININE BRETAGNE",
-      "matchCount": 7
+      "matchCount": 6
     },
     {
       "id": "190091",
@@ -90646,12 +90626,12 @@
     {
       "id": "199611",
       "name": "+16 F",
-      "matchCount": 1
+      "matchCount": 4
     },
     {
       "id": "199612",
       "name": "+16 F",
-      "matchCount": 1
+      "matchCount": 5
     },
     {
       "id": "196251",
@@ -90666,27 +90646,32 @@
     {
       "id": "191182",
       "name": "+16 FEMININS 1ERE DIVISION TERRITORIALE",
-      "matchCount": 6
+      "matchCount": 12
     },
     {
       "id": "194485",
       "name": "+16 FEMININS 2EME DIVISION TERRITORIALE",
-      "matchCount": 7
-    },
-    {
-      "id": "199607",
-      "name": "+16 M",
-      "matchCount": 1
+      "matchCount": 13
     },
     {
       "id": "199609",
+      "name": "+16 M",
+      "matchCount": 6
+    },
+    {
+      "id": "199608",
+      "name": "+16 M",
+      "matchCount": 3
+    },
+    {
+      "id": "199607",
       "name": "+16 M",
       "matchCount": 3
     },
     {
       "id": "193382",
       "name": "+16 M PRE-REG",
-      "matchCount": 1
+      "matchCount": 6
     },
     {
       "id": "194709",
@@ -90694,29 +90679,29 @@
       "matchCount": 2
     },
     {
-      "id": "191190",
-      "name": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
-      "matchCount": 5
-    },
-    {
       "id": "191191",
       "name": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
-      "matchCount": 4
+      "matchCount": 8
+    },
+    {
+      "id": "191190",
+      "name": "+16 MASCULINS 1ERE DIVISION TERRITORIALE",
+      "matchCount": 8
     },
     {
       "id": "191192",
       "name": "+16 MASCULINS 2EME DIVISION TERRITORIALE",
-      "matchCount": 2
+      "matchCount": 8
     },
     {
       "id": "190258",
       "name": "+16ANS FEMININE EXCELLENCE",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "190047",
       "name": "+16ANS FEMININE N3F",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "190248",
@@ -90724,19 +90709,9 @@
       "matchCount": 1
     },
     {
-      "id": "190290",
-      "name": "+16ANS MASCULIN EXCELLENCE",
-      "matchCount": 1
-    },
-    {
-      "id": "190289",
-      "name": "+16ANS MASCULIN EXCELLENCE",
-      "matchCount": 1
-    },
-    {
       "id": "190297",
       "name": "+16ANS MASCULIN HONNEUR",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "190295",
@@ -90746,7 +90721,7 @@
     {
       "id": "190288",
       "name": "+16ANS MASCULIN PRENATIONALE",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
       "id": "192078",
@@ -90769,14 +90744,14 @@
       "matchCount": 3
     },
     {
-      "id": "197762",
+      "id": "197763",
       "name": "+16M 2EME DIVISION NORD ET CENTRE",
       "matchCount": 5
     },
     {
-      "id": "197763",
+      "id": "197762",
       "name": "+16M 2EME DIVISION NORD ET CENTRE",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "191697",
@@ -91044,11 +91019,6 @@
       "matchCount": 1
     },
     {
-      "id": "199330",
-      "name": "-11MIXTE ESSONNE",
-      "matchCount": 1
-    },
-    {
       "id": "203115",
       "name": "-13 ANS  FEMININ",
       "matchCount": 2
@@ -91267,6 +91237,11 @@
       "id": "198088",
       "name": "-13 MIXTES",
       "matchCount": 4
+    },
+    {
+      "id": "200238",
+      "name": "-13F COUPE ET CHALLENGE ESSONNE",
+      "matchCount": 1
     },
     {
       "id": "199047",
@@ -91691,7 +91666,7 @@
     {
       "id": "190810",
       "name": "-17 ANS M ELITE",
-      "matchCount": 7
+      "matchCount": 5
     },
     {
       "id": "190811",
@@ -91819,11 +91794,6 @@
       "matchCount": 4
     },
     {
-      "id": "201240",
-      "name": "-18 ANS M 2E DIVISION",
-      "matchCount": 6
-    },
-    {
       "id": "201239",
       "name": "-18 ANS M 2E DIVISION",
       "matchCount": 5
@@ -91834,17 +91804,22 @@
       "matchCount": 6
     },
     {
+      "id": "201240",
+      "name": "-18 ANS M 2E DIVISION",
+      "matchCount": 5
+    },
+    {
       "id": "201238",
       "name": "-18 ANS M 2E DIVISION",
       "matchCount": 4
     },
     {
-      "id": "201245",
+      "id": "201244",
       "name": "-18 ANS M 3E DIVISION",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
-      "id": "201244",
+      "id": "201245",
       "name": "-18 ANS M 3E DIVISION",
       "matchCount": 4
     },
@@ -91886,7 +91861,7 @@
     {
       "id": "202325",
       "name": "-18ANS MASCULIN COUPE DE FRANCE",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "199059",
@@ -91902,21 +91877,6 @@
       "id": "199060",
       "name": "-18F ESSONNE",
       "matchCount": 3
-    },
-    {
-      "id": "200226",
-      "name": "-18M COUPE ET CHALLENGE ESSONNE",
-      "matchCount": 2
-    },
-    {
-      "id": "200228",
-      "name": "-18M COUPE ET CHALLENGE ESSONNE",
-      "matchCount": 1
-    },
-    {
-      "id": "200219",
-      "name": "-18M COUPE ET CHALLENGE ESSONNE",
-      "matchCount": 1
     },
     {
       "id": "200225",
@@ -92001,7 +91961,7 @@
     {
       "id": "194456",
       "name": "10-02 1ERE DIVISION TERRITORIALE FEMININE",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
       "id": "195910",
@@ -92044,24 +92004,19 @@
       "matchCount": 3
     },
     {
+      "id": "196342",
+      "name": "1ERE DIVISION FEMININE P16 AURA",
+      "matchCount": 1
+    },
+    {
       "id": "196367",
       "name": "1ERE DIVISION FEMININE P16 AURA",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
       "id": "196365",
       "name": "1ERE DIVISION FEMININE P16 AURA",
-      "matchCount": 4
-    },
-    {
-      "id": "196340",
-      "name": "1ERE DIVISION FEMININE P16 AURA",
-      "matchCount": 1
-    },
-    {
-      "id": "196342",
-      "name": "1ERE DIVISION FEMININE P16 AURA",
-      "matchCount": 1
+      "matchCount": 3
     },
     {
       "id": "196363",
@@ -92116,17 +92071,7 @@
     {
       "id": "190932",
       "name": "1ERE DIVISION FEMININE TERRITORIALE",
-      "matchCount": 2
-    },
-    {
-      "id": "190234",
-      "name": "1ERE DIVISION MASCULINE P16 AURA",
-      "matchCount": 7
-    },
-    {
-      "id": "190197",
-      "name": "1ERE DIVISION MASCULINE P16 AURA",
-      "matchCount": 8
+      "matchCount": 5
     },
     {
       "id": "190236",
@@ -92139,9 +92084,19 @@
       "matchCount": 6
     },
     {
+      "id": "190197",
+      "name": "1ERE DIVISION MASCULINE P16 AURA",
+      "matchCount": 7
+    },
+    {
       "id": "190237",
       "name": "1ERE DIVISION MASCULINE P16 AURA",
       "matchCount": 5
+    },
+    {
+      "id": "190234",
+      "name": "1ERE DIVISION MASCULINE P16 AURA",
+      "matchCount": 6
     },
     {
       "id": "190209",
@@ -92151,7 +92106,7 @@
     {
       "id": "190936",
       "name": "1ERE DIVISION MASCULINE TERRITORIALE",
-      "matchCount": 2
+      "matchCount": 5
     },
     {
       "id": "192783",
@@ -92171,22 +92126,32 @@
     {
       "id": "190934",
       "name": "1ERE DIVISION MASCULINE TERRITORIALE",
-      "matchCount": 2
+      "matchCount": 5
     },
     {
       "id": "194554",
+      "name": "1ERE DIVISION TERRITORIALE +16 FEMININE",
+      "matchCount": 4
+    },
+    {
+      "id": "193943",
+      "name": "1ERE DIVISION TERRITORIALE +16 FEMININE",
+      "matchCount": 1
+    },
+    {
+      "id": "194081",
       "name": "1ERE DIVISION TERRITORIALE +16 FEMININE",
       "matchCount": 1
     },
     {
       "id": "194044",
       "name": "1ERE DIVISION TERRITORIALE +16 MASCULIN",
-      "matchCount": 1
+      "matchCount": 2
     },
     {
       "id": "195093",
       "name": "1ERE DIVISION TERRITORIALE FEMININE",
-      "matchCount": 9
+      "matchCount": 8
     },
     {
       "id": "202426",
@@ -92231,12 +92196,12 @@
     {
       "id": "196329",
       "name": "2EME DIVISION MASCULINE P16 AURA",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "196320",
       "name": "2EME DIVISION MASCULINE P16 AURA",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "196325",
@@ -92271,7 +92236,7 @@
     {
       "id": "190939",
       "name": "2EME DIVISION MASCULINE TERRITORIALE",
-      "matchCount": 2
+      "matchCount": 3
     },
     {
       "id": "190938",
@@ -92282,6 +92247,11 @@
       "id": "190937",
       "name": "2EME DIVISION MASCULINE TERRITORIALE",
       "matchCount": 1
+    },
+    {
+      "id": "194114",
+      "name": "2EME DIVISION TERRITORIALE +16 MASCULIN",
+      "matchCount": 3
     },
     {
       "id": "203111",
@@ -92494,6 +92464,16 @@
       "matchCount": 3
     },
     {
+      "id": "194829",
+      "name": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "matchCount": 4
+    },
+    {
+      "id": "194820",
+      "name": "55-01 1ERE DIVISION TERRITORIALE MASCULINE",
+      "matchCount": 4
+    },
+    {
       "id": "191864",
       "name": "55-02 1ERE DIVISION TERRITORIALE FEMININE",
       "matchCount": 4
@@ -92506,7 +92486,7 @@
     {
       "id": "192160",
       "name": "55-03 CHALLENGE LOISIR",
-      "matchCount": 1
+      "matchCount": 2
     },
     {
       "id": "197364",
@@ -92699,18 +92679,8 @@
       "matchCount": 2
     },
     {
-      "id": "191123",
-      "name": "67-02 2E DIVISION TERRITORIALE MASCULINS",
-      "matchCount": 1
-    },
-    {
       "id": "191160",
       "name": "67-03 3E DIVISION TERRITORIALE MASCULINS",
-      "matchCount": 1
-    },
-    {
-      "id": "191195",
-      "name": "67-04 4E DIVISION TERRITORIALE MASCULINS",
       "matchCount": 1
     },
     {
@@ -92756,12 +92726,12 @@
     {
       "id": "203046",
       "name": "67-08 -15 ANS TERRITORIALE MASCULINS",
-      "matchCount": 4
+      "matchCount": 8
     },
     {
       "id": "203044",
       "name": "67-08 -15 ANS TERRITORIALE MASCULINS",
-      "matchCount": 4
+      "matchCount": 8
     },
     {
       "id": "203042",
@@ -92851,7 +92821,7 @@
     {
       "id": "191198",
       "name": "67-13 2E DIVISION TERRITORIALE FEMININES",
-      "matchCount": 1
+      "matchCount": 5
     },
     {
       "id": "203073",
@@ -92861,7 +92831,7 @@
     {
       "id": "203012",
       "name": "67-15 -17 TERRITORIALE FEMININES ID CEA",
-      "matchCount": 4
+      "matchCount": 7
     },
     {
       "id": "203013",
@@ -92876,12 +92846,22 @@
     {
       "id": "191357",
       "name": "67-17 -15 TERRITORIALE FEMININES ID CEA",
+      "matchCount": 7
+    },
+    {
+      "id": "203010",
+      "name": "67-18 -15 TERRITORIALE FEMININES DEP",
       "matchCount": 1
+    },
+    {
+      "id": "203009",
+      "name": "67-18 -15 TERRITORIALE FEMININES DEP",
+      "matchCount": 3
     },
     {
       "id": "203006",
       "name": "67-19 -13 TERRITORIALE FEMININES DEP",
-      "matchCount": 4
+      "matchCount": 7
     },
     {
       "id": "203007",
@@ -92901,12 +92881,22 @@
     {
       "id": "203001",
       "name": "67-20 -11 TERRITORIALE FEMININES DEP",
-      "matchCount": 4
+      "matchCount": 8
     },
     {
       "id": "203002",
       "name": "67-20 -11 TERRITORIALE FEMININES DEP",
       "matchCount": 1
+    },
+    {
+      "id": "203004",
+      "name": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "matchCount": 1
+    },
+    {
+      "id": "203003",
+      "name": "67-20 -11 TERRITORIALE FEMININES DEP",
+      "matchCount": 2
     },
     {
       "id": "202664",
@@ -92961,7 +92951,7 @@
     {
       "id": "195580",
       "name": "68-06 U17 EDM",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "189169",
@@ -93039,16 +93029,6 @@
       "matchCount": 1
     },
     {
-      "id": "189191",
-      "name": "68-31 CCM SENIOR F",
-      "matchCount": 1
-    },
-    {
-      "id": "191021",
-      "name": "68-35 CJDS U15F",
-      "matchCount": 1
-    },
-    {
       "id": "191602",
       "name": "88-01 CHAMPIONNAT 1ERE DTM",
       "matchCount": 3
@@ -93069,14 +93049,14 @@
       "matchCount": 2
     },
     {
-      "id": "198593",
+      "id": "198591",
       "name": "88-04 CHPT U13M INTERDEP",
       "matchCount": 3
     },
     {
-      "id": "198591",
+      "id": "198593",
       "name": "88-04 CHPT U13M INTERDEP",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "198594",
@@ -93266,7 +93246,7 @@
     {
       "id": "194916",
       "name": "CALENDRIER LOISIR",
-      "matchCount": 4
+      "matchCount": 5
     },
     {
       "id": "196903",
@@ -93291,12 +93271,12 @@
     {
       "id": "199939",
       "name": "CD36 - CHAMPIONNAT U15F - 2026/2027",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "200165",
       "name": "CD36 - CHAMPIONNAT U15M - 2026/2027",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "199928",
@@ -93319,12 +93299,12 @@
       "matchCount": 4
     },
     {
-      "id": "200123",
+      "id": "200125",
       "name": "CD45 - CHAMPIONNAT U11M - 2026/2027",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
-      "id": "200125",
+      "id": "200123",
       "name": "CD45 - CHAMPIONNAT U11M - 2026/2027",
       "matchCount": 2
     },
@@ -93344,12 +93324,12 @@
       "matchCount": 2
     },
     {
-      "id": "199999",
+      "id": "200000",
       "name": "CD45 - CHAMPIONNAT U13M - 2026/2027",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
-      "id": "200000",
+      "id": "199999",
       "name": "CD45 - CHAMPIONNAT U13M - 2026/2027",
       "matchCount": 4
     },
@@ -93361,12 +93341,12 @@
     {
       "id": "199739",
       "name": "CD45 - CHAMPIONNAT U15M - 2026-2027",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "199730",
       "name": "CD45 - CHAMPIONNAT U15M - 2026-2027",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "199702",
@@ -93379,16 +93359,6 @@
       "matchCount": 5
     },
     {
-      "id": "203085",
-      "name": "CD45 - U11M TERRITORIAL NIV 2 - 26/27",
-      "matchCount": 1
-    },
-    {
-      "id": "202642",
-      "name": "CD45 - U11M TERRITORIAL NIV 2 - 26/27",
-      "matchCount": 2
-    },
-    {
       "id": "202638",
       "name": "CD45 - U11M TERRITORIAL NIV 2 - 26/27",
       "matchCount": 4
@@ -93397,6 +93367,11 @@
       "id": "202637",
       "name": "CD45 - U11M TERRITORIAL NIV 2 - 26/27",
       "matchCount": 4
+    },
+    {
+      "id": "202642",
+      "name": "CD45 - U11M TERRITORIAL NIV 2 - 26/27",
+      "matchCount": 1
     },
     {
       "id": "196333",
@@ -93456,17 +93431,17 @@
     {
       "id": "193878",
       "name": "CHAMP/EXCELLENCES  FEMININS 2026/2027",
-      "matchCount": 6
+      "matchCount": 8
     },
     {
       "id": "193910",
       "name": "CHAMP/EXCELLENCES  FEMININS 2026/2027",
-      "matchCount": 4
+      "matchCount": 5
     },
     {
       "id": "195755",
       "name": "CHAMP/EXCELLENCES MASCULINS 2026/2027",
-      "matchCount": 7
+      "matchCount": 11
     },
     {
       "id": "194454",
@@ -93481,7 +93456,7 @@
     {
       "id": "195751",
       "name": "CHAMP/PRENATIONALE FEMININS 2026/2027",
-      "matchCount": 8
+      "matchCount": 9
     },
     {
       "id": "195747",
@@ -93491,7 +93466,7 @@
     {
       "id": "193808",
       "name": "CHAMPIONNAT +16 ANS EXCELLENCE FEMININE 2026/2027",
-      "matchCount": 7
+      "matchCount": 12
     },
     {
       "id": "197977",
@@ -93629,12 +93604,12 @@
       "matchCount": 2
     },
     {
-      "id": "202347",
+      "id": "202348",
       "name": "CHAMPIONNAT -13 ANS FEMININS",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
-      "id": "202348",
+      "id": "202347",
       "name": "CHAMPIONNAT -13 ANS FEMININS",
       "matchCount": 3
     },
@@ -93734,14 +93709,14 @@
       "matchCount": 2
     },
     {
-      "id": "202208",
-      "name": "CHAMPIONNAT -15 ANS MASCULINS",
-      "matchCount": 5
-    },
-    {
       "id": "202212",
       "name": "CHAMPIONNAT -15 ANS MASCULINS",
       "matchCount": 1
+    },
+    {
+      "id": "202208",
+      "name": "CHAMPIONNAT -15 ANS MASCULINS",
+      "matchCount": 4
     },
     {
       "id": "202210",
@@ -93764,24 +93739,24 @@
       "matchCount": 1
     },
     {
-      "id": "202330",
-      "name": "CHAMPIONNAT -18 ANS FEMININS",
-      "matchCount": 5
-    },
-    {
       "id": "202331",
       "name": "CHAMPIONNAT -18 ANS FEMININS",
       "matchCount": 3
     },
     {
-      "id": "202189",
-      "name": "CHAMPIONNAT -18 ANS MASCULINS",
-      "matchCount": 2
+      "id": "202330",
+      "name": "CHAMPIONNAT -18 ANS FEMININS",
+      "matchCount": 3
     },
     {
       "id": "202190",
       "name": "CHAMPIONNAT -18 ANS MASCULINS",
       "matchCount": 2
+    },
+    {
+      "id": "202189",
+      "name": "CHAMPIONNAT -18 ANS MASCULINS",
+      "matchCount": 1
     },
     {
       "id": "202187",
@@ -93824,11 +93799,6 @@
       "matchCount": 1
     },
     {
-      "id": "199377",
-      "name": "CHAMPIONNAT 13M BIDEP",
-      "matchCount": 1
-    },
-    {
       "id": "199379",
       "name": "CHAMPIONNAT 13M BIDEP",
       "matchCount": 1
@@ -93841,7 +93811,7 @@
     {
       "id": "196624",
       "name": "CHAMPIONNAT DEPARTEMENTAL 65 -11G",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
       "id": "197952",
@@ -93946,12 +93916,12 @@
     {
       "id": "190472",
       "name": "CHAMPIONNAT PRENATIONALE FEMININ",
-      "matchCount": 3
+      "matchCount": 4
     },
     {
       "id": "191451",
       "name": "CHAMPIONNAT PRENATIONALE MASCULIN",
-      "matchCount": 4
+      "matchCount": 6
     },
     {
       "id": "194034",
@@ -93961,7 +93931,7 @@
     {
       "id": "194038",
       "name": "CHAMPIONNAT SENIORS M 26/27",
-      "matchCount": 2
+      "matchCount": 3
     },
     {
       "id": "198831",
@@ -93971,7 +93941,7 @@
     {
       "id": "199296",
       "name": "CHAMPIONNAT U11 ANS MASCULIN",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "202773",
@@ -94174,11 +94144,6 @@
       "matchCount": 4
     },
     {
-      "id": "197785",
-      "name": "CHAMPIONNAT U13M",
-      "matchCount": 3
-    },
-    {
       "id": "199571",
       "name": "CHAMPIONNAT U13M",
       "matchCount": 4
@@ -94187,6 +94152,11 @@
       "id": "199570",
       "name": "CHAMPIONNAT U13M",
       "matchCount": 4
+    },
+    {
+      "id": "197785",
+      "name": "CHAMPIONNAT U13M",
+      "matchCount": 2
     },
     {
       "id": "197787",
@@ -94207,11 +94177,6 @@
       "id": "197242",
       "name": "CHAMPIONNAT U15 ANS MASCULIN",
       "matchCount": 2
-    },
-    {
-      "id": "194457",
-      "name": "CHAMPIONNAT U15 ANS MASCULINS",
-      "matchCount": 1
     },
     {
       "id": "190583",
@@ -94291,7 +94256,7 @@
     {
       "id": "195883",
       "name": "CHAMPIONNAT U17 ANS FEMININE",
-      "matchCount": 6
+      "matchCount": 5
     },
     {
       "id": "190643",
@@ -94351,7 +94316,7 @@
     {
       "id": "193809",
       "name": "CHAMPIONNAT U18 FEMININS 2026/2027",
-      "matchCount": 5
+      "matchCount": 8
     },
     {
       "id": "200799",
@@ -94361,7 +94326,7 @@
     {
       "id": "193810",
       "name": "CHAMPIONNAT U18 MASCULINS 2026/2027",
-      "matchCount": 6
+      "matchCount": 10
     },
     {
       "id": "199688",
@@ -94404,11 +94369,6 @@
       "matchCount": 2
     },
     {
-      "id": "194817",
-      "name": "CHAMPIONNATS MOINS DE 14 ANS GARCONS 2026/2027",
-      "matchCount": 3
-    },
-    {
       "id": "194860",
       "name": "CHAMPIONNATS MOINS DE 14 ANS GARCONS 2026/2027",
       "matchCount": 3
@@ -94417,6 +94377,11 @@
       "id": "194815",
       "name": "CHAMPIONNATS MOINS DE 14 ANS GARCONS 2026/2027",
       "matchCount": 1
+    },
+    {
+      "id": "194817",
+      "name": "CHAMPIONNATS MOINS DE 14 ANS GARCONS 2026/2027",
+      "matchCount": 2
     },
     {
       "id": "194811",
@@ -94501,12 +94466,12 @@
     {
       "id": "200819",
       "name": "COUPE LIGUE FEMININE",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
       "id": "200822",
       "name": "COUPE LIGUE MASCULINE",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "202440",
@@ -94529,14 +94494,9 @@
       "matchCount": 3
     },
     {
-      "id": "201017",
-      "name": "COUPE U15F - 44",
-      "matchCount": 1
-    },
-    {
       "id": "200977",
       "name": "COUPE U16M - 44",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "202909",
@@ -94546,12 +94506,12 @@
     {
       "id": "200966",
       "name": "COUPE U19M - 44",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "200968",
       "name": "COUPE U19M - 44",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "200963",
@@ -94591,7 +94551,7 @@
     {
       "id": "193570",
       "name": "D1FPL ; DIVISION 1 FEMININE TERRITORIALE",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "193887",
@@ -94624,14 +94584,14 @@
       "matchCount": 1
     },
     {
-      "id": "195727",
-      "name": "D2FPL ; DIVISION 2 FEMININE TERRITORIALE",
-      "matchCount": 4
-    },
-    {
       "id": "195939",
       "name": "D2FPL ; DIVISION 2 FEMININE TERRITORIALE",
       "matchCount": 3
+    },
+    {
+      "id": "195727",
+      "name": "D2FPL ; DIVISION 2 FEMININE TERRITORIALE",
+      "matchCount": 2
     },
     {
       "id": "195725",
@@ -94666,7 +94626,7 @@
     {
       "id": "198043",
       "name": "D3 MASC 49",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "197255",
@@ -94706,7 +94666,7 @@
     {
       "id": "194298",
       "name": "DT1 FEMININE",
-      "matchCount": 5
+      "matchCount": 10
     },
     {
       "id": "194297",
@@ -94716,7 +94676,7 @@
     {
       "id": "194033",
       "name": "DT2 MASCULINE",
-      "matchCount": 3
+      "matchCount": 6
     },
     {
       "id": "203211",
@@ -94731,7 +94691,7 @@
     {
       "id": "196003",
       "name": "EDM",
-      "matchCount": 7
+      "matchCount": 10
     },
     {
       "id": "202108",
@@ -94741,7 +94701,7 @@
     {
       "id": "190161",
       "name": "EXCELLENCE MASCULIN AURA",
-      "matchCount": 9
+      "matchCount": 8
     },
     {
       "id": "190160",
@@ -94761,17 +94721,17 @@
     {
       "id": "192676",
       "name": "EXCELLENCE MASCULINE",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "190620",
       "name": "EXCELLENCE REGIONALE FEMININE",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "190618",
       "name": "EXCELLENCE REGIONALE FEMININE",
-      "matchCount": 3
+      "matchCount": 1
     },
     {
       "id": "190535",
@@ -94792,11 +94752,6 @@
       "id": "190368",
       "name": "EXCELLENCE REGIONALE MASCULINE 26/27",
       "matchCount": 5
-    },
-    {
-      "id": "190054",
-      "name": "EXCELLENCE TERRITORIAL MASCULIN",
-      "matchCount": 1
     },
     {
       "id": "190055",
@@ -94824,14 +94779,14 @@
       "matchCount": 4
     },
     {
-      "id": "199397",
-      "name": "F-15 CHAMPIONNAT DEPARTEMENTAL 77",
-      "matchCount": 5
-    },
-    {
       "id": "199395",
       "name": "F-15 CHAMPIONNAT DEPARTEMENTAL 77",
       "matchCount": 4
+    },
+    {
+      "id": "199397",
+      "name": "F-15 CHAMPIONNAT DEPARTEMENTAL 77",
+      "matchCount": 3
     },
     {
       "id": "199396",
@@ -94861,12 +94816,12 @@
     {
       "id": "190606",
       "name": "F002 - PRENATIONALE FEMININE",
-      "matchCount": 8
+      "matchCount": 7
     },
     {
       "id": "190605",
       "name": "F002 - PRENATIONALE FEMININE",
-      "matchCount": 8
+      "matchCount": 7
     },
     {
       "id": "193875",
@@ -94931,7 +94886,7 @@
     {
       "id": "199797",
       "name": "F021 - U15F PROMOTION",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "199793",
@@ -95051,7 +95006,7 @@
     {
       "id": "190878",
       "name": "GIRONDE_+16 FEMININES PRE-REGIONALE",
-      "matchCount": 5
+      "matchCount": 3
     },
     {
       "id": "203098",
@@ -95066,7 +95021,7 @@
     {
       "id": "190877",
       "name": "GIRONDE_+16 MASCULINS HONNEUR",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
       "id": "190874",
@@ -95091,12 +95046,12 @@
     {
       "id": "195178",
       "name": "HAND LOISIRS",
-      "matchCount": 4
+      "matchCount": 5
     },
     {
       "id": "196021",
       "name": "HAND PASSION",
-      "matchCount": 8
+      "matchCount": 9
     },
     {
       "id": "195874",
@@ -95111,12 +95066,12 @@
     {
       "id": "190703",
       "name": "HMPL; HONNEUR MASCULINE REGIONALE",
-      "matchCount": 3
+      "matchCount": 1
     },
     {
       "id": "190162",
       "name": "HONNEUR MASCULIN AURA",
-      "matchCount": 8
+      "matchCount": 7
     },
     {
       "id": "190173",
@@ -95136,12 +95091,7 @@
     {
       "id": "193086",
       "name": "HONNEUR MASCULIN DEPARTEMENTALE",
-      "matchCount": 2
-    },
-    {
-      "id": "190398",
-      "name": "HONNEUR REGIONAL MASCULIN 26/27",
-      "matchCount": 3
+      "matchCount": 1
     },
     {
       "id": "190397",
@@ -95149,8 +95099,8 @@
       "matchCount": 3
     },
     {
-      "id": "190769",
-      "name": "HONNEUR REGIONALE MASCULINE",
+      "id": "190398",
+      "name": "HONNEUR REGIONAL MASCULIN 26/27",
       "matchCount": 2
     },
     {
@@ -95184,14 +95134,19 @@
       "matchCount": 1
     },
     {
-      "id": "190056",
-      "name": "HONNEUR TERRITORIAL MASCULIN",
-      "matchCount": 4
+      "id": "190769",
+      "name": "HONNEUR REGIONALE MASCULINE",
+      "matchCount": 1
     },
     {
       "id": "190057",
       "name": "HONNEUR TERRITORIAL MASCULIN",
       "matchCount": 5
+    },
+    {
+      "id": "190056",
+      "name": "HONNEUR TERRITORIAL MASCULIN",
+      "matchCount": 3
     },
     {
       "id": "190313",
@@ -95211,7 +95166,7 @@
     {
       "id": "191466",
       "name": "LOISIRS 72",
-      "matchCount": 4
+      "matchCount": 5
     },
     {
       "id": "191465",
@@ -95226,7 +95181,7 @@
     {
       "id": "196633",
       "name": "LOISIRS BRETAGNE 2026-2027",
-      "matchCount": 7
+      "matchCount": 10
     },
     {
       "id": "196606",
@@ -95276,7 +95231,7 @@
     {
       "id": "196362",
       "name": "LOISIRS VIENNE 2026-2027",
-      "matchCount": 3
+      "matchCount": 4
     },
     {
       "id": "190561",
@@ -95296,7 +95251,7 @@
     {
       "id": "194943",
       "name": "M+16 4EME DIVISION 77",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "194950",
@@ -95344,17 +95299,17 @@
       "matchCount": 3
     },
     {
-      "id": "199393",
-      "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
-      "matchCount": 3
-    },
-    {
       "id": "199391",
       "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
       "matchCount": 2
     },
     {
       "id": "199394",
+      "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
+      "matchCount": 2
+    },
+    {
+      "id": "199393",
       "name": "M-15  CHAMPIONNAT DEPARTEMENTAL 77",
       "matchCount": 2
     },
@@ -95441,7 +95396,7 @@
     {
       "id": "190581",
       "name": "M010 - U18M - EXCELLENCE",
-      "matchCount": 7
+      "matchCount": 6
     },
     {
       "id": "199837",
@@ -95634,11 +95589,6 @@
       "matchCount": 3
     },
     {
-      "id": "190312",
-      "name": "N3F CENTRE-PAYS DE LA LOIRE 26/27",
-      "matchCount": 1
-    },
-    {
       "id": "191236",
       "name": "NATIONALE 1 FEMININE 2026-2027",
       "matchCount": 7
@@ -95659,16 +95609,6 @@
       "matchCount": 6
     },
     {
-      "id": "191243",
-      "name": "NATIONALE 2 FEMININE 2026-2027",
-      "matchCount": 8
-    },
-    {
-      "id": "192778",
-      "name": "NATIONALE 2 FEMININE 2026-2027",
-      "matchCount": 8
-    },
-    {
       "id": "191248",
       "name": "NATIONALE 2 FEMININE 2026-2027",
       "matchCount": 8
@@ -95687,6 +95627,16 @@
       "id": "191244",
       "name": "NATIONALE 2 FEMININE 2026-2027",
       "matchCount": 8
+    },
+    {
+      "id": "191243",
+      "name": "NATIONALE 2 FEMININE 2026-2027",
+      "matchCount": 7
+    },
+    {
+      "id": "192778",
+      "name": "NATIONALE 2 FEMININE 2026-2027",
+      "matchCount": 7
     },
     {
       "id": "191242",
@@ -95714,14 +95664,14 @@
       "matchCount": 1
     },
     {
-      "id": "190150",
+      "id": "190149",
       "name": "NATIONALE 3 FEMININE AURA",
       "matchCount": 7
     },
     {
-      "id": "190149",
+      "id": "190150",
       "name": "NATIONALE 3 FEMININE AURA",
-      "matchCount": 7
+      "matchCount": 6
     },
     {
       "id": "190577",
@@ -95801,16 +95751,11 @@
     {
       "id": "196008",
       "name": "PRDF",
-      "matchCount": 6
+      "matchCount": 11
     },
     {
       "id": "190504",
       "name": "PRDM 2026/2027",
-      "matchCount": 3
-    },
-    {
-      "id": "190945",
-      "name": "PRE NATIONALE FEMININ",
       "matchCount": 3
     },
     {
@@ -95819,14 +95764,19 @@
       "matchCount": 2
     },
     {
-      "id": "190040",
-      "name": "PRE NATIONALE MASCULIN",
+      "id": "190945",
+      "name": "PRE NATIONALE FEMININ",
       "matchCount": 2
     },
     {
       "id": "190035",
       "name": "PRE NATIONALE MASCULIN",
-      "matchCount": 3
+      "matchCount": 2
+    },
+    {
+      "id": "190040",
+      "name": "PRE NATIONALE MASCULIN",
+      "matchCount": 1
     },
     {
       "id": "194723",
@@ -95836,7 +95786,7 @@
     {
       "id": "192670",
       "name": "PRE-REGION MASCULINE",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "190158",
@@ -95849,29 +95799,14 @@
       "matchCount": 6
     },
     {
-      "id": "190579",
-      "name": "PRENATIONALE FEMININE",
-      "matchCount": 1
-    },
-    {
       "id": "190800",
       "name": "PRENATIONALE FEMININE",
       "matchCount": 3
     },
     {
-      "id": "190404",
-      "name": "PRENATIONALE FEMININE 26/27",
-      "matchCount": 2
-    },
-    {
       "id": "190157",
       "name": "PRENATIONALE FEMININE AURA",
-      "matchCount": 5
-    },
-    {
-      "id": "190152",
-      "name": "PRENATIONALE FEMININE AURA",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "190156",
@@ -95894,6 +95829,11 @@
       "matchCount": 4
     },
     {
+      "id": "190152",
+      "name": "PRENATIONALE FEMININE AURA",
+      "matchCount": 4
+    },
+    {
       "id": "190363",
       "name": "PRENATIONALE MASCULIN 26/27",
       "matchCount": 3
@@ -95901,11 +95841,6 @@
     {
       "id": "190622",
       "name": "PRENATIONALE MASCULINE",
-      "matchCount": 1
-    },
-    {
-      "id": "202589",
-      "name": "RASSEMBLEMENT -11 ANS",
       "matchCount": 1
     },
     {
@@ -96074,24 +96009,19 @@
       "matchCount": 4
     },
     {
-      "id": "200453",
-      "name": "TERRITORIAL U15 FEMININ NIVEAU 1 26/27",
-      "matchCount": 6
-    },
-    {
       "id": "200452",
       "name": "TERRITORIAL U15 FEMININ NIVEAU 1 26/27",
       "matchCount": 5
     },
     {
-      "id": "200447",
-      "name": "TERRITORIAL U15 MASCULIN NIVEAU 1 26/27",
-      "matchCount": 7
+      "id": "200453",
+      "name": "TERRITORIAL U15 FEMININ NIVEAU 1 26/27",
+      "matchCount": 4
     },
     {
-      "id": "200438",
+      "id": "200447",
       "name": "TERRITORIAL U15 MASCULIN NIVEAU 1 26/27",
-      "matchCount": 5
+      "matchCount": 6
     },
     {
       "id": "200448",
@@ -96099,9 +96029,14 @@
       "matchCount": 3
     },
     {
+      "id": "200438",
+      "name": "TERRITORIAL U15 MASCULIN NIVEAU 1 26/27",
+      "matchCount": 4
+    },
+    {
       "id": "200429",
       "name": "TERRITORIAL U18 FEMININ NIVEAU 1 26/27",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "200426",
@@ -96109,19 +96044,19 @@
       "matchCount": 4
     },
     {
-      "id": "200414",
+      "id": "200417",
       "name": "TERRITORIAL U18 MASCULIN NIVEAU 1 26/27",
       "matchCount": 5
     },
     {
       "id": "200409",
       "name": "TERRITORIAL U18 MASCULIN NIVEAU 1 26/27",
-      "matchCount": 7
+      "matchCount": 6
     },
     {
-      "id": "200417",
+      "id": "200414",
       "name": "TERRITORIAL U18 MASCULIN NIVEAU 1 26/27",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "197046",
@@ -96154,11 +96089,6 @@
       "matchCount": 1
     },
     {
-      "id": "200380",
-      "name": "U11 FEMININ",
-      "matchCount": 1
-    },
-    {
       "id": "202219",
       "name": "U11 FEMININE - HAND A 4 - S. 2026-2027",
       "matchCount": 1
@@ -96166,7 +96096,7 @@
     {
       "id": "202204",
       "name": "U11 FEMININES  - HAND A 7 -  S.2026-2027",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "202202",
@@ -96189,14 +96119,14 @@
       "matchCount": 1
     },
     {
-      "id": "202158",
-      "name": "U11 MASCULINS - HAND A 7 - S.2026-2027",
-      "matchCount": 4
-    },
-    {
       "id": "202160",
       "name": "U11 MASCULINS - HAND A 7 - S.2026-2027",
       "matchCount": 2
+    },
+    {
+      "id": "202158",
+      "name": "U11 MASCULINS - HAND A 7 - S.2026-2027",
+      "matchCount": 3
     },
     {
       "id": "202159",
@@ -96271,25 +96201,20 @@
     {
       "id": "200363",
       "name": "U11F TERRITORIAL NIVEAU 2",
-      "matchCount": 5
-    },
-    {
-      "id": "200135",
-      "name": "U11M TERRITORIAL NIVEAU 2",
       "matchCount": 4
-    },
-    {
-      "id": "200140",
-      "name": "U11M TERRITORIAL NIVEAU 2",
-      "matchCount": 3
     },
     {
       "id": "200824",
       "name": "U11M TERRITORIAL NIVEAU 2",
-      "matchCount": 8
+      "matchCount": 7
     },
     {
       "id": "200136",
+      "name": "U11M TERRITORIAL NIVEAU 2",
+      "matchCount": 3
+    },
+    {
+      "id": "200135",
       "name": "U11M TERRITORIAL NIVEAU 2",
       "matchCount": 3
     },
@@ -96309,6 +96234,11 @@
       "matchCount": 4
     },
     {
+      "id": "200140",
+      "name": "U11M TERRITORIAL NIVEAU 2",
+      "matchCount": 2
+    },
+    {
       "id": "199068",
       "name": "U12 MASCULIN 2NDE PHASE",
       "matchCount": 3
@@ -96324,19 +96254,14 @@
       "matchCount": 4
     },
     {
-      "id": "200832",
-      "name": "U12M 85",
-      "matchCount": 1
-    },
-    {
       "id": "198601",
       "name": "U12M-44",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "198600",
       "name": "U12M-44",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
       "id": "203259",
@@ -96371,7 +96296,7 @@
     {
       "id": "197554",
       "name": "U13 FEMININ",
-      "matchCount": 3
+      "matchCount": 2
     },
     {
       "id": "197552",
@@ -96381,7 +96306,7 @@
     {
       "id": "200293",
       "name": "U13 FEMININE",
-      "matchCount": 2
+      "matchCount": 1
     },
     {
       "id": "200023",
@@ -96491,7 +96416,7 @@
     {
       "id": "199689",
       "name": "U13 FEMININS",
-      "matchCount": 7
+      "matchCount": 6
     },
     {
       "id": "199182",
@@ -96522,11 +96447,6 @@
       "id": "200577",
       "name": "U13 MASCULIN",
       "matchCount": 1
-    },
-    {
-      "id": "200079",
-      "name": "U13 MASCULIN TERRITORIALE",
-      "matchCount": 4
     },
     {
       "id": "200085",
@@ -96654,14 +96574,14 @@
       "matchCount": 3
     },
     {
-      "id": "200078",
+      "id": "200079",
       "name": "U13 MASCULIN TERRITORIALE",
       "matchCount": 3
     },
     {
-      "id": "196364",
-      "name": "U13 MASCULINS  DEPARTEMENTALE",
-      "matchCount": 2
+      "id": "200078",
+      "name": "U13 MASCULIN TERRITORIALE",
+      "matchCount": 3
     },
     {
       "id": "196366",
@@ -96672,6 +96592,11 @@
       "id": "196357",
       "name": "U13 MASCULINS  DEPARTEMENTALE",
       "matchCount": 5
+    },
+    {
+      "id": "196364",
+      "name": "U13 MASCULINS  DEPARTEMENTALE",
+      "matchCount": 1
     },
     {
       "id": "199177",
@@ -96721,12 +96646,7 @@
     {
       "id": "199581",
       "name": "U13F 85",
-      "matchCount": 2
-    },
-    {
-      "id": "200402",
-      "name": "U13F TERRITORIAL NIVEAU 2",
-      "matchCount": 4
+      "matchCount": 1
     },
     {
       "id": "199929",
@@ -96737,6 +96657,11 @@
       "id": "200295",
       "name": "U13F TERRITORIAL NIVEAU 2",
       "matchCount": 5
+    },
+    {
+      "id": "200402",
+      "name": "U13F TERRITORIAL NIVEAU 2",
+      "matchCount": 3
     },
     {
       "id": "199927",
@@ -96819,12 +96744,12 @@
       "matchCount": 3
     },
     {
-      "id": "199725",
+      "id": "199726",
       "name": "U13M TERRITORIAL NIVEAU 2",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
-      "id": "199726",
+      "id": "199725",
       "name": "U13M TERRITORIAL NIVEAU 2",
       "matchCount": 3
     },
@@ -96964,16 +96889,6 @@
       "matchCount": 3
     },
     {
-      "id": "199949",
-      "name": "U15 MASCULIN TERRITORIALE",
-      "matchCount": 4
-    },
-    {
-      "id": "199658",
-      "name": "U15 MASCULIN TERRITORIALE",
-      "matchCount": 5
-    },
-    {
       "id": "199947",
       "name": "U15 MASCULIN TERRITORIALE",
       "matchCount": 5
@@ -96999,6 +96914,11 @@
       "matchCount": 3
     },
     {
+      "id": "199949",
+      "name": "U15 MASCULIN TERRITORIALE",
+      "matchCount": 3
+    },
+    {
       "id": "199948",
       "name": "U15 MASCULIN TERRITORIALE",
       "matchCount": 3
@@ -97017,6 +96937,11 @@
       "id": "199659",
       "name": "U15 MASCULIN TERRITORIALE",
       "matchCount": 3
+    },
+    {
+      "id": "199658",
+      "name": "U15 MASCULIN TERRITORIALE",
+      "matchCount": 4
     },
     {
       "id": "199657",
@@ -97264,19 +97189,14 @@
       "matchCount": 4
     },
     {
-      "id": "190709",
-      "name": "U15MPL ; U15 MASCULINE REGIONALE",
-      "matchCount": 2
-    },
-    {
       "id": "194460",
       "name": "U17 ANS FEMININES",
-      "matchCount": 4
+      "matchCount": 2
     },
     {
       "id": "196039",
       "name": "U17 FEMININE INTERDEP",
-      "matchCount": 6
+      "matchCount": 5
     },
     {
       "id": "196322",
@@ -97289,11 +97209,6 @@
       "matchCount": 5
     },
     {
-      "id": "192788",
-      "name": "U18 ANS MASCULINS",
-      "matchCount": 2
-    },
-    {
       "id": "192787",
       "name": "U18 ANS MASCULINS",
       "matchCount": 1
@@ -97302,16 +97217,6 @@
       "id": "192789",
       "name": "U18 ANS MASCULINS",
       "matchCount": 1
-    },
-    {
-      "id": "199802",
-      "name": "U18 FEMININE TERRITORIALE",
-      "matchCount": 4
-    },
-    {
-      "id": "199795",
-      "name": "U18 FEMININE TERRITORIALE",
-      "matchCount": 4
     },
     {
       "id": "199957",
@@ -97329,6 +97234,11 @@
       "matchCount": 3
     },
     {
+      "id": "199802",
+      "name": "U18 FEMININE TERRITORIALE",
+      "matchCount": 3
+    },
+    {
       "id": "199801",
       "name": "U18 FEMININE TERRITORIALE",
       "matchCount": 3
@@ -97340,6 +97250,11 @@
     },
     {
       "id": "199799",
+      "name": "U18 FEMININE TERRITORIALE",
+      "matchCount": 3
+    },
+    {
+      "id": "199795",
       "name": "U18 FEMININE TERRITORIALE",
       "matchCount": 3
     },
@@ -97382,16 +97297,6 @@
       "id": "196031",
       "name": "U18 MASCULIN INTER DEP",
       "matchCount": 3
-    },
-    {
-      "id": "199773",
-      "name": "U18 MASCULIN TERRITORIALE",
-      "matchCount": 4
-    },
-    {
-      "id": "199770",
-      "name": "U18 MASCULIN TERRITORIALE",
-      "matchCount": 5
     },
     {
       "id": "199976",
@@ -97439,7 +97344,17 @@
       "matchCount": 3
     },
     {
+      "id": "199773",
+      "name": "U18 MASCULIN TERRITORIALE",
+      "matchCount": 3
+    },
+    {
       "id": "199771",
+      "name": "U18 MASCULIN TERRITORIALE",
+      "matchCount": 4
+    },
+    {
+      "id": "199770",
       "name": "U18 MASCULIN TERRITORIALE",
       "matchCount": 4
     },
@@ -97504,12 +97419,12 @@
       "matchCount": 2
     },
     {
-      "id": "197136",
+      "id": "197142",
       "name": "U18F",
-      "matchCount": 4
+      "matchCount": 3
     },
     {
-      "id": "197142",
+      "id": "197136",
       "name": "U18F",
       "matchCount": 3
     },
@@ -97551,7 +97466,7 @@
     {
       "id": "190211",
       "name": "U18F PRENATIONALE",
-      "matchCount": 8
+      "matchCount": 6
     },
     {
       "id": "199981",
@@ -97619,12 +97534,12 @@
       "matchCount": 3
     },
     {
-      "id": "198798",
+      "id": "198800",
       "name": "U18M EXCELLENCE REGIONALE",
-      "matchCount": 5
+      "matchCount": 4
     },
     {
-      "id": "198800",
+      "id": "198798",
       "name": "U18M EXCELLENCE REGIONALE",
       "matchCount": 4
     },
@@ -97641,12 +97556,7 @@
     {
       "id": "190213",
       "name": "U18M PRENATIONALE",
-      "matchCount": 8
-    },
-    {
-      "id": "199704",
-      "name": "U18M TERRITORIAL NIVEAU 2",
-      "matchCount": 6
+      "matchCount": 7
     },
     {
       "id": "199746",
@@ -97657,6 +97567,11 @@
       "id": "200601",
       "name": "U18M TERRITORIAL NIVEAU 2",
       "matchCount": 4
+    },
+    {
+      "id": "199704",
+      "name": "U18M TERRITORIAL NIVEAU 2",
+      "matchCount": 5
     },
     {
       "id": "196650",
