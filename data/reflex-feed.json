@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "sourceLabel": "API Handball France · données publiques issues de FFHandball",
   "sourceUrl": "https://handapi.fr/",
-  "updatedAt": "2026-12-27T13:08:08.233168+00:00",
+  "updatedAt": "2026-12-27T19:00:21.810491+00:00",
   "window": {
     "from": "2026-12-20",
     "to": "2027-01-26"
@@ -648,32 +648,6 @@
       "competition": "REGIONALE 2 MASCULINE",
       "competitionId": "190525",
       "city": "ST",
-      "sourceUrl": null
-    },
-    {
-      "id": "2629140",
-      "date": "2027-01-16T20:00:00.000Z",
-      "status": "a_jouer",
-      "home": "USM MALAKOFF",
-      "away": "ENT. ST-QUENTIN-EN-YVELINES",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "REGIONALE 2 FEMININE",
-      "competitionId": "190520",
-      "city": "MALAKOFF",
-      "sourceUrl": null
-    },
-    {
-      "id": "2629008",
-      "date": "2027-01-16T20:00:00.000Z",
-      "status": "a_jouer",
-      "home": "CLAYE-SOUILLY SHB",
-      "away": "CERGY HB",
-      "homeScore": null,
-      "awayScore": null,
-      "competition": "REGIONALE 2 FEMININE",
-      "competitionId": "190515",
-      "city": "CLAYE SOUILLY",
       "sourceUrl": null
     },
     {
@@ -6917,6 +6891,19 @@
       "sourceUrl": null
     },
     {
+      "id": "2744802",
+      "date": "2027-01-17T13:00:00.000Z",
+      "status": "a_jouer",
+      "home": "BOUZONVILLE HANDBALL",
+      "away": "FALCK",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "57-14 -11 MASCULINS",
+      "competitionId": "198486",
+      "city": "Bouzonville",
+      "sourceUrl": null
+    },
+    {
       "id": "2806948",
       "date": "2027-01-17T13:00:00.000Z",
       "status": "a_jouer",
@@ -9748,6 +9735,19 @@
       "competition": "U15M - CHAMPIONNAT 92-75",
       "competitionId": "202804",
       "city": "PARIS 5e",
+      "sourceUrl": null
+    },
+    {
+      "id": "2686911",
+      "date": "2027-01-17T15:00:00.000Z",
+      "status": "a_jouer",
+      "home": "ENT BOUZONVILLE / BOULAY -17 M",
+      "away": "FALCK",
+      "homeScore": null,
+      "awayScore": null,
+      "competition": "57-08 -17MASCULINS",
+      "competitionId": "193519",
+      "city": "Bouzonville",
       "sourceUrl": null
     },
     {
@@ -92626,7 +92626,7 @@
     {
       "id": "193519",
       "name": "57-08 -17MASCULINS",
-      "matchCount": 1
+      "matchCount": 2
     },
     {
       "id": "192433",
@@ -92696,7 +92696,7 @@
     {
       "id": "198486",
       "name": "57-14 -11 MASCULINS",
-      "matchCount": 3
+      "matchCount": 4
     },
     {
       "id": "198485",
@@ -96766,12 +96766,12 @@
     {
       "id": "190520",
       "name": "REGIONALE 2 FEMININE",
-      "matchCount": 8
+      "matchCount": 7
     },
     {
       "id": "190515",
       "name": "REGIONALE 2 FEMININE",
-      "matchCount": 7
+      "matchCount": 6
     },
     {
       "id": "190526",
